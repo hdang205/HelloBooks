@@ -1,0 +1,12 @@
+.vs/
+.idea/
+**/bin/
+**/obj/
+**/TestResults/
+*.user
+*.suo
+*.sln.docstates
+*.cache
+*.log
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="TechSphereX AI-drawio-kit" version="24.0.0" type="device">
+  <diagram id="activity-pos" name="Activity Diagram - Quy trinh Ban sach POS">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1060" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lane-staff" value="Nhân viên bán hàng" style="swimlane;html=1;startSize=30;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontFamily=Segoe UI;fontSize=13;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="280" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-sys" value="Hệ thống (SalesView &amp; Services)" style="swimlane;html=1;startSize=30;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontFamily=Segoe UI;fontSize=13;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="320" y="40" width="360" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-db" value="CSDL SQL Server (BookstoreDB)" style="swimlane;html=1;startSize=30;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontFamily=Segoe UI;fontSize=13;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="680" y="40" width="320" height="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="a-start" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="lane-staff">
+          <mxGeometry x="120" y="60" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a-open" value="Mở màn hình Bán sách (POS)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-staff">
+          <mxGeometry x="50" y="140" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a-pick" value="Chọn sách &amp; nhấn Thêm vào giỏ" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-staff">
+          <mxGeometry x="50" y="240" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a-cust" value="Chọn khách hàng &amp; tùy chọn Đổi điểm" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-staff">
+          <mxGeometry x="50" y="460" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a-pay" value="Nhấn Thanh toán &amp; In hóa đơn" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-staff">
+          <mxGeometry x="50" y="560" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a-save" value="Chọn đường dẫn lưu PDF" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-staff">
+          <mxGeometry x="50" y="880" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a-load" value="Tải danh sách sách còn tồn &amp; cấu hình điểm" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-sys">
+          <mxGeometry x="80" y="140" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="d-stock" value="Đủ tồn kho?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-sys">
+          <mxGeometry x="110" y="230" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a-warn-stock" value="Cảnh báo vượt số lượng tồn kho" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-sys">
+          <mxGeometry x="80" y="340" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a-cart" value="Cập nhật giỏ hàng &amp; tính tổng tiền, giảm giá" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-sys">
+          <mxGeometry x="80" y="460" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d-valid" value="Giỏ hàng &amp; KH hợp lệ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-sys">
+          <mxGeometry x="110" y="550" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a-warn-val" value="Cảnh báo giỏ hàng trống / chưa chọn KH" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-sys">
+          <mxGeometry x="80" y="660" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="d-pdf" value="Người dùng chọn lưu PDF?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-sys">
+          <mxGeometry x="110" y="870" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a-pdf" value="Xuất hóa đơn PDF (QuestPDF)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-sys">
+          <mxGeometry x="80" y="970" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a-reset" value="Làm mới giỏ hàng &amp; tải lại tồn kho" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-sys">
+          <mxGeometry x="80" y="1030" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a-end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#82b366;" vertex="1" parent="lane-sys">
+          <mxGeometry x="10" y="1035" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a-tx" value="Bắt đầu Transaction SQL" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-db">
+          <mxGeometry x="60" y="560" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a-ins" value="INSERT Orders &amp; OrderDetails" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-db">
+          <mxGeometry x="60" y="640" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a-upd" value="UPDATE Books (trừ tồn) &amp; Customers (điểm, hạng)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-db">
+          <mxGeometry x="60" y="720" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d-db" value="Lưu thành công?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-db">
+          <mxGeometry x="90" y="800" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a-rb" value="Rollback Transaction &amp; báo lỗi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="lane-db">
+          <mxGeometry x="60" y="910" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ea1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="lane-staff" source="a-start" target="a-open">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a-open" target="a-load">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="a-load" target="a-pick">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="500" y="240" /><mxPoint x="180" y="240" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a-pick" target="d-stock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea5" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="lane-sys" source="d-stock" target="a-warn-stock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.25;entryY=1;" edge="1" parent="1" source="a-warn-stock" target="a-pick">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="360" y="405" /><mxPoint x="135" y="405" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea7" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="d-stock" target="a-cart">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="630" y="305" /><mxPoint x="630" y="530" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="a-cart" target="a-cust">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="lane-staff" source="a-cust" target="a-pay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a-pay" target="d-valid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea11" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="lane-sys" source="d-valid" target="a-warn-val">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a-warn-val" target="a-cust">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="360" y="725" /><mxPoint x="60" y="725" /><mxPoint x="60" y="530" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea13" value="Hợp lệ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="d-valid" target="a-tx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="lane-db" source="a-tx" target="a-ins">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="lane-db" source="a-ins" target="a-upd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="lane-db" source="a-upd" target="d-db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea17" value="Lỗi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="lane-db" source="d-db" target="a-rb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea18" value="Commit OK" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="d-db" target="a-save">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="710" y="875" /><mxPoint x="710" y="850" /><mxPoint x="290" y="850" /><mxPoint x="290" y="945" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="a-save" target="d-pdf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea20" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="lane-sys" source="d-pdf" target="a-pdf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea21" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="d-pdf" target="a-reset">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="630" y="945" /><mxPoint x="630" y="1095" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="lane-sys" source="a-pdf" target="a-reset">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontFamily=Segoe UI;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="lane-sys" source="a-reset" target="a-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

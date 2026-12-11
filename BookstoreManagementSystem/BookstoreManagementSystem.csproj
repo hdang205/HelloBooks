@@ -1,0 +1,384 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <ForceDesignerDpiUnaware>false</ForceDesignerDpiUnaware>
+    <AssemblyName>BookstoreManagementSystem</AssemblyName>
+    <RootNamespace>BookstoreManagementSystem</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.104.2" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.2" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.1" />
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+    <PackageReference Include="QuestPDF" Version="2024.10.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Books\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="UI\Forms\FormCauHinhPhanQuyen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormCauHinhPhanQuyen.Designer.cs">
+      <DependentUpon>FormCauHinhPhanQuyen.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormChinhBanHang.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormChinhBanHang.Designer.cs">
+      <DependentUpon>FormChinhBanHang.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormChinhChamSocKhachHang.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormChinhChamSocKhachHang.Designer.cs">
+      <DependentUpon>FormChinhChamSocKhachHang.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormChinhKeToan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormChinhKeToan.Designer.cs">
+      <DependentUpon>FormChinhKeToan.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormChinhKhoHang.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormChinhKhoHang.Designer.cs">
+      <DependentUpon>FormChinhKhoHang.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormChinhQuanLy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormChinhQuanLy.Designer.cs">
+      <DependentUpon>FormChinhQuanLy.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormDangNhap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormDangNhap.Designer.cs">
+      <DependentUpon>FormDangNhap.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormKhungLamViecTheoVaiTro.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormKhungLamViecTheoVaiTro.Designer.cs">
+      <DependentUpon>FormKhungLamViecTheoVaiTro.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormLapPhieuKiemKeKho.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormLapPhieuKiemKeKho.Designer.cs">
+      <DependentUpon>FormLapPhieuKiemKeKho.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormLapPhieuNhapKho.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormLapPhieuNhapKho.Designer.cs">
+      <DependentUpon>FormLapPhieuNhapKho.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormLapPhieuThu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormLapPhieuThu.Designer.cs">
+      <DependentUpon>FormLapPhieuThu.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormLapPhieuXuatKho.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormLapPhieuXuatKho.Designer.cs">
+      <DependentUpon>FormLapPhieuXuatKho.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormQuanLyNhaCungCap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormQuanLyNhaCungCap.Designer.cs">
+      <DependentUpon>FormQuanLyNhaCungCap.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormThemSuaDanhMuc.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormThemSuaDanhMuc.Designer.cs">
+      <DependentUpon>FormThemSuaDanhMuc.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormThemSuaKhachHang.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormThemSuaKhachHang.Designer.cs">
+      <DependentUpon>FormThemSuaKhachHang.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormThemSuaNhanVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormThemSuaNhanVien.Designer.cs">
+      <DependentUpon>FormThemSuaNhanVien.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormThemSuaPhieuChi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormThemSuaPhieuChi.Designer.cs">
+      <DependentUpon>FormThemSuaPhieuChi.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormThemSuaSach.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormThemSuaSach.Designer.cs">
+      <DependentUpon>FormThemSuaSach.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\FormThemSuaTaiKhoan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\FormThemSuaTaiKhoan.Designer.cs">
+      <DependentUpon>FormThemSuaTaiKhoan.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\HopThoaiDieuChinhHoaDon.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\HopThoaiDieuChinhHoaDon.Designer.cs">
+      <DependentUpon>HopThoaiDieuChinhHoaDon.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\HopThoaiDoiSoatThanhToan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\HopThoaiDoiSoatThanhToan.Designer.cs">
+      <DependentUpon>HopThoaiDoiSoatThanhToan.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\HopThoaiThanhToan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\HopThoaiThanhToan.Designer.cs">
+      <DependentUpon>HopThoaiThanhToan.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Forms\HopThoaiThanhToanCongNo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\HopThoaiThanhToanCongNo.Designer.cs">
+      <DependentUpon>HopThoaiThanhToanCongNo.cs</DependentUpon>
+    </Compile>
+
+    <Compile Update="UI\Views\ManHinhBanHangPos.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhBanHangPos.Designer.cs">
+      <DependentUpon>ManHinhBanHangPos.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhBaoCaoKeToanChiTiet.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhBaoCaoKeToanChiTiet.Designer.cs">
+      <DependentUpon>ManHinhBaoCaoKeToanChiTiet.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhBaoCaoQuanLy.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhBaoCaoQuanLy.Designer.cs">
+      <DependentUpon>ManHinhBaoCaoQuanLy.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhBaoCaoThongKe.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhBaoCaoThongKe.Designer.cs">
+      <DependentUpon>ManHinhBaoCaoThongKe.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhCaiDatHeThong.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhCaiDatHeThong.Designer.cs">
+      <DependentUpon>ManHinhCaiDatHeThong.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhChamSocKhachHang.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhChamSocKhachHang.Designer.cs">
+      <DependentUpon>ManHinhChamSocKhachHang.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhDanhMucSach.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhDanhMucSach.Designer.cs">
+      <DependentUpon>ManHinhDanhMucSach.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhDoiSoatThanhToan.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhDoiSoatThanhToan.Designer.cs">
+      <DependentUpon>ManHinhDoiSoatThanhToan.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhHoaDonBanHangKeToan.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhHoaDonBanHangKeToan.Designer.cs">
+      <DependentUpon>ManHinhHoaDonBanHangKeToan.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhKhachHang.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhKhachHang.Designer.cs">
+      <DependentUpon>ManHinhKhachHang.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhKiemKeKho.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhKiemKeKho.Designer.cs">
+      <DependentUpon>ManHinhKiemKeKho.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhLichSuDonHang.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhLichSuDonHang.Designer.cs">
+      <DependentUpon>ManHinhLichSuDonHang.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhLichSuMuaHangChamSoc.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhLichSuMuaHangChamSoc.Designer.cs">
+      <DependentUpon>ManHinhLichSuMuaHangChamSoc.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhLichSuNhapXuatKho.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhLichSuNhapXuatKho.Designer.cs">
+      <DependentUpon>ManHinhLichSuNhapXuatKho.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhNhapKho.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhNhapKho.Designer.cs">
+      <DependentUpon>ManHinhNhapKho.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhNhatKyAuditLog.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhNhatKyAuditLog.Designer.cs">
+      <DependentUpon>ManHinhNhatKyAuditLog.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhPhieuNhapHangKeToan.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhPhieuNhapHangKeToan.Designer.cs">
+      <DependentUpon>ManHinhPhieuNhapHangKeToan.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhQuanLyCongNo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhQuanLyCongNo.Designer.cs">
+      <DependentUpon>ManHinhQuanLyCongNo.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhQuanLyNhanVien.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhQuanLyNhanVien.Designer.cs">
+      <DependentUpon>ManHinhQuanLyNhanVien.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhQuanLySach.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhQuanLySach.Designer.cs">
+      <DependentUpon>ManHinhQuanLySach.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhQuanLyTaiKhoan.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhQuanLyTaiKhoan.Designer.cs">
+      <DependentUpon>ManHinhQuanLyTaiKhoan.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhQuanLyTheoDoiBanHang.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhQuanLyTheoDoiBanHang.Designer.cs">
+      <DependentUpon>ManHinhQuanLyTheoDoiBanHang.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhQuanLyTheoDoiKeToan.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhQuanLyTheoDoiKeToan.Designer.cs">
+      <DependentUpon>ManHinhQuanLyTheoDoiKeToan.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhQuanLyTheoDoiKho.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhQuanLyTheoDoiKho.Designer.cs">
+      <DependentUpon>ManHinhQuanLyTheoDoiKho.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhQuanLyThuChi.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhQuanLyThuChi.Designer.cs">
+      <DependentUpon>ManHinhQuanLyThuChi.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhSachSapHetHang.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhSachSapHetHang.Designer.cs">
+      <DependentUpon>ManHinhSachSapHetHang.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhSoChiTien.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhSoChiTien.Designer.cs">
+      <DependentUpon>ManHinhSoChiTien.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhSoThuTien.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhSoThuTien.Designer.cs">
+      <DependentUpon>ManHinhSoThuTien.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhTheThanhVienChamSoc.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhTheThanhVienChamSoc.Designer.cs">
+      <DependentUpon>ManHinhTheThanhVienChamSoc.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhTongQuan.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhTongQuan.Designer.cs">
+      <DependentUpon>ManHinhTongQuan.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhTongQuanKeToan.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhTongQuanKeToan.Designer.cs">
+      <DependentUpon>ManHinhTongQuanKeToan.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhTongQuanKho.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhTongQuanKho.Designer.cs">
+      <DependentUpon>ManHinhTongQuanKho.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhTongQuanQuanLy.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhTongQuanQuanLy.Designer.cs">
+      <DependentUpon>ManHinhTongQuanQuanLy.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhTonKho.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhTonKho.Designer.cs">
+      <DependentUpon>ManHinhTonKho.cs</DependentUpon>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhXuatKho.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UI\Views\ManHinhXuatKho.Designer.cs">
+      <DependentUpon>ManHinhXuatKho.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,582 @@
+#nullable enable
+namespace BookstoreManagementSystem.UI.Views;
+
+partial class WarehouseDashboardView
+{
+    private System.ComponentModel.IContainer? components = null;
+    private System.Windows.Forms.TableLayoutPanel _kpiRow = null!;
+    private System.Windows.Forms.Panel _kpiTitles = null!;
+    private System.Windows.Forms.Label _lblValTitles = null!;
+    private System.Windows.Forms.Panel _kpiCopies = null!;
+    private System.Windows.Forms.Label _lblValCopies = null!;
+    private System.Windows.Forms.Panel _kpiLow = null!;
+    private System.Windows.Forms.Label _lblValLow = null!;
+    private System.Windows.Forms.Panel _kpiOut = null!;
+    private System.Windows.Forms.Label _lblValOut = null!;
+    private System.Windows.Forms.Panel _kpiImpToday = null!;
+    private System.Windows.Forms.Label _lblValImpToday = null!;
+    private System.Windows.Forms.Panel _kpiExpToday = null!;
+    private System.Windows.Forms.Label _lblValExpToday = null!;
+    private System.Windows.Forms.Panel _kpiStockVal = null!;
+    private System.Windows.Forms.Label _lblValStockVal = null!;
+    private System.Windows.Forms.Panel _spacerTop = null!;
+    private System.Windows.Forms.Panel _actionBar = null!;
+    private System.Windows.Forms.FlowLayoutPanel _flow = null!;
+    private System.Windows.Forms.Button _btnImport = null!;
+    private System.Windows.Forms.Button _btnExport = null!;
+    private System.Windows.Forms.Button _btnAudit = null!;
+    private System.Windows.Forms.Button _btnRefresh = null!;
+    private System.Windows.Forms.Panel _spacerMid = null!;
+    private System.Windows.Forms.SplitContainer _bodySplit = null!;
+    private System.Windows.Forms.Panel _chartMovement = null!;
+    private System.Windows.Forms.Panel _alertCard = null!;
+    private System.Windows.Forms.Label _lblHeader = null!;
+    private System.Windows.Forms.DataGridView _gridLowStock = null!;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing && (components != null)) components.Dispose();
+        base.Dispose(disposing);
+    }
+
+    private void InitializeComponent()
+    {
+        this._kpiRow = new System.Windows.Forms.TableLayoutPanel();
+        this._kpiTitles = new System.Windows.Forms.Panel();
+        this._lblValTitles = new System.Windows.Forms.Label();
+        this._kpiCopies = new System.Windows.Forms.Panel();
+        this._lblValCopies = new System.Windows.Forms.Label();
+        this._kpiLow = new System.Windows.Forms.Panel();
+        this._lblValLow = new System.Windows.Forms.Label();
+        this._kpiOut = new System.Windows.Forms.Panel();
+        this._lblValOut = new System.Windows.Forms.Label();
+        this._kpiImpToday = new System.Windows.Forms.Panel();
+        this._lblValImpToday = new System.Windows.Forms.Label();
+        this._kpiExpToday = new System.Windows.Forms.Panel();
+        this._lblValExpToday = new System.Windows.Forms.Label();
+        this._kpiStockVal = new System.Windows.Forms.Panel();
+        this._lblValStockVal = new System.Windows.Forms.Label();
+        this._spacerTop = new System.Windows.Forms.Panel();
+        this._actionBar = new System.Windows.Forms.Panel();
+        this._flow = new System.Windows.Forms.FlowLayoutPanel();
+        this._btnImport = new System.Windows.Forms.Button();
+        this._btnExport = new System.Windows.Forms.Button();
+        this._btnAudit = new System.Windows.Forms.Button();
+        this._btnRefresh = new System.Windows.Forms.Button();
+        this._spacerMid = new System.Windows.Forms.Panel();
+        this._bodySplit = new System.Windows.Forms.SplitContainer();
+        this._chartMovement = new System.Windows.Forms.Panel();
+        this._alertCard = new System.Windows.Forms.Panel();
+        this._lblHeader = new System.Windows.Forms.Label();
+        this._gridLowStock = new System.Windows.Forms.DataGridView();
+
+        System.Windows.Forms.Panel _kpiTitles_accent = new System.Windows.Forms.Panel();
+        System.Windows.Forms.Label _kpiTitles_title = new System.Windows.Forms.Label();
+        System.Windows.Forms.Label _kpiTitles_sub = new System.Windows.Forms.Label();
+        System.Windows.Forms.Panel _kpiCopies_accent = new System.Windows.Forms.Panel();
+        System.Windows.Forms.Label _kpiCopies_title = new System.Windows.Forms.Label();
+        System.Windows.Forms.Label _kpiCopies_sub = new System.Windows.Forms.Label();
+        System.Windows.Forms.Panel _kpiLow_accent = new System.Windows.Forms.Panel();
+        System.Windows.Forms.Label _kpiLow_title = new System.Windows.Forms.Label();
+        System.Windows.Forms.Label _kpiLow_sub = new System.Windows.Forms.Label();
+        System.Windows.Forms.Panel _kpiOut_accent = new System.Windows.Forms.Panel();
+        System.Windows.Forms.Label _kpiOut_title = new System.Windows.Forms.Label();
+        System.Windows.Forms.Label _kpiOut_sub = new System.Windows.Forms.Label();
+        System.Windows.Forms.Panel _kpiImpToday_accent = new System.Windows.Forms.Panel();
+        System.Windows.Forms.Label _kpiImpToday_title = new System.Windows.Forms.Label();
+        System.Windows.Forms.Label _kpiImpToday_sub = new System.Windows.Forms.Label();
+        System.Windows.Forms.Panel _kpiExpToday_accent = new System.Windows.Forms.Panel();
+        System.Windows.Forms.Label _kpiExpToday_title = new System.Windows.Forms.Label();
+        System.Windows.Forms.Label _kpiExpToday_sub = new System.Windows.Forms.Label();
+        System.Windows.Forms.Panel _kpiStockVal_accent = new System.Windows.Forms.Panel();
+        System.Windows.Forms.Label _kpiStockVal_title = new System.Windows.Forms.Label();
+        System.Windows.Forms.Label _kpiStockVal_sub = new System.Windows.Forms.Label();
+
+        this._kpiRow.SuspendLayout();
+        this._kpiTitles.SuspendLayout();
+        this._kpiCopies.SuspendLayout();
+        this._kpiLow.SuspendLayout();
+        this._kpiOut.SuspendLayout();
+        this._kpiImpToday.SuspendLayout();
+        this._kpiExpToday.SuspendLayout();
+        this._kpiStockVal.SuspendLayout();
+        this._actionBar.SuspendLayout();
+        this._flow.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)(this._bodySplit)).BeginInit();
+        this._bodySplit.Panel1.SuspendLayout();
+        this._bodySplit.Panel2.SuspendLayout();
+        this._bodySplit.SuspendLayout();
+        this._alertCard.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)(this._gridLowStock)).BeginInit();
+        this.SuspendLayout();
+
+        // _kpiTitles
+        _kpiTitles_accent.BackColor = System.Drawing.Color.FromArgb(239, 190, 208);
+        _kpiTitles_accent.Dock = System.Windows.Forms.DockStyle.Top;
+        _kpiTitles_accent.Height = 3;
+        _kpiTitles_accent.Name = "_kpiTitles_accent";
+        _kpiTitles_title.Dock = System.Windows.Forms.DockStyle.Top;
+        _kpiTitles_title.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+        _kpiTitles_title.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
+        _kpiTitles_title.Height = 20;
+        _kpiTitles_title.Name = "_kpiTitles_title";
+        _kpiTitles_title.Text = "Tổng số đầu sách";
+        _kpiTitles_title.UseMnemonic = false;
+        _kpiTitles_sub.Dock = System.Windows.Forms.DockStyle.Bottom;
+        _kpiTitles_sub.Font = new System.Drawing.Font("Segoe UI", 8F);
+        _kpiTitles_sub.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
+        _kpiTitles_sub.Height = 16;
+        _kpiTitles_sub.Name = "_kpiTitles_sub";
+        _kpiTitles_sub.Text = "Đầu sách trong kho";
+        _kpiTitles_sub.UseMnemonic = false;
+        this._lblValTitles.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._lblValTitles.Font = new System.Drawing.Font("Segoe UI", 14.5F, System.Drawing.FontStyle.Bold);
+        this._lblValTitles.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
+        this._lblValTitles.Name = "_kpiTitles_val";
+        this._lblValTitles.Text = "0";
+        this._lblValTitles.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        this._lblValTitles.UseMnemonic = false;
+        this._kpiTitles.BackColor = System.Drawing.Color.White;
+        this._kpiTitles.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+        this._kpiTitles.Controls.Add(this._lblValTitles);
+        this._kpiTitles.Controls.Add(_kpiTitles_sub);
+        this._kpiTitles.Controls.Add(_kpiTitles_title);
+        this._kpiTitles.Controls.Add(_kpiTitles_accent);
+        this._kpiTitles.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._kpiTitles.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+        this._kpiTitles.Name = "_kpiTitles";
+        this._kpiTitles.Padding = new System.Windows.Forms.Padding(10, 6, 10, 6);
+
+        // _kpiCopies
+        _kpiCopies_accent.BackColor = System.Drawing.Color.FromArgb(177, 211, 190);
+        _kpiCopies_accent.Dock = System.Windows.Forms.DockStyle.Top;
+        _kpiCopies_accent.Height = 3;
+        _kpiCopies_accent.Name = "_kpiCopies_accent";
+        _kpiCopies_title.Dock = System.Windows.Forms.DockStyle.Top;
+        _kpiCopies_title.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+        _kpiCopies_title.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
+        _kpiCopies_title.Height = 20;
+        _kpiCopies_title.Name = "_kpiCopies_title";
+        _kpiCopies_title.Text = "Tổng số lượng tồn";
+        _kpiCopies_title.UseMnemonic = false;
+        _kpiCopies_sub.Dock = System.Windows.Forms.DockStyle.Bottom;
+        _kpiCopies_sub.Font = new System.Drawing.Font("Segoe UI", 8F);
+        _kpiCopies_sub.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
+        _kpiCopies_sub.Height = 16;
+        _kpiCopies_sub.Name = "_kpiCopies_sub";
+        _kpiCopies_sub.Text = "Sẵn sàng bán";
+        _kpiCopies_sub.UseMnemonic = false;
+        this._lblValCopies.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._lblValCopies.Font = new System.Drawing.Font("Segoe UI", 14.5F, System.Drawing.FontStyle.Bold);
+        this._lblValCopies.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
+        this._lblValCopies.Name = "_kpiCopies_val";
+        this._lblValCopies.Text = "0";
+        this._lblValCopies.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        this._lblValCopies.UseMnemonic = false;
+        this._kpiCopies.BackColor = System.Drawing.Color.White;
+        this._kpiCopies.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+        this._kpiCopies.Controls.Add(this._lblValCopies);
+        this._kpiCopies.Controls.Add(_kpiCopies_sub);
+        this._kpiCopies.Controls.Add(_kpiCopies_title);
+        this._kpiCopies.Controls.Add(_kpiCopies_accent);
+        this._kpiCopies.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._kpiCopies.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+        this._kpiCopies.Name = "_kpiCopies";
+        this._kpiCopies.Padding = new System.Windows.Forms.Padding(10, 6, 10, 6);
+
+        // _kpiLow
+        _kpiLow_accent.BackColor = System.Drawing.Color.FromArgb(248, 210, 169);
+        _kpiLow_accent.Dock = System.Windows.Forms.DockStyle.Top;
+        _kpiLow_accent.Height = 3;
+        _kpiLow_accent.Name = "_kpiLow_accent";
+        _kpiLow_title.Dock = System.Windows.Forms.DockStyle.Top;
+        _kpiLow_title.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+        _kpiLow_title.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
+        _kpiLow_title.Height = 20;
+        _kpiLow_title.Name = "_kpiLow_title";
+        _kpiLow_title.Text = "Sách sắp hết";
+        _kpiLow_title.UseMnemonic = false;
+        _kpiLow_sub.Dock = System.Windows.Forms.DockStyle.Bottom;
+        _kpiLow_sub.Font = new System.Drawing.Font("Segoe UI", 8F);
+        _kpiLow_sub.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
+        _kpiLow_sub.Height = 16;
+        _kpiLow_sub.Name = "_kpiLow_sub";
+        _kpiLow_sub.Text = "Tồn 1 - 5 cuốn";
+        _kpiLow_sub.UseMnemonic = false;
+        this._lblValLow.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._lblValLow.Font = new System.Drawing.Font("Segoe UI", 14.5F, System.Drawing.FontStyle.Bold);
+        this._lblValLow.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
+        this._lblValLow.Name = "_kpiLow_val";
+        this._lblValLow.Text = "0";
+        this._lblValLow.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        this._lblValLow.UseMnemonic = false;
+        this._kpiLow.BackColor = System.Drawing.Color.White;
+        this._kpiLow.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+        this._kpiLow.Controls.Add(this._lblValLow);
+        this._kpiLow.Controls.Add(_kpiLow_sub);
+        this._kpiLow.Controls.Add(_kpiLow_title);
+        this._kpiLow.Controls.Add(_kpiLow_accent);
+        this._kpiLow.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._kpiLow.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+        this._kpiLow.Name = "_kpiLow";
+        this._kpiLow.Padding = new System.Windows.Forms.Padding(10, 6, 10, 6);
+
+        // _kpiOut
+        _kpiOut_accent.BackColor = System.Drawing.Color.FromArgb(224, 135, 150);
+        _kpiOut_accent.Dock = System.Windows.Forms.DockStyle.Top;
+        _kpiOut_accent.Height = 3;
+        _kpiOut_accent.Name = "_kpiOut_accent";
+        _kpiOut_title.Dock = System.Windows.Forms.DockStyle.Top;
+        _kpiOut_title.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+        _kpiOut_title.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
+        _kpiOut_title.Height = 20;
+        _kpiOut_title.Name = "_kpiOut_title";
+        _kpiOut_title.Text = "Sách hết hàng";
+        _kpiOut_title.UseMnemonic = false;
+        _kpiOut_sub.Dock = System.Windows.Forms.DockStyle.Bottom;
+        _kpiOut_sub.Font = new System.Drawing.Font("Segoe UI", 8F);
+        _kpiOut_sub.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
+        _kpiOut_sub.Height = 16;
+        _kpiOut_sub.Name = "_kpiOut_sub";
+        _kpiOut_sub.Text = "Tồn = 0";
+        _kpiOut_sub.UseMnemonic = false;
+        this._lblValOut.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._lblValOut.Font = new System.Drawing.Font("Segoe UI", 14.5F, System.Drawing.FontStyle.Bold);
+        this._lblValOut.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
+        this._lblValOut.Name = "_kpiOut_val";
+        this._lblValOut.Text = "0";
+        this._lblValOut.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        this._lblValOut.UseMnemonic = false;
+        this._kpiOut.BackColor = System.Drawing.Color.White;
+        this._kpiOut.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+        this._kpiOut.Controls.Add(this._lblValOut);
+        this._kpiOut.Controls.Add(_kpiOut_sub);
+        this._kpiOut.Controls.Add(_kpiOut_title);
+        this._kpiOut.Controls.Add(_kpiOut_accent);
+        this._kpiOut.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._kpiOut.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+        this._kpiOut.Name = "_kpiOut";
+        this._kpiOut.Padding = new System.Windows.Forms.Padding(10, 6, 10, 6);
+
+        // _kpiImpToday
+        _kpiImpToday_accent.BackColor = System.Drawing.Color.FromArgb(147, 197, 253);
+        _kpiImpToday_accent.Dock = System.Windows.Forms.DockStyle.Top;
+        _kpiImpToday_accent.Height = 3;
+        _kpiImpToday_accent.Name = "_kpiImpToday_accent";
+        _kpiImpToday_title.Dock = System.Windows.Forms.DockStyle.Top;
+        _kpiImpToday_title.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+        _kpiImpToday_title.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
+        _kpiImpToday_title.Height = 20;
+        _kpiImpToday_title.Name = "_kpiImpToday_title";
+        _kpiImpToday_title.Text = "Phiếu nhập hôm nay";
+        _kpiImpToday_title.UseMnemonic = false;
+        _kpiImpToday_sub.Dock = System.Windows.Forms.DockStyle.Bottom;
+        _kpiImpToday_sub.Font = new System.Drawing.Font("Segoe UI", 8F);
+        _kpiImpToday_sub.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
+        _kpiImpToday_sub.Height = 16;
+        _kpiImpToday_sub.Name = "_kpiImpToday_sub";
+        _kpiImpToday_sub.Text = "Trong ngày";
+        _kpiImpToday_sub.UseMnemonic = false;
+        this._lblValImpToday.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._lblValImpToday.Font = new System.Drawing.Font("Segoe UI", 14.5F, System.Drawing.FontStyle.Bold);
+        this._lblValImpToday.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
+        this._lblValImpToday.Name = "_kpiImpToday_val";
+        this._lblValImpToday.Text = "0";
+        this._lblValImpToday.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        this._lblValImpToday.UseMnemonic = false;
+        this._kpiImpToday.BackColor = System.Drawing.Color.White;
+        this._kpiImpToday.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+        this._kpiImpToday.Controls.Add(this._lblValImpToday);
+        this._kpiImpToday.Controls.Add(_kpiImpToday_sub);
+        this._kpiImpToday.Controls.Add(_kpiImpToday_title);
+        this._kpiImpToday.Controls.Add(_kpiImpToday_accent);
+        this._kpiImpToday.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._kpiImpToday.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+        this._kpiImpToday.Name = "_kpiImpToday";
+        this._kpiImpToday.Padding = new System.Windows.Forms.Padding(10, 6, 10, 6);
+
+        // _kpiExpToday
+        _kpiExpToday_accent.BackColor = System.Drawing.Color.FromArgb(253, 186, 116);
+        _kpiExpToday_accent.Dock = System.Windows.Forms.DockStyle.Top;
+        _kpiExpToday_accent.Height = 3;
+        _kpiExpToday_accent.Name = "_kpiExpToday_accent";
+        _kpiExpToday_title.Dock = System.Windows.Forms.DockStyle.Top;
+        _kpiExpToday_title.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+        _kpiExpToday_title.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
+        _kpiExpToday_title.Height = 20;
+        _kpiExpToday_title.Name = "_kpiExpToday_title";
+        _kpiExpToday_title.Text = "Phiếu xuất hôm nay";
+        _kpiExpToday_title.UseMnemonic = false;
+        _kpiExpToday_sub.Dock = System.Windows.Forms.DockStyle.Bottom;
+        _kpiExpToday_sub.Font = new System.Drawing.Font("Segoe UI", 8F);
+        _kpiExpToday_sub.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
+        _kpiExpToday_sub.Height = 16;
+        _kpiExpToday_sub.Name = "_kpiExpToday_sub";
+        _kpiExpToday_sub.Text = "Trong ngày";
+        _kpiExpToday_sub.UseMnemonic = false;
+        this._lblValExpToday.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._lblValExpToday.Font = new System.Drawing.Font("Segoe UI", 14.5F, System.Drawing.FontStyle.Bold);
+        this._lblValExpToday.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
+        this._lblValExpToday.Name = "_kpiExpToday_val";
+        this._lblValExpToday.Text = "0";
+        this._lblValExpToday.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        this._lblValExpToday.UseMnemonic = false;
+        this._kpiExpToday.BackColor = System.Drawing.Color.White;
+        this._kpiExpToday.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+        this._kpiExpToday.Controls.Add(this._lblValExpToday);
+        this._kpiExpToday.Controls.Add(_kpiExpToday_sub);
+        this._kpiExpToday.Controls.Add(_kpiExpToday_title);
+        this._kpiExpToday.Controls.Add(_kpiExpToday_accent);
+        this._kpiExpToday.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._kpiExpToday.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+        this._kpiExpToday.Name = "_kpiExpToday";
+        this._kpiExpToday.Padding = new System.Windows.Forms.Padding(10, 6, 10, 6);
+
+        // _kpiStockVal
+        _kpiStockVal_accent.BackColor = System.Drawing.Color.FromArgb(196, 181, 253);
+        _kpiStockVal_accent.Dock = System.Windows.Forms.DockStyle.Top;
+        _kpiStockVal_accent.Height = 3;
+        _kpiStockVal_accent.Name = "_kpiStockVal_accent";
+        _kpiStockVal_title.Dock = System.Windows.Forms.DockStyle.Top;
+        _kpiStockVal_title.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+        _kpiStockVal_title.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
+        _kpiStockVal_title.Height = 20;
+        _kpiStockVal_title.Name = "_kpiStockVal_title";
+        _kpiStockVal_title.Text = "Tổng giá trị tồn kho";
+        _kpiStockVal_title.UseMnemonic = false;
+        _kpiStockVal_sub.Dock = System.Windows.Forms.DockStyle.Bottom;
+        _kpiStockVal_sub.Font = new System.Drawing.Font("Segoe UI", 8F);
+        _kpiStockVal_sub.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
+        _kpiStockVal_sub.Height = 16;
+        _kpiStockVal_sub.Name = "_kpiStockVal_sub";
+        _kpiStockVal_sub.Text = "Theo giá bán";
+        _kpiStockVal_sub.UseMnemonic = false;
+        this._lblValStockVal.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._lblValStockVal.Font = new System.Drawing.Font("Segoe UI", 14.5F, System.Drawing.FontStyle.Bold);
+        this._lblValStockVal.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
+        this._lblValStockVal.Name = "_kpiStockVal_val";
+        this._lblValStockVal.Text = "0 đ";
+        this._lblValStockVal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        this._lblValStockVal.UseMnemonic = false;
+        this._kpiStockVal.BackColor = System.Drawing.Color.White;
+        this._kpiStockVal.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+        this._kpiStockVal.Controls.Add(this._lblValStockVal);
+        this._kpiStockVal.Controls.Add(_kpiStockVal_sub);
+        this._kpiStockVal.Controls.Add(_kpiStockVal_title);
+        this._kpiStockVal.Controls.Add(_kpiStockVal_accent);
+        this._kpiStockVal.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._kpiStockVal.Margin = new System.Windows.Forms.Padding(0);
+        this._kpiStockVal.Name = "_kpiStockVal";
+        this._kpiStockVal.Padding = new System.Windows.Forms.Padding(10, 6, 10, 6);
+
+        // _kpiRow
+        this._kpiRow.ColumnCount = 7;
+        this._kpiRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.2857F));
+        this._kpiRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.2857F));
+        this._kpiRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.2857F));
+        this._kpiRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.2857F));
+        this._kpiRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.2857F));
+        this._kpiRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.2857F));
+        this._kpiRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.2857F));
+        this._kpiRow.Controls.Add(this._kpiTitles, 0, 0);
+        this._kpiRow.Controls.Add(this._kpiCopies, 1, 0);
+        this._kpiRow.Controls.Add(this._kpiLow, 2, 0);
+        this._kpiRow.Controls.Add(this._kpiOut, 3, 0);
+        this._kpiRow.Controls.Add(this._kpiImpToday, 4, 0);
+        this._kpiRow.Controls.Add(this._kpiExpToday, 5, 0);
+        this._kpiRow.Controls.Add(this._kpiStockVal, 6, 0);
+        this._kpiRow.Dock = System.Windows.Forms.DockStyle.Top;
+        this._kpiRow.Location = new System.Drawing.Point(0, 0);
+        this._kpiRow.Name = "_kpiRow";
+        this._kpiRow.RowCount = 1;
+        this._kpiRow.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+        this._kpiRow.Size = new System.Drawing.Size(1100, 115);
+        this._kpiRow.TabIndex = 0;
+
+        // _spacerTop
+        this._spacerTop.Dock = System.Windows.Forms.DockStyle.Top;
+        this._spacerTop.Location = new System.Drawing.Point(0, 115);
+        this._spacerTop.Name = "_spacerTop";
+        this._spacerTop.Size = new System.Drawing.Size(1100, 10);
+        this._spacerTop.TabIndex = 1;
+
+        // _btnImport
+        this._btnImport.BackColor = System.Drawing.Color.FromArgb(239, 190, 208);
+        this._btnImport.Cursor = System.Windows.Forms.Cursors.Hand;
+        this._btnImport.FlatAppearance.BorderSize = 0;
+        this._btnImport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        this._btnImport.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+        this._btnImport.ForeColor = System.Drawing.Color.White;
+        this._btnImport.Location = new System.Drawing.Point(3, 3);
+        this._btnImport.Name = "_btnImport";
+        this._btnImport.Size = new System.Drawing.Size(155, 34);
+        this._btnImport.TabIndex = 0;
+        this._btnImport.Text = "+ Nhập sách từ NCC";
+        this._btnImport.UseVisualStyleBackColor = false;
+        this._btnImport.Click += new System.EventHandler(this._btnImport_Click);
+
+        // _btnExport
+        this._btnExport.BackColor = System.Drawing.Color.White;
+        this._btnExport.Cursor = System.Windows.Forms.Cursors.Hand;
+        this._btnExport.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(242, 220, 230);
+        this._btnExport.FlatAppearance.BorderSize = 1;
+        this._btnExport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        this._btnExport.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+        this._btnExport.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
+        this._btnExport.Location = new System.Drawing.Point(164, 3);
+        this._btnExport.Name = "_btnExport";
+        this._btnExport.Size = new System.Drawing.Size(110, 34);
+        this._btnExport.TabIndex = 1;
+        this._btnExport.Text = "+ Xuất kho";
+        this._btnExport.UseVisualStyleBackColor = false;
+        this._btnExport.Click += new System.EventHandler(this._btnExport_Click);
+
+        // _btnAudit
+        this._btnAudit.BackColor = System.Drawing.Color.White;
+        this._btnAudit.Cursor = System.Windows.Forms.Cursors.Hand;
+        this._btnAudit.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(242, 220, 230);
+        this._btnAudit.FlatAppearance.BorderSize = 1;
+        this._btnAudit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        this._btnAudit.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+        this._btnAudit.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
+        this._btnAudit.Location = new System.Drawing.Point(280, 3);
+        this._btnAudit.Name = "_btnAudit";
+        this._btnAudit.Size = new System.Drawing.Size(125, 34);
+        this._btnAudit.TabIndex = 2;
+        this._btnAudit.Text = "+ Kiểm kê kho";
+        this._btnAudit.UseVisualStyleBackColor = false;
+        this._btnAudit.Click += new System.EventHandler(this._btnAudit_Click);
+
+        // _btnRefresh
+        this._btnRefresh.BackColor = System.Drawing.Color.White;
+        this._btnRefresh.Cursor = System.Windows.Forms.Cursors.Hand;
+        this._btnRefresh.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(242, 220, 230);
+        this._btnRefresh.FlatAppearance.BorderSize = 1;
+        this._btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        this._btnRefresh.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+        this._btnRefresh.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
+        this._btnRefresh.Location = new System.Drawing.Point(411, 3);
+        this._btnRefresh.Name = "_btnRefresh";
+        this._btnRefresh.Size = new System.Drawing.Size(95, 34);
+        this._btnRefresh.TabIndex = 3;
+        this._btnRefresh.Text = "Làm mới";
+        this._btnRefresh.UseVisualStyleBackColor = false;
+        this._btnRefresh.Click += new System.EventHandler(this._btnRefresh_Click);
+
+        // _flow / _actionBar
+        this._flow.Controls.Add(this._btnImport);
+        this._flow.Controls.Add(this._btnExport);
+        this._flow.Controls.Add(this._btnAudit);
+        this._flow.Controls.Add(this._btnRefresh);
+        this._flow.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._flow.Location = new System.Drawing.Point(12, 12);
+        this._flow.Name = "_flow";
+        this._flow.Size = new System.Drawing.Size(1074, 34);
+        this._flow.TabIndex = 0;
+        this._flow.WrapContents = false;
+
+        this._actionBar.BackColor = System.Drawing.Color.White;
+        this._actionBar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+        this._actionBar.Controls.Add(this._flow);
+        this._actionBar.Dock = System.Windows.Forms.DockStyle.Top;
+        this._actionBar.Location = new System.Drawing.Point(0, 125);
+        this._actionBar.Name = "_actionBar";
+        this._actionBar.Padding = new System.Windows.Forms.Padding(12);
+        this._actionBar.Size = new System.Drawing.Size(1100, 58);
+        this._actionBar.TabIndex = 2;
+
+        // _spacerMid
+        this._spacerMid.Dock = System.Windows.Forms.DockStyle.Top;
+        this._spacerMid.Location = new System.Drawing.Point(0, 183);
+        this._spacerMid.Name = "_spacerMid";
+        this._spacerMid.Size = new System.Drawing.Size(1100, 10);
+        this._spacerMid.TabIndex = 3;
+
+        // _chartMovement
+        this._chartMovement.BackColor = System.Drawing.Color.White;
+        this._chartMovement.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+        this._chartMovement.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._chartMovement.Location = new System.Drawing.Point(0, 0);
+        this._chartMovement.Name = "_chartMovement";
+        this._chartMovement.Size = new System.Drawing.Size(1100, 240);
+        this._chartMovement.TabIndex = 0;
+        this._chartMovement.Paint += new System.Windows.Forms.PaintEventHandler(this._chartMovement_Paint);
+
+        // _lblHeader / _gridLowStock / _alertCard
+        this._lblHeader.Dock = System.Windows.Forms.DockStyle.Top;
+        this._lblHeader.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+        this._lblHeader.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
+        this._lblHeader.Location = new System.Drawing.Point(12, 12);
+        this._lblHeader.Name = "_lblHeader";
+        this._lblHeader.Size = new System.Drawing.Size(1074, 30);
+        this._lblHeader.TabIndex = 1;
+        this._lblHeader.Text = "Cảnh báo sách sắp hết / hết hàng (tồn kho <= 5)";
+
+        this._gridLowStock.AllowUserToAddRows = false;
+        this._gridLowStock.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+        this._gridLowStock.BackgroundColor = System.Drawing.Color.White;
+        this._gridLowStock.BorderStyle = System.Windows.Forms.BorderStyle.None;
+        this._gridLowStock.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(252, 235, 242);
+        this._gridLowStock.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
+        this._gridLowStock.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._gridLowStock.EnableHeadersVisualStyles = false;
+        this._gridLowStock.Location = new System.Drawing.Point(12, 42);
+        this._gridLowStock.Name = "_gridLowStock";
+        this._gridLowStock.ReadOnly = true;
+        this._gridLowStock.RowHeadersVisible = false;
+        this._gridLowStock.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+        this._gridLowStock.Size = new System.Drawing.Size(1074, 189);
+        this._gridLowStock.TabIndex = 0;
+
+        this._alertCard.BackColor = System.Drawing.Color.White;
+        this._alertCard.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+        this._alertCard.Controls.Add(this._gridLowStock);
+        this._alertCard.Controls.Add(this._lblHeader);
+        this._alertCard.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._alertCard.Location = new System.Drawing.Point(0, 0);
+        this._alertCard.Name = "_alertCard";
+        this._alertCard.Padding = new System.Windows.Forms.Padding(12);
+        this._alertCard.Size = new System.Drawing.Size(1100, 243);
+        this._alertCard.TabIndex = 0;
+
+        // _bodySplit
+        this._bodySplit.Dock = System.Windows.Forms.DockStyle.Fill;
+        this._bodySplit.Location = new System.Drawing.Point(0, 193);
+        this._bodySplit.Name = "_bodySplit";
+        this._bodySplit.Orientation = System.Windows.Forms.Orientation.Horizontal;
+        this._bodySplit.Panel1.Controls.Add(this._chartMovement);
+        this._bodySplit.Panel2.Controls.Add(this._alertCard);
+        this._bodySplit.Size = new System.Drawing.Size(1100, 487);
+        this._bodySplit.SplitterDistance = 240;
+        this._bodySplit.TabIndex = 4;
+
+        // WarehouseDashboardView
+        this.BackColor = System.Drawing.Color.FromArgb(255, 247, 250);
+        this.Controls.Add(this._bodySplit);
+        this.Controls.Add(this._spacerMid);
+        this.Controls.Add(this._actionBar);
+        this.Controls.Add(this._spacerTop);
+        this.Controls.Add(this._kpiRow);
+        this.Name = "WarehouseDashboardView";
+        this.Size = new System.Drawing.Size(1100, 680);
+
+        this._kpiRow.ResumeLayout(false);
+        this._kpiTitles.ResumeLayout(false);
+        this._kpiCopies.ResumeLayout(false);
+        this._kpiLow.ResumeLayout(false);
+        this._kpiOut.ResumeLayout(false);
+        this._kpiImpToday.ResumeLayout(false);
+        this._kpiExpToday.ResumeLayout(false);
+        this._kpiStockVal.ResumeLayout(false);
+        this._actionBar.ResumeLayout(false);
+        this._flow.ResumeLayout(false);
+        this._flow.PerformLayout();
+        this._bodySplit.Panel1.ResumeLayout(false);
+        this._bodySplit.Panel2.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)(this._bodySplit)).EndInit();
+        this._bodySplit.ResumeLayout(false);
+        this._alertCard.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)(this._gridLowStock)).EndInit();
+        this.ResumeLayout(false);
+    }
+}

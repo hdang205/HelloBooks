@@ -1,0 +1,282 @@
+using System.ComponentModel;
+using BookstoreManagementSystem.Data;
+using BookstoreManagementSystem.Models;
+using BookstoreManagementSystem.Services;
+using BookstoreManagementSystem.UI.Theme;
+
+namespace BookstoreManagementSystem.UI.Views;
+
+public partial class ManagerDashboardView : UserControl
+{
+    private ManagerReportRepository? _mgrRepo;
+    private DashboardRepository? _dashRepo;
+    private ManagerReportRepository MgrRepo => _mgrRepo ??= new ManagerReportRepository();
+    private DashboardRepository DashRepo => _dashRepo ??= new DashboardRepository();
+
+    private List<ChartPoint> _revenueData = new();
+    private List<ChartPoint> _topBooksData = new();
+    private int _currentLayoutTier = -1;
+    private bool _loaded;
+
+    public ManagerDashboardView()
+    {
+        InitializeComponent();
+        DoubleBuffered = true;
+        Load += ManagerDashboardView_Load;
+        Resize += ManagerDashboardView_Resize;
+    }
+
+    private static bool IsInDesignMode() => LicenseManager.UsageMode == LicenseUsageMode.Designtime;
+
+    private void ManagerDashboardView_Load(object? sender, EventArgs e)
+    {
+        if (DesignMode || IsInDesignMode() || _loaded) return;
+        _loaded = true;
+
+        SessionContext.RequirePermission(ModuleCodes.ManagerDashboard, PermissionActions.View);
+        _cboPreset.SelectedIndex = 2; // Tháng này -> calls ApplyPreset -> LoadData
+        ApplyResponsiveLayout();
+    }
+
+    private void ManagerDashboardView_Resize(object? sender, EventArgs e)
+    {
+        if (DesignMode || IsInDesignMode()) return;
+        ApplyResponsiveLayout();
+    }
+
+    private void _cboPreset_SelectedIndexChanged(object? sender, EventArgs e)
+    {
+        if (!_loaded || DesignMode || IsInDesignMode()) return;
+        ApplyPreset();
+    }
+
+    private void _btnApply_Click(object? sender, EventArgs e)
+    {
+        if (DesignMode || IsInDesignMode()) return;
+        LoadData();
+    }
+
+    private void _chartRevenue_Paint(object? sender, PaintEventArgs e)
+    {
+        BarChartPanel.Render(
+            e.Graphics,
+            _chartRevenue.Width,
+            _chartRevenue.Height,
+            "Doanh thu 6 tháng gần nhất",
+            _revenueData,
+            AppTheme.AccentBlue,
+            horizontal: false);
+    }
+
+    private void _chartTopBooks_Paint(object? sender, PaintEventArgs e)
+    {
+        DonutChartPanel.Render(
+            e.Graphics,
+            _chartTopBooks.Width,
+            _chartTopBooks.Height,
+            "Top 5 sách bán chạy",
+            _topBooksData);
+    }
+
+    private void ApplyResponsiveLayout()
+    {
+        int w = ClientSize.Width;
+        if (w <= 0) w = 1320;
+
+        int tier = w >= 1240 ? 4 :
+                   w >= 1150 ? 3 :
+                   w >= 1060 ? 2 :
+                   w >= 900 ? 1 : 0;
+
+        if (tier == _currentLayoutTier) return;
+        _currentLayoutTier = tier;
+
+        int salesCols = tier switch { 4 => 4, 3 => 4, 2 => 3, 1 => 3, _ => 2 };
+        int khoCols = tier switch { 4 => 4, 3 => 4, 2 => 4, 1 => 3, _ => 2 };
+        int accCols = tier switch { 4 => 3, 3 => 3, 2 => 3, 1 => 3, _ => 2 };
+        int hrCols = tier switch { 4 => 5, 3 => 5, 2 => 3, 1 => 3, _ => 2 };
+        int chartCols = tier >= 3 ? 2 : 1;
+        int cardHeight = tier >= 4 ? 76 : (tier == 3 ? 72 : 68);
+        int gap = tier >= 4 ? 8 : 6;
+
+        _stackPanel.SuspendLayout();
+        ReflowGroupCard(_secSales, _gridSales, salesCols, cardHeight, gap,
+            _kpiSalesToday, _kpiSalesMonth, _kpiTotalOrders, _kpiBooksSold, _kpiCash, _kpiTransfer, _kpiPaidOrders);
+        ReflowGroupCard(_secKho, _gridKho, khoCols, cardHeight, gap,
+            _kpiTitles, _kpiStockQty, _kpiLowStock, _kpiOutStock, _kpiStockValue, _kpiImports, _kpiExports, _kpiAudits);
+        ReflowGroupCard(_secAcc, _gridAcc, accCols, cardHeight, gap,
+            _kpiReceipts, _kpiPayments, _kpiAp, _kpiAr, _kpiOpExp, _kpiProfit);
+        ReflowGroupCard(_secHr, _gridHr, hrCols, cardHeight, gap,
+            _kpiStaffTotal, _kpiAccActive, _kpiSalesAcc, _kpiKhoAcc, _kpiKtAcc);
+
+        _spacer1.Height = _spacer2.Height = _spacer3.Height = _spacer4.Height = _spacer5.Height = gap;
+        ReflowChartsGrid(chartCols, gap);
+        _stackPanel.ResumeLayout(true);
+    }
+
+    private static void ReflowGroupCard(Panel container, TableLayoutPanel grid, int columnsPerRow, int cardHeight, int rowGap, params Panel[] cards)
+    {
+        int rowCount = (int)Math.Ceiling(cards.Length / (double)columnsPerRow);
+        int gridHeight = rowCount * cardHeight + Math.Max(0, rowCount - 1) * rowGap;
+        container.Height = 26 + gridHeight + 18;
+
+        grid.SuspendLayout();
+        grid.Controls.Clear();
+        grid.ColumnStyles.Clear();
+        grid.RowStyles.Clear();
+        grid.ColumnCount = columnsPerRow;
+        grid.RowCount = rowCount;
+
+        for (int c = 0; c < columnsPerRow; c++)
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / columnsPerRow));
+        for (int r = 0; r < rowCount; r++)
+            grid.RowStyles.Add(new RowStyle(SizeType.Absolute, cardHeight + (r < rowCount - 1 ? rowGap : 0)));
+
+        for (int i = 0; i < cards.Length; i++)
+        {
+            int col = i % columnsPerRow;
+            int row = i / columnsPerRow;
+            cards[i].Dock = DockStyle.Fill;
+            cards[i].Margin = new Padding(0, 0, col < columnsPerRow - 1 ? rowGap : 0, row < rowCount - 1 ? rowGap : 0);
+            grid.Controls.Add(cards[i], col, row);
+        }
+        grid.ResumeLayout(true);
+    }
+
+    private void ReflowChartsGrid(int chartCols, int gap)
+    {
+        _chartsPanel.SuspendLayout();
+        _chartsPanel.Controls.Clear();
+        _chartsPanel.ColumnStyles.Clear();
+        _chartsPanel.RowStyles.Clear();
+
+        if (chartCols == 2)
+        {
+            _chartsPanel.Height = 256;
+            _chartsPanel.ColumnCount = 2;
+            _chartsPanel.RowCount = 1;
+            _chartsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 58f));
+            _chartsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 42f));
+            _chartsPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+            _chartRevenue.Margin = new Padding(0, 0, gap + 2, 0);
+            _chartTopBooks.Margin = new Padding(0);
+            _chartsPanel.Controls.Add(_chartRevenue, 0, 0);
+            _chartsPanel.Controls.Add(_chartTopBooks, 1, 0);
+        }
+        else
+        {
+            _chartsPanel.Height = 468;
+            _chartsPanel.ColumnCount = 1;
+            _chartsPanel.RowCount = 2;
+            _chartsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
+            _chartsPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 230));
+            _chartsPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 230));
+            _chartRevenue.Margin = new Padding(0, 0, 0, gap);
+            _chartTopBooks.Margin = new Padding(0);
+            _chartsPanel.Controls.Add(_chartRevenue, 0, 0);
+            _chartsPanel.Controls.Add(_chartTopBooks, 0, 1);
+        }
+        _chartsPanel.ResumeLayout(true);
+    }
+
+    private void ApplyPreset()
+    {
+        DateTime today = DateTime.Today;
+        switch (_cboPreset.SelectedItem?.ToString())
+        {
+            case "Hôm nay":
+                _dtpFrom.Value = today;
+                _dtpTo.Value = today;
+                break;
+            case "7 ngày gần nhất":
+                _dtpFrom.Value = today.AddDays(-6);
+                _dtpTo.Value = today;
+                break;
+            case "Tháng này":
+                _dtpFrom.Value = new DateTime(today.Year, today.Month, 1);
+                _dtpTo.Value = today;
+                break;
+            case "Tháng trước":
+                var firstPrev = new DateTime(today.Year, today.Month, 1).AddMonths(-1);
+                _dtpFrom.Value = firstPrev;
+                _dtpTo.Value = firstPrev.AddMonths(1).AddDays(-1);
+                break;
+            case "Năm nay":
+                _dtpFrom.Value = new DateTime(today.Year, 1, 1);
+                _dtpTo.Value = today;
+                break;
+            default:
+                return;
+        }
+        LoadData();
+    }
+
+    private void LoadData()
+    {
+        if (_dtpFrom.Value.Date > _dtpTo.Value.Date)
+        {
+            MessageBox.Show("Ngày bắt đầu không được lớn hơn ngày kết thúc.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        var s = MgrRepo.GetComprehensiveStats(_dtpFrom.Value, _dtpTo.Value);
+
+        UpdateKpi(_kpiSalesToday, _lblValSalesToday, _lblSubSalesToday, AppTheme.FormatCurrency(s.RevenueToday));
+        UpdateKpi(_kpiSalesMonth, _lblValSalesMonth, _lblSubSalesMonth, AppTheme.FormatCurrency(s.RevenuePeriod));
+        UpdateKpi(_kpiTotalOrders, _lblValTotalOrders, _lblSubTotalOrders, AppTheme.FormatNumber(s.TotalOrdersCount));
+        UpdateKpi(_kpiBooksSold, _lblValBooksSold, _lblSubBooksSold, AppTheme.FormatNumber(s.TotalBooksSold));
+        UpdateKpi(_kpiCash, _lblValCash, _lblSubCash, AppTheme.FormatCurrency(s.CashCollected));
+        UpdateKpi(_kpiTransfer, _lblValTransfer, _lblSubTransfer, AppTheme.FormatCurrency(s.TransferCollected));
+        UpdateKpi(_kpiPaidOrders, _lblValPaidOrders, _lblSubPaidOrders, AppTheme.FormatNumber(s.PaidOrdersCount));
+
+        UpdateKpi(_kpiTitles, _lblValTitles, _lblSubTitles, AppTheme.FormatNumber(s.TotalBookTitles));
+        UpdateKpi(_kpiStockQty, _lblValStockQty, _lblSubStockQty, AppTheme.FormatNumber(s.TotalStockCopies));
+        UpdateKpi(_kpiLowStock, _lblValLowStock, _lblSubLowStock, AppTheme.FormatNumber(s.LowStockCount));
+        UpdateKpi(_kpiOutStock, _lblValOutStock, _lblSubOutStock, AppTheme.FormatNumber(s.OutOfStockCount));
+        UpdateKpi(_kpiStockValue, _lblValStockValue, _lblSubStockValue, AppTheme.FormatCurrency(s.InventoryRetailValue), $"Vốn: {AppTheme.FormatCurrency(s.InventoryCostValue)}");
+        UpdateKpi(_kpiImports, _lblValImports, _lblSubImports, AppTheme.FormatNumber(s.ImportsCountPeriod));
+        UpdateKpi(_kpiExports, _lblValExports, _lblSubExports, AppTheme.FormatNumber(s.ExportsCountPeriod));
+        UpdateKpi(_kpiAudits, _lblValAudits, _lblSubAudits, AppTheme.FormatNumber(s.AuditsCountPeriod));
+
+        UpdateKpi(_kpiReceipts, _lblValReceipts, _lblSubReceipts, AppTheme.FormatCurrency(s.TotalReceiptsPeriod));
+        UpdateKpi(_kpiPayments, _lblValPayments, _lblSubPayments, AppTheme.FormatCurrency(s.TotalPaymentsPeriod));
+        UpdateKpi(_kpiAp, _lblValAp, _lblSubAp, AppTheme.FormatCurrency(s.AccountsPayableTotal));
+        UpdateKpi(_kpiAr, _lblValAr, _lblSubAr, AppTheme.FormatCurrency(s.AccountsReceivableTotal));
+        UpdateKpi(_kpiOpExp, _lblValOpExp, _lblSubOpExp, AppTheme.FormatCurrency(s.OperatingExpensesPeriod));
+        UpdateKpi(_kpiProfit, _lblValProfit, _lblSubProfit, AppTheme.FormatCurrency(s.EstimatedProfitPeriod));
+
+        UpdateKpi(_kpiStaffTotal, _lblValStaffTotal, _lblSubStaffTotal, AppTheme.FormatNumber(s.TotalStaffCount));
+        UpdateKpi(_kpiAccActive, _lblValAccActive, _lblSubAccActive, AppTheme.FormatNumber(s.ActiveAccountsCount));
+        UpdateKpi(_kpiSalesAcc, _lblValSalesAcc, _lblSubSalesAcc, AppTheme.FormatNumber(s.SalesStaffAccountsCount));
+        UpdateKpi(_kpiKhoAcc, _lblValKhoAcc, _lblSubKhoAcc, AppTheme.FormatNumber(s.WarehouseStaffAccountsCount));
+        UpdateKpi(_kpiKtAcc, _lblValKtAcc, _lblSubKtAcc, AppTheme.FormatNumber(s.AccountantAccountsCount));
+
+        _revenueData = DashRepo.GetMonthlyRevenue(6);
+        _topBooksData = DashRepo.GetTopSellingBooks();
+        _chartRevenue.Invalidate();
+        _chartTopBooks.Invalidate();
+    }
+
+    private static void UpdateKpi(Panel card, Label lblValue, Label lblSub, string value, string? subtext = null)
+    {
+        lblValue.Text = value;
+        if (subtext != null)
+        {
+            lblSub.Text = subtext;
+            lblSub.Visible = !string.IsNullOrWhiteSpace(subtext);
+        }
+        int availWidth = Math.Max(60, card.Width - card.Padding.Horizontal - 4);
+        float[] candidates = [14.5f, 13.5f, 12.5f, 11.5f, 10.5f];
+        foreach (float size in candidates)
+        {
+            using var probeFont = new Font("Segoe UI", size, FontStyle.Bold);
+            var measured = TextRenderer.MeasureText(lblValue.Text, probeFont);
+            if (measured.Width <= availWidth || size <= 10.5f)
+            {
+                if (Math.Abs(lblValue.Font.Size - size) > 0.1f)
+                    lblValue.Font = new Font("Segoe UI", size, FontStyle.Bold);
+                break;
+            }
+        }
+    }
+}
