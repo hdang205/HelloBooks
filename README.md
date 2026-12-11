@@ -1,4 +1,4 @@
-# Pastel Bookstore
+# Hello Bookstore
 
 Ứng dụng desktop quản lý nhà sách được xây dựng bằng **C# và .NET 8 Windows Forms**. Hệ thống sử dụng **SQL Server** để lưu trữ dữ liệu, hỗ trợ các nghiệp vụ bán hàng, kho, kế toán, chăm sóc khách hàng và quản lý.
 
