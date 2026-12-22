@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.ComponentModel;
 using BookstoreManagementSystem.Data;
 using BookstoreManagementSystem.Models;
@@ -15,10 +16,21 @@ public sealed partial class CustomersView : UserControl
     private const int PageSize = 15;
     private List<Customer> _items = new();
     private bool _initialized;
+    private bool _isLoading;
+    private readonly Label _loadingState;
 
     public CustomersView()
     {
         InitializeComponent();
+        _loadingState = new Label
+        {
+            Text = "Đang tải danh sách khách hàng...",
+            Dock = DockStyle.Fill,
+            TextAlign = ContentAlignment.MiddleCenter,
+            Font = AppTheme.FontSubtitle,
+            ForeColor = AppTheme.TextSecondary,
+            BackColor = Color.White
+        };
     }
 
     private bool IsInDesignMode() =>
@@ -29,7 +41,7 @@ public sealed partial class CustomersView : UserControl
         _repo ??= new CustomerRepository();
     }
 
-    private void CustomersView_Load(object? sender, EventArgs e)
+    private async void CustomersView_Load(object? sender, EventArgs e)
     {
         if (IsInDesignMode())
             return;
@@ -45,11 +57,13 @@ public sealed partial class CustomersView : UserControl
         _btnExport.Visible = SessionContext.HasPermission(ModuleCodes.Customers, PermissionActions.Export);
 
         _initialized = false;
+        Controls.Add(_loadingState);
+        _loadingState.BringToFront();
         if (_cboTier.Items.Count > 0 && _cboTier.SelectedIndex < 0)
             _cboTier.SelectedIndex = 0;
 
         _initialized = true;
-        LoadData();
+        await LoadInitialDataAsync();
     }
 
     private void CardPanel_Paint(object? sender, PaintEventArgs e)
@@ -183,6 +197,52 @@ public sealed partial class CustomersView : UserControl
         EnsureRepository();
 
         var paged = _repo!.GetPaged(_txtSearch.Text, _cboTier.SelectedItem?.ToString(), _currentPage, PageSize);
+        BindData(paged);
+    }
+
+    private async Task LoadInitialDataAsync()
+    {
+        if (_isLoading || IsDisposed)
+            return;
+
+        _isLoading = true;
+        var timer = Stopwatch.StartNew();
+        var repository = _repo!;
+        string search = _txtSearch.Text;
+        string? tier = _cboTier.SelectedItem?.ToString();
+        int page = _currentPage;
+
+        try
+        {
+            var paged = await StartupPerformance.MeasureAsync(
+                "Customer service initial database query",
+                () => Task.Run(() => repository.GetPaged(search, tier, page, PageSize)));
+
+            if (IsDisposed || Disposing)
+                return;
+
+            BindData(paged);
+            _loadingState.Visible = false;
+        }
+        catch (Exception ex)
+        {
+            StartupPerformance.RecordFailure("Customer service initial load", ex);
+            if (IsDisposed || Disposing)
+                return;
+
+            _loadingState.Text = $"Không thể tải dữ liệu khách hàng:\n{ex.Message}";
+            _loadingState.Visible = true;
+            MessageBox.Show($"Không thể tải dữ liệu khách hàng:\n{ex.Message}", "Lỗi truy vấn", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+        finally
+        {
+            _isLoading = false;
+            StartupPerformance.Record("Customer service initial load and binding", timer.Elapsed);
+        }
+    }
+
+    private void BindData(PagedResult<Customer> paged)
+    {
         _items = paged.Items;
 
         _grid.DataSource = _items.Select(c => new

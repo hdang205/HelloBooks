@@ -14,12 +14,6 @@ public sealed partial class ManagerMainForm
     private System.Windows.Forms.Button _btnNavStaff = null!;
     private System.Windows.Forms.Button _btnNavAccounts = null!;
     private System.Windows.Forms.Button _btnNavPermissions = null!;
-    private System.Windows.Forms.Button _btnNavTrackSales = null!;
-    private System.Windows.Forms.Button _btnNavTrackWarehouse = null!;
-    private System.Windows.Forms.Button _btnNavTrackAccounting = null!;
-    private System.Windows.Forms.Button _btnNavInventoryReports = null!;
-    private System.Windows.Forms.Button _btnNavSalesReports = null!;
-    private System.Windows.Forms.Button _btnNavBusinessReports = null!;
     private System.Windows.Forms.Button _btnNavAuditLogs = null!;
     private System.Windows.Forms.Button _btnNavSettings = null!;
     private System.Windows.Forms.Panel _brandPanel = null!;
@@ -56,12 +50,6 @@ public sealed partial class ManagerMainForm
         this._btnNavStaff = new System.Windows.Forms.Button();
         this._btnNavAccounts = new System.Windows.Forms.Button();
         this._btnNavPermissions = new System.Windows.Forms.Button();
-        this._btnNavTrackSales = new System.Windows.Forms.Button();
-        this._btnNavTrackWarehouse = new System.Windows.Forms.Button();
-        this._btnNavTrackAccounting = new System.Windows.Forms.Button();
-        this._btnNavInventoryReports = new System.Windows.Forms.Button();
-        this._btnNavSalesReports = new System.Windows.Forms.Button();
-        this._btnNavBusinessReports = new System.Windows.Forms.Button();
         this._btnNavAuditLogs = new System.Windows.Forms.Button();
         this._btnNavSettings = new System.Windows.Forms.Button();
         this._brandPanel = new System.Windows.Forms.Panel();
@@ -291,144 +279,6 @@ public sealed partial class ManagerMainForm
         this._btnNavPermissions.UseVisualStyleBackColor = false;
 
         // 
-        // _btnNavTrackSales
-        // 
-        this._btnNavTrackSales.AutoEllipsis = true;
-        this._btnNavTrackSales.BackColor = System.Drawing.Color.FromArgb(250, 231, 239);
-        this._btnNavTrackSales.Cursor = System.Windows.Forms.Cursors.Hand;
-        this._btnNavTrackSales.FlatAppearance.BorderSize = 0;
-        this._btnNavTrackSales.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(252, 217, 231);
-        this._btnNavTrackSales.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this._btnNavTrackSales.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-        this._btnNavTrackSales.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        this._btnNavTrackSales.Location = new System.Drawing.Point(8, 272);
-        this._btnNavTrackSales.Margin = new System.Windows.Forms.Padding(0, 0, 0, 3);
-        this._btnNavTrackSales.Name = "_btnNavTrackSales";
-        this._btnNavTrackSales.Padding = new System.Windows.Forms.Padding(4, 0, 4, 0);
-        this._btnNavTrackSales.Size = new System.Drawing.Size(212, 35);
-        this._btnNavTrackSales.TabIndex = 7;
-        this._btnNavTrackSales.Tag = "Theo dõi hoạt động bán hàng";
-        this._btnNavTrackSales.Text = "  Theo dõi hoạt động bán hàng";
-        this._btnNavTrackSales.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this._btnNavTrackSales.UseMnemonic = false;
-        this._btnNavTrackSales.UseVisualStyleBackColor = false;
-
-        // 
-        // _btnNavTrackWarehouse
-        // 
-        this._btnNavTrackWarehouse.AutoEllipsis = true;
-        this._btnNavTrackWarehouse.BackColor = System.Drawing.Color.FromArgb(250, 231, 239);
-        this._btnNavTrackWarehouse.Cursor = System.Windows.Forms.Cursors.Hand;
-        this._btnNavTrackWarehouse.FlatAppearance.BorderSize = 0;
-        this._btnNavTrackWarehouse.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(252, 217, 231);
-        this._btnNavTrackWarehouse.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this._btnNavTrackWarehouse.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-        this._btnNavTrackWarehouse.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        this._btnNavTrackWarehouse.Location = new System.Drawing.Point(8, 310);
-        this._btnNavTrackWarehouse.Margin = new System.Windows.Forms.Padding(0, 0, 0, 3);
-        this._btnNavTrackWarehouse.Name = "_btnNavTrackWarehouse";
-        this._btnNavTrackWarehouse.Padding = new System.Windows.Forms.Padding(4, 0, 4, 0);
-        this._btnNavTrackWarehouse.Size = new System.Drawing.Size(212, 35);
-        this._btnNavTrackWarehouse.TabIndex = 8;
-        this._btnNavTrackWarehouse.Tag = "Theo dõi hoạt động kho";
-        this._btnNavTrackWarehouse.Text = "  Theo dõi hoạt động kho";
-        this._btnNavTrackWarehouse.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this._btnNavTrackWarehouse.UseMnemonic = false;
-        this._btnNavTrackWarehouse.UseVisualStyleBackColor = false;
-
-        // 
-        // _btnNavTrackAccounting
-        // 
-        this._btnNavTrackAccounting.AutoEllipsis = true;
-        this._btnNavTrackAccounting.BackColor = System.Drawing.Color.FromArgb(250, 231, 239);
-        this._btnNavTrackAccounting.Cursor = System.Windows.Forms.Cursors.Hand;
-        this._btnNavTrackAccounting.FlatAppearance.BorderSize = 0;
-        this._btnNavTrackAccounting.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(252, 217, 231);
-        this._btnNavTrackAccounting.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this._btnNavTrackAccounting.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-        this._btnNavTrackAccounting.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        this._btnNavTrackAccounting.Location = new System.Drawing.Point(8, 348);
-        this._btnNavTrackAccounting.Margin = new System.Windows.Forms.Padding(0, 0, 0, 3);
-        this._btnNavTrackAccounting.Name = "_btnNavTrackAccounting";
-        this._btnNavTrackAccounting.Padding = new System.Windows.Forms.Padding(4, 0, 4, 0);
-        this._btnNavTrackAccounting.Size = new System.Drawing.Size(212, 35);
-        this._btnNavTrackAccounting.TabIndex = 9;
-        this._btnNavTrackAccounting.Tag = "Theo dõi hoạt động kế toán";
-        this._btnNavTrackAccounting.Text = "  Theo dõi hoạt động kế toán";
-        this._btnNavTrackAccounting.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this._btnNavTrackAccounting.UseMnemonic = false;
-        this._btnNavTrackAccounting.UseVisualStyleBackColor = false;
-
-        // 
-        // _btnNavInventoryReports
-        // 
-        this._btnNavInventoryReports.AutoEllipsis = true;
-        this._btnNavInventoryReports.BackColor = System.Drawing.Color.FromArgb(250, 231, 239);
-        this._btnNavInventoryReports.Cursor = System.Windows.Forms.Cursors.Hand;
-        this._btnNavInventoryReports.FlatAppearance.BorderSize = 0;
-        this._btnNavInventoryReports.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(252, 217, 231);
-        this._btnNavInventoryReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this._btnNavInventoryReports.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-        this._btnNavInventoryReports.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        this._btnNavInventoryReports.Location = new System.Drawing.Point(8, 386);
-        this._btnNavInventoryReports.Margin = new System.Windows.Forms.Padding(0, 0, 0, 3);
-        this._btnNavInventoryReports.Name = "_btnNavInventoryReports";
-        this._btnNavInventoryReports.Padding = new System.Windows.Forms.Padding(4, 0, 4, 0);
-        this._btnNavInventoryReports.Size = new System.Drawing.Size(212, 35);
-        this._btnNavInventoryReports.TabIndex = 10;
-        this._btnNavInventoryReports.Tag = "Báo cáo tồn kho";
-        this._btnNavInventoryReports.Text = "  Báo cáo tồn kho";
-        this._btnNavInventoryReports.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this._btnNavInventoryReports.UseMnemonic = false;
-        this._btnNavInventoryReports.UseVisualStyleBackColor = false;
-
-        // 
-        // _btnNavSalesReports
-        // 
-        this._btnNavSalesReports.AutoEllipsis = true;
-        this._btnNavSalesReports.BackColor = System.Drawing.Color.FromArgb(250, 231, 239);
-        this._btnNavSalesReports.Cursor = System.Windows.Forms.Cursors.Hand;
-        this._btnNavSalesReports.FlatAppearance.BorderSize = 0;
-        this._btnNavSalesReports.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(252, 217, 231);
-        this._btnNavSalesReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this._btnNavSalesReports.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-        this._btnNavSalesReports.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        this._btnNavSalesReports.Location = new System.Drawing.Point(8, 424);
-        this._btnNavSalesReports.Margin = new System.Windows.Forms.Padding(0, 0, 0, 3);
-        this._btnNavSalesReports.Name = "_btnNavSalesReports";
-        this._btnNavSalesReports.Padding = new System.Windows.Forms.Padding(4, 0, 4, 0);
-        this._btnNavSalesReports.Size = new System.Drawing.Size(212, 35);
-        this._btnNavSalesReports.TabIndex = 11;
-        this._btnNavSalesReports.Tag = "Báo cáo thống kê";
-        this._btnNavSalesReports.Text = "  Báo cáo thống kê";
-        this._btnNavSalesReports.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this._btnNavSalesReports.UseMnemonic = false;
-        this._btnNavSalesReports.UseVisualStyleBackColor = false;
-
-        // 
-        // _btnNavBusinessReports
-        // 
-        this._btnNavBusinessReports.AutoEllipsis = true;
-        this._btnNavBusinessReports.BackColor = System.Drawing.Color.FromArgb(250, 231, 239);
-        this._btnNavBusinessReports.Cursor = System.Windows.Forms.Cursors.Hand;
-        this._btnNavBusinessReports.FlatAppearance.BorderSize = 0;
-        this._btnNavBusinessReports.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(252, 217, 231);
-        this._btnNavBusinessReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this._btnNavBusinessReports.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-        this._btnNavBusinessReports.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        this._btnNavBusinessReports.Location = new System.Drawing.Point(8, 462);
-        this._btnNavBusinessReports.Margin = new System.Windows.Forms.Padding(0, 0, 0, 3);
-        this._btnNavBusinessReports.Name = "_btnNavBusinessReports";
-        this._btnNavBusinessReports.Padding = new System.Windows.Forms.Padding(4, 0, 4, 0);
-        this._btnNavBusinessReports.Size = new System.Drawing.Size(212, 35);
-        this._btnNavBusinessReports.TabIndex = 12;
-        this._btnNavBusinessReports.Tag = "Hiệu quả kinh doanh";
-        this._btnNavBusinessReports.Text = "  Hiệu quả kinh doanh";
-        this._btnNavBusinessReports.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this._btnNavBusinessReports.UseMnemonic = false;
-        this._btnNavBusinessReports.UseVisualStyleBackColor = false;
-
-        // 
         // _btnNavAuditLogs
         // 
         this._btnNavAuditLogs.AutoEllipsis = true;
@@ -485,12 +335,6 @@ public sealed partial class ManagerMainForm
         this._navFlow.Controls.Add(this._btnNavStaff);
         this._navFlow.Controls.Add(this._btnNavAccounts);
         this._navFlow.Controls.Add(this._btnNavPermissions);
-        this._navFlow.Controls.Add(this._btnNavTrackSales);
-        this._navFlow.Controls.Add(this._btnNavTrackWarehouse);
-        this._navFlow.Controls.Add(this._btnNavTrackAccounting);
-        this._navFlow.Controls.Add(this._btnNavInventoryReports);
-        this._navFlow.Controls.Add(this._btnNavSalesReports);
-        this._navFlow.Controls.Add(this._btnNavBusinessReports);
         this._navFlow.Controls.Add(this._btnNavAuditLogs);
         this._navFlow.Controls.Add(this._btnNavSettings);
         this._navFlow.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -637,7 +481,7 @@ public sealed partial class ManagerMainForm
         this._lblPreviewDesc.Name = "_lblPreviewDesc";
         this._lblPreviewDesc.Size = new System.Drawing.Size(1094, 60);
         this._lblPreviewDesc.TabIndex = 1;
-        this._lblPreviewDesc.Text = "Khi chạy ứng dụng, Dashboard tổng hợp và các màn hình quản lý sách, nhân sự, tài khoản, theo dõi bộ phận, báo cáo và cài đặt hệ thống sẽ tự động nạp vào Panel _contentHost theo phân quyền.";
+        this._lblPreviewDesc.Text = "Chọn một mục trên thanh bên trái để mở màn hình theo quyền truy cập.";
         this._lblPreviewDesc.UseMnemonic = false;
 
         // 

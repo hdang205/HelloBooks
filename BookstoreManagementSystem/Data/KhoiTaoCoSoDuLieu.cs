@@ -10,21 +10,24 @@ public static class DatabaseInitializer
         EnsureDatabaseExists();
 
         using var conn = DbConnectionFactory.CreateConnection();
-        conn.Open();
+        StartupPerformance.Measure("SQL Server connection (application database)", conn.Open);
 
-        EnsureSchemaAndIndexes(conn);
-        AccountingWarehouseSchemaSeeder.EnsureExtendedSchema(conn);
-        EnsureReferenceSeedData(conn);
-        EnsureDefaultUsers(conn);
-        EnsureSampleOrders(conn);
-        AccountingWarehouseSchemaSeeder.EnsureRolesAndPermissions(conn);
+        StartupPerformance.Measure("Database schema and seed initialization", () =>
+        {
+            EnsureSchemaAndIndexes(conn);
+            AccountingWarehouseSchemaSeeder.EnsureExtendedSchema(conn);
+            EnsureReferenceSeedData(conn);
+            EnsureDefaultUsers(conn);
+            EnsureSampleOrders(conn);
+            AccountingWarehouseSchemaSeeder.EnsureRolesAndPermissions(conn);
+        });
     }
 
     private static void EnsureDatabaseExists()
     {
         string dbName = DbConnectionFactory.GetDatabaseName();
         using var masterConn = DbConnectionFactory.CreateMasterConnection();
-        masterConn.Open();
+        StartupPerformance.Measure("SQL Server connection (master database)", masterConn.Open);
 
         const string createDbSql = """
             IF DB_ID(@DbName) IS NULL

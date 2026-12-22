@@ -53,4 +53,9 @@ public sealed partial class ReconciliationDialog : Form
             MessageBox.Show($"Lỗi đối soát: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
+
+    private void _lblOrderInfo_Click(object sender, EventArgs e)
+    {
+
+    }
 }

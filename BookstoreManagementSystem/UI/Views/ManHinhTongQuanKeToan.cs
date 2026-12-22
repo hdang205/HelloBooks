@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.ComponentModel;
 using BookstoreManagementSystem.Data;
 using BookstoreManagementSystem.Models;
@@ -17,11 +18,22 @@ public partial class AccountingDashboardView : UserControl
     private List<ChartPoint> _expenseData = new();
     private List<ChartPoint> _debtData = new();
     private bool _loaded;
+    private bool _isLoading;
+    private readonly Label _loadingState;
 
     public AccountingDashboardView()
     {
         InitializeComponent();
         DoubleBuffered = true;
+        _loadingState = new Label
+        {
+            Text = "Đang tải dữ liệu tổng quan kế toán...",
+            Dock = DockStyle.Fill,
+            TextAlign = ContentAlignment.MiddleCenter,
+            Font = AppTheme.FontSubtitle,
+            ForeColor = AppTheme.TextSecondary,
+            BackColor = Color.White
+        };
         Load += AccountingDashboardView_Load;
     }
 
@@ -32,6 +44,8 @@ public partial class AccountingDashboardView : UserControl
         if (DesignMode || IsInDesignMode() || _loaded) return;
         _loaded = true;
 
+        Controls.Add(_loadingState);
+        _loadingState.BringToFront();
         SessionContext.RequirePermission(ModuleCodes.AccDashboard, PermissionActions.View);
         _cboPreset.SelectedIndex = 2; // Tháng này -> calls ApplyPreset -> LoadData
     }
@@ -42,10 +56,10 @@ public partial class AccountingDashboardView : UserControl
         ApplyPreset();
     }
 
-    private void _btnRefresh_Click(object? sender, EventArgs e)
+    private async void _btnRefresh_Click(object? sender, EventArgs e)
     {
         if (DesignMode || IsInDesignMode()) return;
-        LoadData();
+        await LoadDataAsync();
     }
 
     private void _chartDaily_Paint(object? sender, PaintEventArgs e)
@@ -164,10 +178,10 @@ public partial class AccountingDashboardView : UserControl
             default:
                 return;
         }
-        LoadData();
+        _ = LoadDataAsync();
     }
 
-    private void LoadData()
+    private async Task LoadDataAsync()
     {
         if (_dtpFrom.Value.Date > _dtpTo.Value.Date)
         {
@@ -175,84 +189,154 @@ public partial class AccountingDashboardView : UserControl
             return;
         }
 
-        var stats = Repo.GetDashboardStats(_dtpFrom.Value, _dtpTo.Value);
-        var visibleKpis = new List<Panel>();
-        var visibleCharts = new List<Panel>();
-        var notes = new List<string>();
+        if (_isLoading || IsDisposed)
+            return;
 
-        if (stats.CanViewRevenue)
+        _isLoading = true;
+        var timer = Stopwatch.StartNew();
+        _loadingState.Text = "Đang tải dữ liệu tổng quan kế toán...";
+        _loadingState.Visible = true;
+        _loadingState.BringToFront();
+        SetFilterControlsEnabled(false);
+
+        var accountingRepository = Repo;
+        DateTime fromDate = _dtpFrom.Value;
+        DateTime toDate = _dtpTo.Value;
+
+        try
         {
-            _lblValToday.Text = $"{stats.RevenueToday:N0} đ";
-            _lblValPeriod.Text = $"{stats.RevenuePeriod:N0} đ";
-            visibleKpis.Add(_kpiToday);
-            visibleKpis.Add(_kpiPeriod);
+            var data = await StartupPerformance.MeasureAsync(
+                "Accounting dashboard database queries",
+                () => Task.Run(() =>
+                {
+                    var stats = accountingRepository.GetDashboardStats(fromDate, toDate);
+                    var daily = stats.CanViewRevenue
+                        ? accountingRepository.GetDailyRevenueChart(fromDate, toDate)
+                        : new List<ChartPoint>();
+                    var methods = stats.CanViewRevenue
+                        ? accountingRepository.GetPaymentMethodDistribution(fromDate, toDate)
+                        : new List<ChartPoint>();
+                    var expenses = stats.CanViewExpenses
+                        ? accountingRepository.GetExpenseByCategoryChart(fromDate, toDate)
+                        : new List<ChartPoint>();
+                    var cashflow = stats.CanViewReceipts && stats.CanViewExpenses
+                        ? accountingRepository.GetMonthlyCashflowChart(6)
+                        : new List<ChartPoint>();
+                    var debts = stats.CanViewDebts
+                        ? accountingRepository.GetDebtOverviewChart()
+                        : new List<ChartPoint>();
 
-            _dailyData = Repo.GetDailyRevenueChart(_dtpFrom.Value, _dtpTo.Value);
-            _methodData = Repo.GetPaymentMethodDistribution(_dtpFrom.Value, _dtpTo.Value);
-            visibleCharts.Add(_chartDaily);
-            visibleCharts.Add(_chartMethod);
-            _chartDaily.Invalidate();
-            _chartMethod.Invalidate();
+                    return (Stats: stats, Daily: daily, Methods: methods, Expenses: expenses, Cashflow: cashflow, Debts: debts);
+                }));
+
+            if (IsDisposed || Disposing)
+                return;
+
+            var stats = data.Stats;
+            _dailyData = data.Daily;
+            _methodData = data.Methods;
+            _expenseData = data.Expenses;
+            _cashflowData = data.Cashflow;
+            _debtData = data.Debts;
+
+            var visibleKpis = new List<Panel>();
+            var visibleCharts = new List<Panel>();
+            var notes = new List<string>();
+
+            if (stats.CanViewRevenue)
+            {
+                _lblValToday.Text = $"{stats.RevenueToday:N0} đ";
+                _lblValPeriod.Text = $"{stats.RevenuePeriod:N0} đ";
+                visibleKpis.Add(_kpiToday);
+                visibleKpis.Add(_kpiPeriod);
+
+                visibleCharts.Add(_chartDaily);
+                visibleCharts.Add(_chartMethod);
+                _chartDaily.Invalidate();
+                _chartMethod.Invalidate();
+            }
+
+            if (stats.CanViewReceipts)
+            {
+                _lblValCash.Text = $"{stats.CashCollectedPeriod:N0} đ";
+                _lblValQr.Text = $"{stats.QrCollectedPeriod:N0} đ";
+                visibleKpis.Add(_kpiCash);
+                visibleKpis.Add(_kpiQr);
+            }
+
+            if (stats.CanViewExpenses)
+            {
+                _lblValExpense.Text = $"{stats.OperatingExpensesPeriod:N0} đ";
+                visibleKpis.Add(_kpiExpense);
+
+                visibleCharts.Add(_chartExpense);
+                _chartExpense.Invalidate();
+            }
+
+            if (stats.CanViewReceipts && stats.CanViewExpenses)
+            {
+                visibleCharts.Add(_chartCashflow);
+                _chartCashflow.Invalidate();
+            }
+
+            if (stats.CanViewProfit)
+            {
+                _lblValProfit.Text = $"{stats.EstimatedProfitPeriod:N0} đ";
+                visibleKpis.Add(_kpiProfit);
+
+                string costNote = stats.HasCostBasisForAllSoldItems
+                    ? string.Empty
+                    : "Chưa đủ giá vốn nhập kho cho toàn bộ sách.";
+                notes.Add($"Lợi nhuận ước tính = Doanh thu thuần - Giá vốn ({AppTheme.FormatCurrency(stats.EstimatedCogsPeriod)}) - Chi phí hoạt động. {costNote}".Trim());
+            }
+
+            if (stats.CanViewDebts)
+            {
+                _lblValAr.Text = $"{stats.AccountsReceivableTotal:N0} đ";
+                _lblValAp.Text = $"{stats.AccountsPayableTotal:N0} đ";
+                visibleKpis.Add(_kpiAr);
+                visibleKpis.Add(_kpiAp);
+
+                visibleCharts.Add(_chartDebt);
+                _chartDebt.Invalidate();
+            }
+
+            if (stats.CanViewReconciliation)
+                notes.Add($"Chờ đối soát: {stats.UnreconciledCount} đơn ({stats.UnreconciledAmount:N0} đ).");
+
+            RebuildAllowedKpiCards(visibleKpis);
+            RebuildAllowedCharts(visibleCharts);
+
+            _lblNote.Text = visibleKpis.Count == 0
+                ? "Tài khoản hiện chỉ có quyền xem Tổng quan kế toán và chưa được cấp quyền xem chi tiết doanh thu / thu chi / công nợ."
+                : string.Join(" ", notes);
+
+            _loadingState.Visible = false;
         }
-
-        if (stats.CanViewReceipts)
+        catch (Exception ex)
         {
-            _lblValCash.Text = $"{stats.CashCollectedPeriod:N0} đ";
-            _lblValQr.Text = $"{stats.QrCollectedPeriod:N0} đ";
-            visibleKpis.Add(_kpiCash);
-            visibleKpis.Add(_kpiQr);
-        }
+            StartupPerformance.RecordFailure("Accounting dashboard load", ex);
+            if (IsDisposed || Disposing)
+                return;
 
-        if (stats.CanViewExpenses)
+            _loadingState.Text = $"Không thể tải dữ liệu tổng quan kế toán:\n{ex.Message}";
+            _loadingState.Visible = true;
+            MessageBox.Show($"Không thể tải dữ liệu tổng quan kế toán:\n{ex.Message}", "Lỗi truy vấn", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+        finally
         {
-            _lblValExpense.Text = $"{stats.OperatingExpensesPeriod:N0} đ";
-            visibleKpis.Add(_kpiExpense);
-
-            _expenseData = Repo.GetExpenseByCategoryChart(_dtpFrom.Value, _dtpTo.Value);
-            visibleCharts.Add(_chartExpense);
-            _chartExpense.Invalidate();
+            _isLoading = false;
+            if (!IsDisposed && !Disposing)
+                SetFilterControlsEnabled(true);
+            StartupPerformance.Record("Accounting dashboard data load and binding", timer.Elapsed);
         }
+    }
 
-        if (stats.CanViewReceipts && stats.CanViewExpenses)
-        {
-            _cashflowData = Repo.GetMonthlyCashflowChart(6);
-            visibleCharts.Add(_chartCashflow);
-            _chartCashflow.Invalidate();
-        }
-
-        if (stats.CanViewProfit)
-        {
-            _lblValProfit.Text = $"{stats.EstimatedProfitPeriod:N0} đ";
-            visibleKpis.Add(_kpiProfit);
-
-            string costNote = stats.HasCostBasisForAllSoldItems
-                ? string.Empty
-                : "Chưa đủ giá vốn nhập kho cho toàn bộ sách.";
-            notes.Add($"Lợi nhuận ước tính = Doanh thu thuần - Giá vốn ({AppTheme.FormatCurrency(stats.EstimatedCogsPeriod)}) - Chi phí hoạt động. {costNote}".Trim());
-        }
-
-        if (stats.CanViewDebts)
-        {
-            _lblValAr.Text = $"{stats.AccountsReceivableTotal:N0} đ";
-            _lblValAp.Text = $"{stats.AccountsPayableTotal:N0} đ";
-            visibleKpis.Add(_kpiAr);
-            visibleKpis.Add(_kpiAp);
-
-            _debtData = Repo.GetDebtOverviewChart();
-            visibleCharts.Add(_chartDebt);
-            _chartDebt.Invalidate();
-        }
-
-        if (stats.CanViewReconciliation)
-        {
-            notes.Add($"Chờ đối soát: {stats.UnreconciledCount} đơn ({stats.UnreconciledAmount:N0} đ).");
-        }
-
-        RebuildAllowedKpiCards(visibleKpis);
-        RebuildAllowedCharts(visibleCharts);
-
-        _lblNote.Text = visibleKpis.Count == 0
-            ? "Tài khoản hiện chỉ có quyền xem Tổng quan kế toán và chưa được cấp quyền xem chi tiết doanh thu / thu chi / công nợ."
-            : string.Join(" ", notes);
+    private void SetFilterControlsEnabled(bool enabled)
+    {
+        _cboPreset.Enabled = enabled;
+        _dtpFrom.Enabled = enabled;
+        _dtpTo.Enabled = enabled;
+        _btnRefresh.Enabled = enabled;
     }
 }

@@ -109,6 +109,7 @@ partial class ReportsView
         this._dtpFrom.Name = "_dtpFrom";
         this._dtpFrom.Size = new System.Drawing.Size(115, 29);
         this._dtpFrom.TabIndex = 2;
+        this._dtpFrom.ValueChanged += new System.EventHandler(this._dtpRange_ValueChanged);
         // 
         // _lblTo
         // 
@@ -130,6 +131,7 @@ partial class ReportsView
         this._dtpTo.Name = "_dtpTo";
         this._dtpTo.Size = new System.Drawing.Size(115, 29);
         this._dtpTo.TabIndex = 4;
+        this._dtpTo.ValueChanged += new System.EventHandler(this._dtpRange_ValueChanged);
         // 
         // _btnRun
         // 

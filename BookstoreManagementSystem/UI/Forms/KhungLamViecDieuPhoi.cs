@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.ComponentModel;
 using BookstoreManagementSystem.Data;
 using BookstoreManagementSystem.Models;
@@ -43,7 +44,7 @@ public sealed class RoleWorkspaceShellController
         public required string ModuleCode { get; init; }
         public required Func<UserControl>? ViewFactory { get; init; }
         public required Action? OnActionClick { get; init; }
-        public Action? Activate { get; set; }
+        public Func<Task>? Activate { get; set; }
     }
 
     public bool RestartToLogin { get; private set; }
@@ -108,10 +109,10 @@ public sealed class RoleWorkspaceShellController
             ViewFactory = viewFactory,
             OnActionClick = null
         };
-        entry.Activate = () => ActivateViewEntry(entry);
+        entry.Activate = () => ActivateViewEntryAsync(entry);
         button.Tag = title;
         _navToolTip.SetToolTip(button, title);
-        button.Click += (_, _) => entry.Activate();
+        button.Click += async (_, _) => await entry.Activate!();
         _entries.Add(entry);
     }
 
@@ -125,36 +126,49 @@ public sealed class RoleWorkspaceShellController
             ViewFactory = null,
             OnActionClick = onClick
         };
-        entry.Activate = () => ActivateActionEntry(entry);
+        entry.Activate = () => ActivateActionEntryAsync(entry);
         button.Tag = title;
         _navToolTip.SetToolTip(button, title);
-        button.Click += (_, _) => entry.Activate();
+        button.Click += async (_, _) => await entry.Activate!();
         _entries.Add(entry);
     }
 
-    public void HandleLoad(Action configureEntries)
+    public async Task HandleLoadAsync(Action configureEntries, SystemSettingsModel? initialSettings)
     {
         if (IsDesignTime(_hostForm))
             return;
 
+        var timer = Stopwatch.StartNew();
         AuthorizationService.EnsureWorkspaceAccess(_expectedWorkspace);
 
         var user = SessionContext.CurrentUser;
         _lblUserInfo.Text = user != null ? $"{user.FullName} · {user.RoleName}" : "Chưa đăng nhập";
 
-        ApplyStoreBranding(LoadInitialSettings());
-        if (!_workspaceInitialized)
+        ShowLoadingStatus("Đang tải phân hệ được cấp quyền...");
+        try
         {
-            _entries.Clear();
-            configureEntries();
-            ReportSettingsRepository.SettingsUpdated += OnStoreSettingsUpdated;
-            SessionContext.PermissionsChanged += OnSessionPermissionsChanged;
-            _workspaceInitialized = true;
-        }
+            SystemSettingsModel settings = initialSettings ??
+                await StartupPerformance.MeasureAsync(
+                    "Workspace branding settings",
+                    () => Task.Run(LoadInitialSettings));
+            ApplyStoreBranding(settings);
+            if (!_workspaceInitialized)
+            {
+                _entries.Clear();
+                configureEntries();
+                ReportSettingsRepository.SettingsUpdated += OnStoreSettingsUpdated;
+                SessionContext.PermissionsChanged += OnSessionPermissionsChanged;
+                _workspaceInitialized = true;
+            }
 
-        _loadCompleted = true;
-        RebuildNavigationAndSelectFirst();
-        ApplyResponsiveSidebar();
+            _loadCompleted = true;
+            await RebuildNavigationAndSelectFirstAsync();
+            ApplyResponsiveSidebar();
+        }
+        finally
+        {
+            StartupPerformance.Record("Workspace shell initialization", timer.Elapsed);
+        }
     }
 
     public void HandleResize()
@@ -210,13 +224,13 @@ public sealed class RoleWorkspaceShellController
         }
     }
 
-    private void RebuildNavigationAndSelectFirst()
+    private async Task RebuildNavigationAndSelectFirstAsync()
     {
         _navFlow.SuspendLayout();
         _navFlow.Controls.Clear();
         _activeButton = null;
 
-        Action? selectFirstNav = null;
+        Func<Task>? selectFirstNav = null;
         foreach (var entry in _entries)
         {
             ResetButtonVisual(entry.Button);
@@ -230,18 +244,20 @@ public sealed class RoleWorkspaceShellController
         _navFlow.ResumeLayout(true);
 
         if (selectFirstNav != null)
-            selectFirstNav();
+            await selectFirstNav();
         else
             ShowControlledAccessMessage("Tài khoản hiện tại chưa được cấp quyền XEM chức năng nào trong phân hệ này. Vui lòng liên hệ Admin.");
 
         ApplyResponsiveSidebar();
     }
 
-    private void ActivateViewEntry(NavEntry entry)
+    private async Task ActivateViewEntryAsync(NavEntry entry)
     {
         try
         {
-            SessionContext.ForceSyncPermissions();
+            await StartupPerformance.MeasureAsync(
+                "Workspace permission sync",
+                () => Task.Run(SessionContext.ForceSyncPermissions));
             if (SessionContext.DefaultWorkspace != _expectedWorkspace)
             {
                 MessageBox.Show("Vai trò tài khoản đã thay đổi. Vui lòng đăng nhập lại.", "Thông báo bảo mật", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -253,10 +269,16 @@ public sealed class RoleWorkspaceShellController
             if (!SessionContext.HasPermission(entry.ModuleCode, PermissionActions.View))
                 throw new UnauthorizedAccessException($"Tài khoản hiện tại không có quyền VIEW trên phân hệ '{entry.ModuleCode}'.");
 
-            var view = entry.ViewFactory!();
             SetActiveButton(entry.Button);
             _lblHeaderTitle.Text = entry.Title;
+            await Task.Yield();
+            if (_hostForm.IsDisposed || _hostForm.Disposing)
+                return;
+
+            var viewTimer = Stopwatch.StartNew();
+            var view = entry.ViewFactory!();
             LoadView(view);
+            StartupPerformance.Record("Initial view construction and attachment", viewTimer.Elapsed);
         }
         catch (UnauthorizedAccessException ex)
         {
@@ -265,11 +287,13 @@ public sealed class RoleWorkspaceShellController
         }
     }
 
-    private void ActivateActionEntry(NavEntry entry)
+    private async Task ActivateActionEntryAsync(NavEntry entry)
     {
         try
         {
-            SessionContext.ForceSyncPermissions();
+            await StartupPerformance.MeasureAsync(
+                "Workspace permission sync",
+                () => Task.Run(SessionContext.ForceSyncPermissions));
             SessionContext.RequirePermission(entry.ModuleCode, PermissionActions.View);
             entry.OnActionClick?.Invoke();
         }
@@ -279,7 +303,7 @@ public sealed class RoleWorkspaceShellController
         }
     }
 
-    private void OnSessionPermissionsChanged()
+    private async void OnSessionPermissionsChanged()
     {
         if (_hostForm.IsDisposed) return;
         if (_hostForm.InvokeRequired)
@@ -294,7 +318,7 @@ public sealed class RoleWorkspaceShellController
             _hostForm.Close();
             return;
         }
-        RebuildNavigationAndSelectFirst();
+        await RebuildNavigationAndSelectFirstAsync();
     }
 
     private void ApplyResponsiveSidebar()
@@ -408,14 +432,28 @@ public sealed class RoleWorkspaceShellController
         LoadView(panel);
     }
 
+    private void ShowLoadingStatus(string message)
+    {
+        LoadView(new Label
+        {
+            Text = message,
+            Dock = DockStyle.Fill,
+            TextAlign = ContentAlignment.MiddleCenter,
+            Font = AppTheme.FontSubtitle,
+            ForeColor = AppTheme.TextSecondary,
+            BackColor = Color.White
+        });
+    }
+
     private static SystemSettingsModel LoadInitialSettings()
     {
         try
         {
             return new ReportSettingsRepository().GetSettings();
         }
-        catch
+        catch (Exception ex)
         {
+            StartupPerformance.RecordFailure("Workspace branding settings", ex);
             return new SystemSettingsModel();
         }
     }

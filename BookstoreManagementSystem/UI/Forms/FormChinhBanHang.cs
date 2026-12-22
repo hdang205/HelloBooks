@@ -6,9 +6,15 @@ namespace BookstoreManagementSystem.UI.Forms;
 public sealed partial class SalesMainForm : Form, IRoleWorkspaceForm
 {
     private RoleWorkspaceShellController? _shell;
+    private readonly SystemSettingsModel? _initialSettings;
 
-    public SalesMainForm()
+    public SalesMainForm() : this(null)
     {
+    }
+
+    public SalesMainForm(SystemSettingsModel? initialSettings)
+    {
+        _initialSettings = initialSettings;
         InitializeComponent();
     }
 
@@ -38,10 +44,10 @@ public sealed partial class SalesMainForm : Form, IRoleWorkspaceForm
         Shell.RegisterNav(_btnNavBooks, "Tra cứu sách", ModuleCodes.Books, () => new BooksView());
     }
 
-    private void SalesMainForm_Load(object? sender, EventArgs e)
+    private async void SalesMainForm_Load(object? sender, EventArgs e)
     {
         if (RoleWorkspaceShellController.IsDesignTime(this)) return;
-        Shell.HandleLoad(ConfigureNavigation);
+        await Shell.HandleLoadAsync(ConfigureNavigation, _initialSettings);
     }
 
     private void SalesMainForm_Resize(object? sender, EventArgs e)

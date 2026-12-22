@@ -6,9 +6,15 @@ namespace BookstoreManagementSystem.UI.Forms;
 public sealed partial class WarehouseMainForm : Form, IRoleWorkspaceForm
 {
     private RoleWorkspaceShellController? _shell;
+    private readonly SystemSettingsModel? _initialSettings;
 
-    public WarehouseMainForm()
+    public WarehouseMainForm() : this(null)
     {
+    }
+
+    public WarehouseMainForm(SystemSettingsModel? initialSettings)
+    {
+        _initialSettings = initialSettings;
         InitializeComponent();
     }
 
@@ -43,10 +49,10 @@ public sealed partial class WarehouseMainForm : Form, IRoleWorkspaceForm
         Shell.RegisterNav(_btnNavHistory, "Lịch sử nhập xuất", ModuleCodes.WarehouseHistory, () => new WarehouseHistoryView());
     }
 
-    private void WarehouseMainForm_Load(object? sender, EventArgs e)
+    private async void WarehouseMainForm_Load(object? sender, EventArgs e)
     {
         if (RoleWorkspaceShellController.IsDesignTime(this)) return;
-        Shell.HandleLoad(ConfigureNavigation);
+        await Shell.HandleLoadAsync(ConfigureNavigation, _initialSettings);
     }
 
     private void WarehouseMainForm_Resize(object? sender, EventArgs e)

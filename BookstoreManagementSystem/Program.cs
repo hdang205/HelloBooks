@@ -11,8 +11,12 @@ internal static class Program
     [STAThread]
     static void Main()
     {
-        ApplicationConfiguration.Initialize();
-        QuestPDF.Settings.License = LicenseType.Community;
+        StartupPerformance.Record("Process start", TimeSpan.Zero);
+        StartupPerformance.Measure("Application initialization", () =>
+        {
+            ApplicationConfiguration.Initialize();
+            QuestPDF.Settings.License = LicenseType.Community;
+        });
 
         Application.ThreadException += (s, e) =>
         {
@@ -35,7 +39,7 @@ internal static class Program
 
         try
         {
-            DatabaseInitializer.EnsureInitialized();
+            StartupPerformance.Measure("Database initialization total", DatabaseInitializer.EnsureInitialized);
             SessionContext.RegisterLiveSyncProvider(userId => new PermissionRepository().GetLiveUserSyncState(userId));
         }
         catch (Exception ex)
@@ -54,15 +58,18 @@ internal static class Program
             if (loginForm.ShowDialog() != DialogResult.OK)
                 break;
 
+            SystemSettingsModel? initialSettings = loginForm.InitialSettings;
+            var formCreationTimer = System.Diagnostics.Stopwatch.StartNew();
             Form? workspaceForm = SessionContext.DefaultWorkspace switch
             {
-                WorkspaceKind.Manager => new ManagerMainForm(),
-                WorkspaceKind.Warehouse => new WarehouseMainForm(),
-                WorkspaceKind.Sales => new SalesMainForm(),
-                WorkspaceKind.CustomerService => new CustomerServiceMainForm(),
-                WorkspaceKind.Accounting => new AccountantMainForm(),
+                WorkspaceKind.Manager => new ManagerMainForm(initialSettings),
+                WorkspaceKind.Warehouse => new WarehouseMainForm(initialSettings),
+                WorkspaceKind.Sales => new SalesMainForm(initialSettings),
+                WorkspaceKind.CustomerService => new CustomerServiceMainForm(initialSettings),
+                WorkspaceKind.Accounting => new AccountantMainForm(initialSettings),
                 _ => null
             };
+            StartupPerformance.Record("Main form construction", formCreationTimer.Elapsed);
 
             if (workspaceForm == null)
             {

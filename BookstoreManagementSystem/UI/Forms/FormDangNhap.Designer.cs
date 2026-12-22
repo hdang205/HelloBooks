@@ -29,7 +29,7 @@ public sealed partial class LoginForm
     private void InitializeComponent()
     {
         _topBanner = new Panel();
-        _lblSub = new Label();
+        label1 = new Label();
         _lblApp = new Label();
         _body = new Panel();
         _lblUser = new Label();
@@ -46,25 +46,25 @@ public sealed partial class LoginForm
         // _topBanner
         // 
         _topBanner.BackColor = Color.FromArgb(250, 231, 239);
-        _topBanner.Controls.Add(_lblSub);
+        _topBanner.Controls.Add(label1);
         _topBanner.Controls.Add(_lblApp);
         _topBanner.Dock = DockStyle.Top;
         _topBanner.Location = new Point(0, 0);
         _topBanner.Name = "_topBanner";
         _topBanner.Padding = new Padding(24, 20, 24, 16);
-        _topBanner.Size = new Size(444, 96);
+        _topBanner.Size = new Size(530, 96);
         _topBanner.TabIndex = 0;
         // 
-        // _lblSub
+        // label1
         // 
-        _lblSub.Dock = DockStyle.Top;
-        _lblSub.Font = new Font("Segoe UI", 8.5F);
-        _lblSub.ForeColor = Color.FromArgb(145, 128, 140);
-        _lblSub.Location = new Point(24, 50);
-        _lblSub.Name = "_lblSub";
-        _lblSub.Size = new Size(396, 22);
-        _lblSub.TabIndex = 1;
-        _lblSub.Text = "Phần mềm Quản lý Nhà sách - Bán sách";
+        label1.Enabled = false;
+        label1.ForeColor = SystemColors.ControlDark;
+        label1.Location = new Point(24, 51);
+        label1.Name = "label1";
+        label1.Size = new Size(200, 20);
+        label1.TabIndex = 1;
+        label1.Text = " Phần mềm quản lý nhà sách ";
+        label1.Click += label1_Click;
         // 
         // _lblApp
         // 
@@ -74,9 +74,9 @@ public sealed partial class LoginForm
         _lblApp.ForeColor = Color.FromArgb(73, 59, 70);
         _lblApp.Location = new Point(24, 20);
         _lblApp.Name = "_lblApp";
-        _lblApp.Size = new Size(396, 30);
+        _lblApp.Size = new Size(482, 42);
         _lblApp.TabIndex = 0;
-        _lblApp.Text = "NHÀ SÁCH D&D";
+        _lblApp.Text = "HELLO BOOKS";
         _lblApp.UseMnemonic = false;
         // 
         // _body
@@ -93,7 +93,7 @@ public sealed partial class LoginForm
         _body.Location = new Point(0, 96);
         _body.Name = "_body";
         _body.Padding = new Padding(32, 24, 32, 24);
-        _body.Size = new Size(444, 290);
+        _body.Size = new Size(530, 290);
         _body.TabIndex = 1;
         // 
         // _lblUser
@@ -134,7 +134,7 @@ public sealed partial class LoginForm
         _txtPassword.Name = "_txtPassword";
         _txtPassword.Size = new Size(380, 30);
         _txtPassword.TabIndex = 3;
-        _txtPassword.Text = "Admin@123";
+        _txtPassword.Text = "Book1234@";
         _txtPassword.UseSystemPasswordChar = true;
         // 
         // _lblError
@@ -177,7 +177,7 @@ public sealed partial class LoginForm
         // 
         AcceptButton = _btnLogin;
         BackColor = Color.White;
-        ClientSize = new Size(444, 386);
+        ClientSize = new Size(530, 386);
         Controls.Add(_body);
         Controls.Add(_topBanner);
         FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -185,11 +185,12 @@ public sealed partial class LoginForm
         MinimizeBox = false;
         Name = "LoginForm";
         StartPosition = FormStartPosition.CenterScreen;
-        Text = "Đăng nhập - Hệ thống Quản lý Cửa hàng Sách Nhà sách D&D";
+        Text = "Đăng nhập - Hệ Thống Quản lý Cửa hàng Sách Nhà sách Hello Books";
         Load += LoginForm_Load;
         _topBanner.ResumeLayout(false);
         _body.ResumeLayout(false);
         _body.PerformLayout();
         ResumeLayout(false);
     }
+    private Label label1;
 }

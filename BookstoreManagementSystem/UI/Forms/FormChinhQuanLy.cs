@@ -6,9 +6,15 @@ namespace BookstoreManagementSystem.UI.Forms;
 public sealed partial class ManagerMainForm : Form, IRoleWorkspaceForm
 {
     private RoleWorkspaceShellController? _shell;
+    private readonly SystemSettingsModel? _initialSettings;
 
-    public ManagerMainForm()
+    public ManagerMainForm() : this(null)
     {
+    }
+
+    public ManagerMainForm(SystemSettingsModel? initialSettings)
+    {
+        _initialSettings = initialSettings;
         InitializeComponent();
     }
 
@@ -40,12 +46,6 @@ public sealed partial class ManagerMainForm : Form, IRoleWorkspaceForm
         Shell.RegisterNav(_btnNavStaff, "Quản lý nhân viên", ModuleCodes.Staff, () => new StaffView());
         Shell.RegisterNav(_btnNavAccounts, "Quản lý tài khoản", ModuleCodes.Accounts, () => new AccountsView());
         Shell.RegisterActionNav(_btnNavPermissions, "Phân quyền hệ thống", ModuleCodes.Permissions, OpenPermissionsDialog);
-        Shell.RegisterNav(_btnNavTrackSales, "Theo dõi hoạt động bán hàng", ModuleCodes.ManagerTrackSales, () => new ManagerTrackSalesView());
-        Shell.RegisterNav(_btnNavTrackWarehouse, "Theo dõi hoạt động kho", ModuleCodes.ManagerTrackWarehouse, () => new ManagerTrackWarehouseView());
-        Shell.RegisterNav(_btnNavTrackAccounting, "Theo dõi hoạt động kế toán", ModuleCodes.ManagerTrackAccounting, () => new ManagerTrackAccountingView());
-        Shell.RegisterNav(_btnNavInventoryReports, "Báo cáo tồn kho", ModuleCodes.InventoryReports, () => new ManagerReportView("INVENTORY"));
-        Shell.RegisterNav(_btnNavSalesReports, "Báo cáo thống kê", ModuleCodes.SalesReports, () => new ReportsView());
-        Shell.RegisterNav(_btnNavBusinessReports, "Hiệu quả kinh doanh", ModuleCodes.BusinessReports, () => new ManagerReportView("BUSINESS_EFFICIENCY"));
         Shell.RegisterNav(_btnNavAuditLogs, "Nhật ký Audit Log", ModuleCodes.AuditLogs, () => new AuditLogsView());
         Shell.RegisterNav(_btnNavSettings, "Cài đặt hệ thống", ModuleCodes.Settings, () => new SettingsView());
     }
@@ -56,10 +56,10 @@ public sealed partial class ManagerMainForm : Form, IRoleWorkspaceForm
         f.ShowDialog(this);
     }
 
-    private void ManagerMainForm_Load(object? sender, EventArgs e)
+    private async void ManagerMainForm_Load(object? sender, EventArgs e)
     {
         if (RoleWorkspaceShellController.IsDesignTime(this)) return;
-        Shell.HandleLoad(ConfigureNavigation);
+        await Shell.HandleLoadAsync(ConfigureNavigation, _initialSettings);
     }
 
     private void ManagerMainForm_Resize(object? sender, EventArgs e)

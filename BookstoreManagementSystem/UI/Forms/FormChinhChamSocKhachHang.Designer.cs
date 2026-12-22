@@ -218,7 +218,6 @@ public sealed partial class CustomerServiceMainForm
         _lblBrand.TabIndex = 0;
         _lblBrand.Text = "NHÀ SÁCH ";
         _lblBrand.UseMnemonic = false;
-        _lblBrand.Click += _lblBrand_Click;
         // 
         // _logoutPanel
         // 

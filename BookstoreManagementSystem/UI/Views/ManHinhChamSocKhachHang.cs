@@ -10,10 +10,7 @@ public partial class CustomerCareView : UserControl
 {
     private bool _loaded;
 
-    public CustomerCareView()
-    {
-        InitializeComponent();
-    }
+    public CustomerCareView() => InitializeComponent();
 
     private bool IsInDesignMode() =>
         DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime || Site?.DesignMode == true;

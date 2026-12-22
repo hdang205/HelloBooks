@@ -23,13 +23,12 @@ public partial class ManagerTrackWarehouseView : UserControl
     private void ManagerTrackWarehouseView_Load(object? sender, EventArgs e)
     {
         if (DesignMode || IsInDesignMode() || _loaded) return;
-        _loaded = true;
-
         SessionContext.RequirePermission(ModuleCodes.ManagerTrackWarehouse, PermissionActions.View);
         _dtpFrom.Value = DateTime.Today.AddMonths(-2);
         _dtpTo.Value = DateTime.Today;
         _cboType.SelectedIndex = 0;
 
+        _loaded = true;
         AppTheme.StyleDataGridView(_grid);
         LoadData();
     }
@@ -40,9 +39,9 @@ public partial class ManagerTrackWarehouseView : UserControl
         LoadData();
     }
 
-    private void _btnFilter_Click(object? sender, EventArgs e)
+    private void _dtpRange_ValueChanged(object? sender, EventArgs e)
     {
-        if (DesignMode || IsInDesignMode()) return;
+        if (!_loaded || DesignMode || IsInDesignMode()) return;
         LoadData();
     }
 

@@ -97,7 +97,6 @@ public sealed partial class StaffEditForm
         _txtCode.Name = "_txtCode";
         _txtCode.Size = new Size(190, 26);
         _txtCode.TabIndex = 0;
-        _txtCode.TextChanged += _txtCode_TextChanged;
         // 
         // _lblGender
         // 
@@ -119,7 +118,6 @@ public sealed partial class StaffEditForm
         _cboGender.Name = "_cboGender";
         _cboGender.Size = new Size(206, 27);
         _cboGender.TabIndex = 1;
-        _cboGender.SelectedIndexChanged += _cboGender_SelectedIndexChanged;
         // 
         // _lblName
         // 

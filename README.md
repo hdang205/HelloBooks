@@ -50,13 +50,13 @@ Các tài khoản sau được tạo cho dữ liệu mẫu khi khởi tạo data
 
 | Tên đăng nhập | Mật khẩu mặc định | Nhân viên mẫu | Vai trò |
 | --- | --- | --- | --- |
-| `admin` | `Admin@123` | Lê Duyên | Admin |
-| `quanly` | `ThuThu@123` | Đăng | Quản lý cửa hàng |
-| `nhanvien` | `NhanVien@123` | Dung | Nhân viên |
-| `ketoan` | `KeToan@123` | Long | Kế toán |
-| `kho` | `KhoHang@123` | Hải | Nhân viên kho |
-| `cskh` | `CSKH@123` | Phong | Chăm sóc khách hàng |
-
+| `admin` | `Book1234@` | Lê Duyên | Admin |
+| `quanly` | `Book1234@` | Đăng | Quản lý cửa hàng |
+| `nhanvien` | `Book1234@` | Dung | Nhân viên |
+| `ketoan` | `Book1234@` | Long | Kế toán |
+| `kho` | `Book1234@` | Hải | Nhân viên kho |
+| `cskh` | `Book1234@` | Phong | Chăm sóc khách hàng |
+`Book1234@`
 > Đây là thông tin đăng nhập công khai dành riêng cho dữ liệu demo. Không dùng các tài khoản hoặc mật khẩu này cho môi trường thật; hãy thay thế hoặc vô hiệu hóa chúng trước khi sử dụng dữ liệu thực tế.
 
 ## Chức năng chính

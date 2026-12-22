@@ -6,9 +6,15 @@ namespace BookstoreManagementSystem.UI.Forms;
 public sealed partial class AccountantMainForm : Form, IRoleWorkspaceForm
 {
     private RoleWorkspaceShellController? _shell;
+    private readonly SystemSettingsModel? _initialSettings;
 
-    public AccountantMainForm()
+    public AccountantMainForm() : this(null)
     {
+    }
+
+    public AccountantMainForm(SystemSettingsModel? initialSettings)
+    {
+        _initialSettings = initialSettings;
         InitializeComponent();
     }
 
@@ -46,10 +52,10 @@ public sealed partial class AccountantMainForm : Form, IRoleWorkspaceForm
         Shell.RegisterNav(_btnNavFinancialReport, "Báo cáo tài chính", ModuleCodes.AccReportFinancial, () => new AccountingReportView("FINANCIAL"));
     }
 
-    private void AccountantMainForm_Load(object? sender, EventArgs e)
+    private async void AccountantMainForm_Load(object? sender, EventArgs e)
     {
         if (RoleWorkspaceShellController.IsDesignTime(this)) return;
-        Shell.HandleLoad(ConfigureNavigation);
+        await Shell.HandleLoadAsync(ConfigureNavigation, _initialSettings);
     }
 
     private void AccountantMainForm_Resize(object? sender, EventArgs e)

@@ -25,8 +25,6 @@ public partial class ReportsView : UserControl
     private void ReportsView_Load(object? sender, EventArgs e)
     {
         if (DesignMode || IsInDesignMode() || _loaded) return;
-        _loaded = true;
-
         if (!SessionContext.HasPermission(ModuleCodes.SalesReports, PermissionActions.View) &&
             !SessionContext.HasPermission(ModuleCodes.BusinessReports, PermissionActions.View) &&
             !SessionContext.HasPermission(ModuleCodes.AccReportRevenue, PermissionActions.View))
@@ -45,6 +43,7 @@ public partial class ReportsView : UserControl
         _btnPdf.Visible = canExport;
 
         AppTheme.StyleDataGridView(_grid);
+        _loaded = true;
         LoadReport();
     }
 
@@ -63,6 +62,7 @@ public partial class ReportsView : UserControl
     private void _btnExcel_Click(object? sender, EventArgs e)
     {
         if (DesignMode || IsInDesignMode()) return;
+        EnsureReportExportPermission();
         if (_currentTable.Rows.Count == 0)
         {
             MessageBox.Show("Không có dữ liệu để xuất.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -79,6 +79,7 @@ public partial class ReportsView : UserControl
     private void _btnPdf_Click(object? sender, EventArgs e)
     {
         if (DesignMode || IsInDesignMode()) return;
+        EnsureReportExportPermission();
         if (_currentTable.Rows.Count == 0)
         {
             MessageBox.Show("Không có dữ liệu để xuất.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -91,10 +92,29 @@ public partial class ReportsView : UserControl
         MessageBox.Show("Xuất báo cáo PDF thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
+    private void _dtpRange_ValueChanged(object? sender, EventArgs e)
+    {
+        if (!_loaded || DesignMode || IsInDesignMode()) return;
+        LoadReport();
+    }
+
+    private static void EnsureReportExportPermission()
+    {
+        if (SessionContext.HasPermission(ModuleCodes.SalesReports, PermissionActions.Export) ||
+            SessionContext.HasPermission(ModuleCodes.AccReportRevenue, PermissionActions.Export) ||
+            SessionContext.HasPermission(ModuleCodes.BusinessReports, PermissionActions.Export))
+            return;
+
+        SessionContext.RequirePermission(ModuleCodes.SalesReports, PermissionActions.Export);
+    }
+
     private void LoadReport()
     {
         if (_dtpFrom.Value.Date > _dtpTo.Value.Date)
         {
+            _currentTable = new DataTable();
+            _grid.DataSource = _currentTable;
+            _lblSummary.Text = "Khoảng ngày không hợp lệ.";
             MessageBox.Show("Ngày bắt đầu không được lớn hơn ngày kết thúc.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
@@ -110,6 +130,9 @@ public partial class ReportsView : UserControl
         }
         catch (Exception ex)
         {
+            _currentTable = new DataTable();
+            _grid.DataSource = _currentTable;
+            _lblSummary.Text = "Không thể tải báo cáo.";
             MessageBox.Show($"Lỗi tải báo cáo: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }

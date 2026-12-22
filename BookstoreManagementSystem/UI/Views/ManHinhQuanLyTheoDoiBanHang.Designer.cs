@@ -9,7 +9,6 @@ partial class ManagerTrackSalesView
     private System.Windows.Forms.TextBox _txtSearch = null!;
     private System.Windows.Forms.DateTimePicker _dtpFrom = null!;
     private System.Windows.Forms.DateTimePicker _dtpTo = null!;
-    private System.Windows.Forms.Button _btnFilter = null!;
     private System.Windows.Forms.Panel _spacer = null!;
     private System.Windows.Forms.SplitContainer _split = null!;
     private System.Windows.Forms.Panel _topCard = null!;
@@ -32,7 +31,6 @@ partial class ManagerTrackSalesView
         this._txtSearch = new System.Windows.Forms.TextBox();
         this._dtpFrom = new System.Windows.Forms.DateTimePicker();
         this._dtpTo = new System.Windows.Forms.DateTimePicker();
-        this._btnFilter = new System.Windows.Forms.Button();
         this._spacer = new System.Windows.Forms.Panel();
         this._split = new System.Windows.Forms.SplitContainer();
         this._topCard = new System.Windows.Forms.Panel();
@@ -64,7 +62,6 @@ partial class ManagerTrackSalesView
         this._flow.Controls.Add(this._txtSearch);
         this._flow.Controls.Add(this._dtpFrom);
         this._flow.Controls.Add(this._dtpTo);
-        this._flow.Controls.Add(this._btnFilter);
         this._flow.Dock = System.Windows.Forms.DockStyle.Fill;
         this._flow.Name = "_flow";
         this._flow.WrapContents = false;
@@ -79,23 +76,13 @@ partial class ManagerTrackSalesView
         this._dtpFrom.Format = System.Windows.Forms.DateTimePickerFormat.Short;
         this._dtpFrom.Name = "_dtpFrom";
         this._dtpFrom.Size = new System.Drawing.Size(110, 29);
+        this._dtpFrom.ValueChanged += new System.EventHandler(this._dtpRange_ValueChanged);
 
         this._dtpTo.Font = new System.Drawing.Font("Segoe UI", 9.5F);
         this._dtpTo.Format = System.Windows.Forms.DateTimePickerFormat.Short;
         this._dtpTo.Name = "_dtpTo";
         this._dtpTo.Size = new System.Drawing.Size(110, 29);
-
-        this._btnFilter.BackColor = System.Drawing.Color.FromArgb(239, 190, 208);
-        this._btnFilter.Cursor = System.Windows.Forms.Cursors.Hand;
-        this._btnFilter.FlatAppearance.BorderSize = 0;
-        this._btnFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this._btnFilter.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-        this._btnFilter.ForeColor = System.Drawing.Color.White;
-        this._btnFilter.Name = "_btnFilter";
-        this._btnFilter.Size = new System.Drawing.Size(110, 34);
-        this._btnFilter.Text = "Xem dữ liệu";
-        this._btnFilter.UseVisualStyleBackColor = false;
-        this._btnFilter.Click += new System.EventHandler(this._btnFilter_Click);
+        this._dtpTo.ValueChanged += new System.EventHandler(this._dtpRange_ValueChanged);
 
         this._spacer.Dock = System.Windows.Forms.DockStyle.Top;
         this._spacer.Height = 10;

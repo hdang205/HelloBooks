@@ -6,9 +6,15 @@ namespace BookstoreManagementSystem.UI.Forms;
 public sealed partial class CustomerServiceMainForm : Form, IRoleWorkspaceForm
 {
     private RoleWorkspaceShellController? _shell;
+    private readonly SystemSettingsModel? _initialSettings;
 
-    public CustomerServiceMainForm()
+    public CustomerServiceMainForm() : this(null)
     {
+    }
+
+    public CustomerServiceMainForm(SystemSettingsModel? initialSettings)
+    {
+        _initialSettings = initialSettings;
         InitializeComponent();
     }
 
@@ -39,10 +45,10 @@ public sealed partial class CustomerServiceMainForm : Form, IRoleWorkspaceForm
         Shell.RegisterNav(_btnNavCustomerCare, "Chăm sóc khách hàng", ModuleCodes.CustomerCare, () => new CustomerCareView());
     }
 
-    private void CustomerServiceMainForm_Load(object? sender, EventArgs e)
+    private async void CustomerServiceMainForm_Load(object? sender, EventArgs e)
     {
         if (RoleWorkspaceShellController.IsDesignTime(this)) return;
-        Shell.HandleLoad(ConfigureNavigation);
+        await Shell.HandleLoadAsync(ConfigureNavigation, _initialSettings);
     }
 
     private void CustomerServiceMainForm_Resize(object? sender, EventArgs e)
@@ -80,8 +86,4 @@ public sealed partial class CustomerServiceMainForm : Form, IRoleWorkspaceForm
         _shell?.HandleLogout();
     }
 
-    private void _lblBrand_Click(object sender, EventArgs e)
-    {
-
-    }
 }

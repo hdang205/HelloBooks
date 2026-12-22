@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.ComponentModel;
 using BookstoreManagementSystem.Data;
 using BookstoreManagementSystem.Models;
@@ -20,10 +21,21 @@ public sealed partial class SalesView : UserControl
     private SystemSettingsModel _settings = new();
     private bool _checkoutInProgress;
     private bool _initialized;
+    private readonly Label _loadingState;
+    private CancellationTokenSource? _bookSearchCancellation;
 
     public SalesView()
     {
         InitializeComponent();
+        _loadingState = new Label
+        {
+            Text = "Đang tải dữ liệu bán hàng...",
+            Dock = DockStyle.Fill,
+            TextAlign = ContentAlignment.MiddleCenter,
+            Font = AppTheme.FontSubtitle,
+            ForeColor = AppTheme.TextSecondary,
+            BackColor = Color.White
+        };
     }
 
     private bool IsInDesignMode() =>
@@ -37,7 +49,7 @@ public sealed partial class SalesView : UserControl
         _settingsRepo ??= new ReportSettingsRepository();
     }
 
-    private void SalesView_Load(object? sender, EventArgs e)
+    private async void SalesView_Load(object? sender, EventArgs e)
     {
         if (IsInDesignMode())
             return;
@@ -47,12 +59,14 @@ public sealed partial class SalesView : UserControl
 
         _btnNewCard.Visible = SessionContext.HasPermission(ModuleCodes.Customers, PermissionActions.Create);
         _initialized = false;
-        LoadInitialData();
-        _initialized = true;
+        Controls.Add(_loadingState);
+        _loadingState.BringToFront();
+        await LoadInitialDataAsync();
     }
 
     private void SalesView_Disposed(object? sender, EventArgs e)
     {
+        _bookSearchCancellation?.Cancel();
         ClearBookCards();
     }
 
@@ -65,12 +79,12 @@ public sealed partial class SalesView : UserControl
         }
     }
 
-    private void BookFilter_Changed(object? sender, EventArgs e)
+    private async void BookFilter_Changed(object? sender, EventArgs e)
     {
         if (!_initialized || IsInDesignMode())
             return;
 
-        LoadAvailableBooks();
+        await LoadAvailableBooksAsync(debounce: true);
     }
 
     private void CboCustomer_SelectedIndexChanged(object? sender, EventArgs e)
@@ -155,26 +169,76 @@ public sealed partial class SalesView : UserControl
         MessageBox.Show("Số lượng phải là số nguyên hợp lệ.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
     }
 
-    private void LoadInitialData()
+    private async Task LoadInitialDataAsync(bool afterCheckout = false)
     {
         if (IsInDesignMode()) return;
         EnsureRepositories();
 
-        _settings = _settingsRepo!.GetSettings();
+        _initialized = false;
+        var timer = Stopwatch.StartNew();
+        _loadingState.Text = "Đang tải dữ liệu bán hàng...";
+        _loadingState.Visible = true;
+        _loadingState.BringToFront();
         _txtCustomerSearch.Text = string.Empty;
-        LoadCustomersCombo(0);
 
-        var cats = _catalogRepo!.GetCategories();
-        cats.Insert(0, new Category { CategoryId = 0, CategoryName = "Tất cả danh mục" });
-        _cboCategory.BindingContext = new BindingContext();
-        _cboCategory.DisplayMember = "CategoryName";
-        _cboCategory.ValueMember = "CategoryId";
-        _cboCategory.DataSource = cats;
+        var customerRepository = _customerRepo!;
+        var catalogRepository = _catalogRepo!;
+        var salesRepository = _salesRepo!;
+        var settingsRepository = _settingsRepo!;
+        string bookSearch = _txtBookSearch.Text;
 
-        LoadAvailableBooks();
-        RefreshCartGrid();
-        UpdateCustomerPointsLabel(refreshFromDb: true);
-        ShowSelectedBookStock(null);
+        try
+        {
+            var data = await StartupPerformance.MeasureAsync(
+                "POS initial database queries",
+                () => Task.Run(() =>
+                {
+                    var settings = settingsRepository.GetSettings();
+                    var customers = customerRepository.GetAllActive();
+                    var categories = catalogRepository.GetCategories();
+                    var books = salesRepository.GetBooksForSales(bookSearch);
+                    return (Settings: settings, Customers: customers, Categories: categories, Books: books);
+                }));
+
+            if (IsDisposed || Disposing)
+                return;
+
+            _settings = data.Settings;
+            _customers = data.Customers;
+
+            var categories = data.Categories;
+            categories.Insert(0, new Category { CategoryId = 0, CategoryName = "Tất cả danh mục" });
+            _cboCategory.BindingContext = new BindingContext();
+            _cboCategory.DisplayMember = "CategoryName";
+            _cboCategory.ValueMember = "CategoryId";
+            _cboCategory.DataSource = categories;
+
+            ApplyCustomerSearchFilter(0);
+            DisplayAvailableBooks(data.Books);
+            RefreshCartGrid();
+            UpdateCustomerPointsLabel(refreshFromDb: false);
+            ShowSelectedBookStock(null);
+            _initialized = true;
+            _loadingState.Visible = false;
+        }
+        catch (Exception ex)
+        {
+            StartupPerformance.RecordFailure("POS initial load", ex);
+            if (IsDisposed || Disposing)
+                return;
+
+            string message = afterCheckout
+                ? $"Đơn hàng đã thanh toán nhưng không thể tải lại danh sách sách:\n{ex.Message}"
+                : $"Không thể tải dữ liệu bán hàng:\n{ex.Message}";
+            _loadingState.Text = message;
+            _loadingState.Visible = true;
+            MessageBox.Show(message, afterCheckout ? "Cảnh báo" : "Lỗi truy vấn", MessageBoxButtons.OK,
+                afterCheckout ? MessageBoxIcon.Warning : MessageBoxIcon.Error);
+        }
+        finally
+        {
+            StartupPerformance.Record(afterCheckout ? "POS refresh after checkout" : "POS initial load and binding", timer.Elapsed);
+        }
     }
 
     private void LoadCustomersCombo(int selectCustomerId)
@@ -256,12 +320,52 @@ public sealed partial class SalesView : UserControl
         _bookCardsPanel.Controls.Clear();
     }
 
-    private void LoadAvailableBooks()
+    private async Task LoadAvailableBooksAsync(bool debounce = false)
     {
-        if (IsInDesignMode()) return;
+        if (IsInDesignMode() || IsDisposed) return;
         EnsureRepositories();
 
-        _availableBooks = _salesRepo!.GetBooksForSales(_txtBookSearch.Text);
+        var cancellation = new CancellationTokenSource();
+        var previous = _bookSearchCancellation;
+        _bookSearchCancellation = cancellation;
+        previous?.Cancel();
+
+        string keyword = _txtBookSearch.Text;
+        var salesRepository = _salesRepo!;
+        try
+        {
+            if (debounce)
+                await Task.Delay(250, cancellation.Token);
+
+            var books = await Task.Run(
+                () => salesRepository.GetBooksForSales(keyword),
+                cancellation.Token);
+
+            if (cancellation.IsCancellationRequested || IsDisposed || Disposing)
+                return;
+
+            DisplayAvailableBooks(books);
+        }
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+        {
+        }
+        catch (Exception ex)
+        {
+            StartupPerformance.RecordFailure("POS book search", ex);
+            if (!IsDisposed && !Disposing)
+                MessageBox.Show($"Không thể tải danh sách sách:\n{ex.Message}", "Lỗi truy vấn", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+        finally
+        {
+            if (ReferenceEquals(_bookSearchCancellation, cancellation))
+                _bookSearchCancellation = null;
+            cancellation.Dispose();
+        }
+    }
+
+    private void DisplayAvailableBooks(List<Book> books)
+    {
+        _availableBooks = books;
         int selectedCatId = _cboCategory.SelectedValue is int cid ? cid : 0;
         var filtered = selectedCatId > 0
             ? _availableBooks.Where(b => b.CategoryId == selectedCatId).ToList()
@@ -627,7 +731,7 @@ public sealed partial class SalesView : UserControl
         return pointsUsed * _settings.PointRedeemValue;
     }
 
-    private void BtnCheckout_Click(object? sender, EventArgs e)
+    private async void BtnCheckout_Click(object? sender, EventArgs e)
     {
         if (_checkoutInProgress) return;
         _checkoutInProgress = true;
@@ -635,7 +739,7 @@ public sealed partial class SalesView : UserControl
 
         try
         {
-            CompleteCheckout();
+            await CompleteCheckoutAsync();
         }
         catch (Exception ex)
         {
@@ -648,7 +752,7 @@ public sealed partial class SalesView : UserControl
         }
     }
 
-    private void CompleteCheckout()
+    private async Task CompleteCheckoutAsync()
     {
         EnsureRepositories();
         if (_cart.Count == 0)
@@ -665,7 +769,7 @@ public sealed partial class SalesView : UserControl
             {
                 int available = latestBook?.AvailableCopies ?? 0;
                 MessageBox.Show($"Sách '{item.Title}' chỉ còn {available} cuốn trong kho.", "Không đủ tồn kho", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                LoadAvailableBooks();
+                await LoadAvailableBooksAsync();
                 return;
             }
         }
@@ -753,14 +857,7 @@ public sealed partial class SalesView : UserControl
             _txtNotes.Clear();
             _chkUsePoints.Checked = false;
             RefreshCartGrid();
-            try
-            {
-                LoadInitialData();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Đơn hàng đã thanh toán nhưng không thể tải lại danh sách sách:\n{ex.Message}", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
+            await LoadInitialDataAsync(afterCheckout: true);
             MessageBox.Show($"Thanh toán đơn hàng '{orderCode}' thành công.\nTích lũy: +{pointsEarned} điểm.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             using var sfd = new SaveFileDialog { Filter = "PDF (*.pdf)|*.pdf", FileName = $"HoaDon_{orderCode}.pdf" };

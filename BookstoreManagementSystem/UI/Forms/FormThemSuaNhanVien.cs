@@ -77,13 +77,4 @@ public sealed partial class StaffEditForm : Form
         }
     }
 
-    private void _cboGender_SelectedIndexChanged(object sender, EventArgs e)
-    {
-
-    }
-
-    private void _txtCode_TextChanged(object sender, EventArgs e)
-    {
-
-    }
 }

@@ -154,13 +154,4 @@ public sealed partial class OrderHistoryView : UserControl
         MessageBox.Show("Xuất hóa đơn PDF thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
-    private void _gridDetails_CellContentClick(object? sender, DataGridViewCellEventArgs e)
-    {
-
-    }
-
-    private void _mainLayout_Paint(object? sender, PaintEventArgs e)
-    {
-
-    }
 }

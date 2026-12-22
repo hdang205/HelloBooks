@@ -68,7 +68,6 @@ public sealed partial class OrderHistoryView
         _mainLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 40F));
         _mainLayout.Size = new Size(960, 600);
         _mainLayout.TabIndex = 0;
-        _mainLayout.Paint += _mainLayout_Paint;
         // 
         // _topCard
         // 
@@ -237,7 +236,6 @@ public sealed partial class OrderHistoryView
         _gridDetails.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         _gridDetails.Size = new Size(928, 172);
         _gridDetails.TabIndex = 1;
-        _gridDetails.CellContentClick += _gridDetails_CellContentClick;
         // 
         // _botHeader
         // 

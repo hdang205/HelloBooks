@@ -9,7 +9,6 @@ partial class ManagerTrackWarehouseView
     private System.Windows.Forms.ComboBox _cboType = null!;
     private System.Windows.Forms.DateTimePicker _dtpFrom = null!;
     private System.Windows.Forms.DateTimePicker _dtpTo = null!;
-    private System.Windows.Forms.Button _btnFilter = null!;
     private System.Windows.Forms.Panel _spacer = null!;
     private System.Windows.Forms.Panel _card = null!;
     private System.Windows.Forms.Label _lblTitle = null!;
@@ -29,7 +28,6 @@ partial class ManagerTrackWarehouseView
         _cboType = new ComboBox();
         _dtpFrom = new DateTimePicker();
         _dtpTo = new DateTimePicker();
-        _btnFilter = new Button();
         _spacer = new Panel();
         _card = new Panel();
         _grid = new DataGridView();
@@ -57,7 +55,6 @@ partial class ManagerTrackWarehouseView
         _flow.Controls.Add(_cboType);
         _flow.Controls.Add(_dtpFrom);
         _flow.Controls.Add(_dtpTo);
-        _flow.Controls.Add(_btnFilter);
         _flow.Dock = DockStyle.Fill;
         _flow.Location = new Point(10, 10);
         _flow.Name = "_flow";
@@ -84,6 +81,7 @@ partial class ManagerTrackWarehouseView
         _dtpFrom.Location = new Point(149, 3);
         _dtpFrom.Name = "_dtpFrom";
         _dtpFrom.Size = new Size(110, 28);
+        _dtpFrom.ValueChanged += _dtpRange_ValueChanged;
         _dtpFrom.TabIndex = 1;
         // 
         // _dtpTo
@@ -93,23 +91,8 @@ partial class ManagerTrackWarehouseView
         _dtpTo.Location = new Point(265, 3);
         _dtpTo.Name = "_dtpTo";
         _dtpTo.Size = new Size(110, 28);
+        _dtpTo.ValueChanged += _dtpRange_ValueChanged;
         _dtpTo.TabIndex = 2;
-        // 
-        // _btnFilter
-        // 
-        _btnFilter.BackColor = Color.FromArgb(239, 190, 208);
-        _btnFilter.Cursor = Cursors.Hand;
-        _btnFilter.FlatAppearance.BorderSize = 0;
-        _btnFilter.FlatStyle = FlatStyle.Flat;
-        _btnFilter.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-        _btnFilter.ForeColor = Color.White;
-        _btnFilter.Location = new Point(381, 3);
-        _btnFilter.Name = "_btnFilter";
-        _btnFilter.Size = new Size(135, 34);
-        _btnFilter.TabIndex = 3;
-        _btnFilter.Text = "Xem biến động kho";
-        _btnFilter.UseVisualStyleBackColor = false;
-        _btnFilter.Click += _btnFilter_Click;
         // 
         // _spacer
         // 

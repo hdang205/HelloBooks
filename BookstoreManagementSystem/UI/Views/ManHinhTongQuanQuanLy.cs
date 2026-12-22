@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.ComponentModel;
 using BookstoreManagementSystem.Data;
 using BookstoreManagementSystem.Models;
@@ -17,11 +18,22 @@ public partial class ManagerDashboardView : UserControl
     private List<ChartPoint> _topBooksData = new();
     private int _currentLayoutTier = -1;
     private bool _loaded;
+    private bool _isLoading;
+    private readonly Label _loadingState;
 
     public ManagerDashboardView()
     {
         InitializeComponent();
         DoubleBuffered = true;
+        _loadingState = new Label
+        {
+            Text = "Đang tải dữ liệu tổng quan...",
+            Dock = DockStyle.Fill,
+            TextAlign = ContentAlignment.MiddleCenter,
+            Font = AppTheme.FontSubtitle,
+            ForeColor = AppTheme.TextSecondary,
+            BackColor = Color.White
+        };
         Load += ManagerDashboardView_Load;
         Resize += ManagerDashboardView_Resize;
     }
@@ -33,6 +45,8 @@ public partial class ManagerDashboardView : UserControl
         if (DesignMode || IsInDesignMode() || _loaded) return;
         _loaded = true;
 
+        Controls.Add(_loadingState);
+        _loadingState.BringToFront();
         SessionContext.RequirePermission(ModuleCodes.ManagerDashboard, PermissionActions.View);
         _cboPreset.SelectedIndex = 2; // Tháng này -> calls ApplyPreset -> LoadData
         ApplyResponsiveLayout();
@@ -50,10 +64,10 @@ public partial class ManagerDashboardView : UserControl
         ApplyPreset();
     }
 
-    private void _btnApply_Click(object? sender, EventArgs e)
+    private async void _btnApply_Click(object? sender, EventArgs e)
     {
         if (DesignMode || IsInDesignMode()) return;
-        LoadData();
+        await LoadDataAsync();
     }
 
     private void _chartRevenue_Paint(object? sender, PaintEventArgs e)
@@ -208,10 +222,10 @@ public partial class ManagerDashboardView : UserControl
             default:
                 return;
         }
-        LoadData();
+        _ = LoadDataAsync();
     }
 
-    private void LoadData()
+    private async Task LoadDataAsync()
     {
         if (_dtpFrom.Value.Date > _dtpTo.Value.Date)
         {
@@ -219,48 +233,105 @@ public partial class ManagerDashboardView : UserControl
             return;
         }
 
-        var s = MgrRepo.GetComprehensiveStats(_dtpFrom.Value, _dtpTo.Value);
+        if (_isLoading || IsDisposed)
+            return;
 
-        UpdateKpi(_kpiSalesToday, _lblValSalesToday, _lblSubSalesToday, AppTheme.FormatCurrency(s.RevenueToday));
-        UpdateKpi(_kpiSalesMonth, _lblValSalesMonth, _lblSubSalesMonth, AppTheme.FormatCurrency(s.RevenuePeriod));
-        UpdateKpi(_kpiTotalOrders, _lblValTotalOrders, _lblSubTotalOrders, AppTheme.FormatNumber(s.TotalOrdersCount));
-        UpdateKpi(_kpiBooksSold, _lblValBooksSold, _lblSubBooksSold, AppTheme.FormatNumber(s.TotalBooksSold));
-        UpdateKpi(_kpiCash, _lblValCash, _lblSubCash, AppTheme.FormatCurrency(s.CashCollected));
-        UpdateKpi(_kpiTransfer, _lblValTransfer, _lblSubTransfer, AppTheme.FormatCurrency(s.TransferCollected));
-        UpdateKpi(_kpiPaidOrders, _lblValPaidOrders, _lblSubPaidOrders, AppTheme.FormatNumber(s.PaidOrdersCount));
+        _isLoading = true;
+        var timer = Stopwatch.StartNew();
+        _loadingState.Text = "Đang tải dữ liệu tổng quan...";
+        _loadingState.Visible = true;
+        _loadingState.BringToFront();
+        SetFilterControlsEnabled(false);
 
-        UpdateKpi(_kpiTitles, _lblValTitles, _lblSubTitles, AppTheme.FormatNumber(s.TotalBookTitles));
-        UpdateKpi(_kpiStockQty, _lblValStockQty, _lblSubStockQty, AppTheme.FormatNumber(s.TotalStockCopies));
-        UpdateKpi(_kpiLowStock, _lblValLowStock, _lblSubLowStock, AppTheme.FormatNumber(s.LowStockCount));
-        UpdateKpi(_kpiOutStock, _lblValOutStock, _lblSubOutStock, AppTheme.FormatNumber(s.OutOfStockCount));
-        UpdateKpi(_kpiStockValue, _lblValStockValue, _lblSubStockValue, AppTheme.FormatCurrency(s.InventoryRetailValue), $"Vốn: {AppTheme.FormatCurrency(s.InventoryCostValue)}");
-        UpdateKpi(_kpiImports, _lblValImports, _lblSubImports, AppTheme.FormatNumber(s.ImportsCountPeriod));
-        UpdateKpi(_kpiExports, _lblValExports, _lblSubExports, AppTheme.FormatNumber(s.ExportsCountPeriod));
-        UpdateKpi(_kpiAudits, _lblValAudits, _lblSubAudits, AppTheme.FormatNumber(s.AuditsCountPeriod));
+        var managerRepository = MgrRepo;
+        var dashboardRepository = DashRepo;
+        DateTime fromDate = _dtpFrom.Value;
+        DateTime toDate = _dtpTo.Value;
 
-        UpdateKpi(_kpiReceipts, _lblValReceipts, _lblSubReceipts, AppTheme.FormatCurrency(s.TotalReceiptsPeriod));
-        UpdateKpi(_kpiPayments, _lblValPayments, _lblSubPayments, AppTheme.FormatCurrency(s.TotalPaymentsPeriod));
-        UpdateKpi(_kpiAp, _lblValAp, _lblSubAp, AppTheme.FormatCurrency(s.AccountsPayableTotal));
-        UpdateKpi(_kpiAr, _lblValAr, _lblSubAr, AppTheme.FormatCurrency(s.AccountsReceivableTotal));
-        UpdateKpi(_kpiOpExp, _lblValOpExp, _lblSubOpExp, AppTheme.FormatCurrency(s.OperatingExpensesPeriod));
-        UpdateKpi(_kpiProfit, _lblValProfit, _lblSubProfit, AppTheme.FormatCurrency(s.EstimatedProfitPeriod));
+        try
+        {
+            var data = await StartupPerformance.MeasureAsync(
+                "Manager dashboard database queries",
+                () => Task.Run(() =>
+                {
+                    var stats = managerRepository.GetComprehensiveStats(fromDate, toDate);
+                    var revenue = dashboardRepository.GetMonthlyRevenue(6);
+                    var topBooks = dashboardRepository.GetTopSellingBooks();
+                    return (Stats: stats, Revenue: revenue, TopBooks: topBooks);
+                }));
 
-        UpdateKpi(_kpiStaffTotal, _lblValStaffTotal, _lblSubStaffTotal, AppTheme.FormatNumber(s.TotalStaffCount));
-        UpdateKpi(_kpiAccActive, _lblValAccActive, _lblSubAccActive, AppTheme.FormatNumber(s.ActiveAccountsCount));
-        UpdateKpi(_kpiSalesAcc, _lblValSalesAcc, _lblSubSalesAcc, AppTheme.FormatNumber(s.SalesStaffAccountsCount));
-        UpdateKpi(_kpiKhoAcc, _lblValKhoAcc, _lblSubKhoAcc, AppTheme.FormatNumber(s.WarehouseStaffAccountsCount));
-        UpdateKpi(_kpiKtAcc, _lblValKtAcc, _lblSubKtAcc, AppTheme.FormatNumber(s.AccountantAccountsCount));
+            if (IsDisposed || Disposing)
+                return;
 
-        _revenueData = DashRepo.GetMonthlyRevenue(6);
-        _topBooksData = DashRepo.GetTopSellingBooks();
-        _chartRevenue.Invalidate();
-        _chartTopBooks.Invalidate();
+            var s = data.Stats;
+
+            UpdateKpi(_kpiSalesToday, _lblValSalesToday, _lblSubSalesToday, AppTheme.FormatCurrency(s.RevenueToday));
+            UpdateKpi(_kpiSalesMonth, _lblValSalesMonth, null, AppTheme.FormatCurrency(s.RevenuePeriod));
+            UpdateKpi(_kpiTotalOrders, _lblValTotalOrders, _lblSubTotalOrders, AppTheme.FormatNumber(s.TotalOrdersCount));
+            UpdateKpi(_kpiBooksSold, _lblValBooksSold, _lblSubBooksSold, AppTheme.FormatNumber(s.TotalBooksSold));
+            UpdateKpi(_kpiCash, _lblValCash, null, AppTheme.FormatCurrency(s.CashCollected));
+            UpdateKpi(_kpiTransfer, _lblValTransfer, null, AppTheme.FormatCurrency(s.TransferCollected));
+            UpdateKpi(_kpiPaidOrders, _lblValPaidOrders, null, AppTheme.FormatNumber(s.PaidOrdersCount));
+
+            UpdateKpi(_kpiTitles, _lblValTitles, _lblSubTitles, AppTheme.FormatNumber(s.TotalBookTitles));
+            UpdateKpi(_kpiStockQty, _lblValStockQty, null, AppTheme.FormatNumber(s.TotalStockCopies));
+            UpdateKpi(_kpiLowStock, _lblValLowStock, null, AppTheme.FormatNumber(s.LowStockCount));
+            UpdateKpi(_kpiOutStock, _lblValOutStock, null, AppTheme.FormatNumber(s.OutOfStockCount));
+            UpdateKpi(_kpiStockValue, _lblValStockValue, _lblSubStockValue, AppTheme.FormatCurrency(s.InventoryRetailValue), $"Vốn: {AppTheme.FormatCurrency(s.InventoryCostValue)}");
+            UpdateKpi(_kpiImports, _lblValImports, null, AppTheme.FormatNumber(s.ImportsCountPeriod));
+            UpdateKpi(_kpiExports, _lblValExports, null, AppTheme.FormatNumber(s.ExportsCountPeriod));
+            UpdateKpi(_kpiAudits, _lblValAudits, null, AppTheme.FormatNumber(s.AuditsCountPeriod));
+
+            UpdateKpi(_kpiReceipts, _lblValReceipts, _lblSubReceipts, AppTheme.FormatCurrency(s.TotalReceiptsPeriod));
+            UpdateKpi(_kpiPayments, _lblValPayments, _lblSubPayments, AppTheme.FormatCurrency(s.TotalPaymentsPeriod));
+            UpdateKpi(_kpiAp, _lblValAp, _lblSubAp, AppTheme.FormatCurrency(s.AccountsPayableTotal));
+            UpdateKpi(_kpiAr, _lblValAr, null, AppTheme.FormatCurrency(s.AccountsReceivableTotal));
+            UpdateKpi(_kpiOpExp, _lblValOpExp, null, AppTheme.FormatCurrency(s.OperatingExpensesPeriod));
+            UpdateKpi(_kpiProfit, _lblValProfit, null, AppTheme.FormatCurrency(s.EstimatedProfitPeriod));
+
+            UpdateKpi(_kpiStaffTotal, _lblValStaffTotal, null, AppTheme.FormatNumber(s.TotalStaffCount));
+            UpdateKpi(_kpiAccActive, _lblValAccActive, null, AppTheme.FormatNumber(s.ActiveAccountsCount));
+            UpdateKpi(_kpiSalesAcc, _lblValSalesAcc, null, AppTheme.FormatNumber(s.SalesStaffAccountsCount));
+            UpdateKpi(_kpiKhoAcc, _lblValKhoAcc, null, AppTheme.FormatNumber(s.WarehouseStaffAccountsCount));
+            UpdateKpi(_kpiKtAcc, _lblValKtAcc, null, AppTheme.FormatNumber(s.AccountantAccountsCount));
+
+            _revenueData = data.Revenue;
+            _topBooksData = data.TopBooks;
+            _chartRevenue.Invalidate();
+            _chartTopBooks.Invalidate();
+            _loadingState.Visible = false;
+        }
+        catch (Exception ex)
+        {
+            StartupPerformance.RecordFailure("Manager dashboard load", ex);
+            if (IsDisposed || Disposing)
+                return;
+
+            _loadingState.Text = $"Không thể tải dữ liệu tổng quan:\n{ex.Message}";
+            _loadingState.Visible = true;
+            MessageBox.Show($"Không thể tải dữ liệu Dashboard:\n{ex.Message}", "Lỗi truy vấn", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+        finally
+        {
+            _isLoading = false;
+            if (!IsDisposed && !Disposing)
+                SetFilterControlsEnabled(true);
+            StartupPerformance.Record("Manager dashboard data load and binding", timer.Elapsed);
+        }
     }
 
-    private static void UpdateKpi(Panel card, Label lblValue, Label lblSub, string value, string? subtext = null)
+    private void SetFilterControlsEnabled(bool enabled)
+    {
+        _cboPreset.Enabled = enabled;
+        _dtpFrom.Enabled = enabled;
+        _dtpTo.Enabled = enabled;
+        _btnApply.Enabled = enabled;
+    }
+
+    private static void UpdateKpi(Panel card, Label lblValue, Label? lblSub, string value, string? subtext = null)
     {
         lblValue.Text = value;
-        if (subtext != null)
+        if (lblSub != null && subtext != null)
         {
             lblSub.Text = subtext;
             lblSub.Visible = !string.IsNullOrWhiteSpace(subtext);
@@ -279,4 +350,5 @@ public partial class ManagerDashboardView : UserControl
             }
         }
     }
+
 }

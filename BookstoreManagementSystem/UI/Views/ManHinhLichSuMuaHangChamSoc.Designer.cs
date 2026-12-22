@@ -8,7 +8,6 @@ partial class CustomerPurchaseHistoryView
     private System.Windows.Forms.TableLayoutPanel _topLayout = null!;
     private System.Windows.Forms.TableLayoutPanel _selectRowGrid = null!;
     private System.Windows.Forms.Label _lblScreenTitle = null!;
-    private System.Windows.Forms.Label _lblScreenSubtitle = null!;
     private System.Windows.Forms.Label _lblSelectCustomer = null!;
     private System.Windows.Forms.ComboBox _cboCustomer = null!;
     private System.Windows.Forms.TextBox _txtQuickSearch = null!;
@@ -49,653 +48,612 @@ partial class CustomerPurchaseHistoryView
 
     private void InitializeComponent()
     {
-        System.Windows.Forms.DataGridViewCellStyle altCellStyle = new System.Windows.Forms.DataGridViewCellStyle();
-        System.Windows.Forms.DataGridViewCellStyle headerCellStyle = new System.Windows.Forms.DataGridViewCellStyle();
-        System.Windows.Forms.DataGridViewCellStyle defaultCellStyle = new System.Windows.Forms.DataGridViewCellStyle();
-
-        this._pnlCustomerSelect = new System.Windows.Forms.Panel();
-        this._topLayout = new System.Windows.Forms.TableLayoutPanel();
-        this._selectRowGrid = new System.Windows.Forms.TableLayoutPanel();
-        this._lblScreenTitle = new System.Windows.Forms.Label();
-        this._lblScreenSubtitle = new System.Windows.Forms.Label();
-        this._lblSelectCustomer = new System.Windows.Forms.Label();
-        this._cboCustomer = new System.Windows.Forms.ComboBox();
-        this._txtQuickSearch = new System.Windows.Forms.TextBox();
-        this._btnRefresh = new System.Windows.Forms.Button();
-        this._lblCustomerMeta = new System.Windows.Forms.Label();
-        this._spacerTop = new System.Windows.Forms.Panel();
-        this._summaryGrid = new System.Windows.Forms.TableLayoutPanel();
-        this._cardTotalOrders = new System.Windows.Forms.Panel();
-        this._cardTotalOrdersAccent = new System.Windows.Forms.Panel();
-        this._lblTotalOrdersTitle = new System.Windows.Forms.Label();
-        this._lblTotalOrdersValue = new System.Windows.Forms.Label();
-        this._cardTotalSpent = new System.Windows.Forms.Panel();
-        this._cardTotalSpentAccent = new System.Windows.Forms.Panel();
-        this._lblTotalSpentTitle = new System.Windows.Forms.Label();
-        this._lblTotalSpentValue = new System.Windows.Forms.Label();
-        this._cardTotalBooks = new System.Windows.Forms.Panel();
-        this._cardTotalBooksAccent = new System.Windows.Forms.Panel();
-        this._lblTotalBooksTitle = new System.Windows.Forms.Label();
-        this._lblTotalBooksValue = new System.Windows.Forms.Label();
-        this._spacerMid = new System.Windows.Forms.Panel();
-        this._cardGrid = new System.Windows.Forms.Panel();
-        this._pnlGridHeader = new System.Windows.Forms.Panel();
-        this._lblGridSection = new System.Windows.Forms.Label();
-        this._lblGridCount = new System.Windows.Forms.Label();
-        this._pnlGridFooter = new System.Windows.Forms.Panel();
-        this._lblGridFooter = new System.Windows.Forms.Label();
-        this._grid = new System.Windows.Forms.DataGridView();
-        this._pnlEmptyState = new System.Windows.Forms.Panel();
-        this._emptyLayout = new System.Windows.Forms.TableLayoutPanel();
-        this._lblEmptyTitle = new System.Windows.Forms.Label();
-        this._lblEmptyDesc = new System.Windows.Forms.Label();
-
-        this._pnlCustomerSelect.SuspendLayout();
-        this._topLayout.SuspendLayout();
-        this._selectRowGrid.SuspendLayout();
-        this._summaryGrid.SuspendLayout();
-        this._cardTotalOrders.SuspendLayout();
-        this._cardTotalSpent.SuspendLayout();
-        this._cardTotalBooks.SuspendLayout();
-        this._cardGrid.SuspendLayout();
-        this._pnlGridHeader.SuspendLayout();
-        this._pnlGridFooter.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)(this._grid)).BeginInit();
-        this._pnlEmptyState.SuspendLayout();
-        this._emptyLayout.SuspendLayout();
-        this.SuspendLayout();
-
-        // 
-        // _lblScreenTitle
-        // 
-        this._lblScreenTitle.AutoSize = true;
-        this._lblScreenTitle.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-        this._lblScreenTitle.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        this._lblScreenTitle.Location = new System.Drawing.Point(0, 0);
-        this._lblScreenTitle.Margin = new System.Windows.Forms.Padding(0, 0, 0, 2);
-        this._lblScreenTitle.Name = "_lblScreenTitle";
-        this._lblScreenTitle.Size = new System.Drawing.Size(276, 25);
-        this._lblScreenTitle.TabIndex = 0;
-        this._lblScreenTitle.Text = "Lịch sử mua hàng của khách hàng";
-        this._lblScreenTitle.UseMnemonic = false;
-
-        // 
-        // _lblScreenSubtitle
-        // 
-        this._lblScreenSubtitle.AutoSize = true;
-        this._lblScreenSubtitle.Font = new System.Drawing.Font("Segoe UI", 8.75F);
-        this._lblScreenSubtitle.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
-        this._lblScreenSubtitle.Location = new System.Drawing.Point(0, 27);
-        this._lblScreenSubtitle.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
-        this._lblScreenSubtitle.Name = "_lblScreenSubtitle";
-        this._lblScreenSubtitle.Size = new System.Drawing.Size(360, 15);
-        this._lblScreenSubtitle.TabIndex = 1;
-        this._lblScreenSubtitle.Text = "Tìm kiếm hoặc chọn khách hàng để xem chi tiết hóa đơn đã mua";
-        this._lblScreenSubtitle.UseMnemonic = false;
-
-        // 
-        // _lblSelectCustomer
-        // 
-        this._lblSelectCustomer.Anchor = System.Windows.Forms.AnchorStyles.Left;
-        this._lblSelectCustomer.AutoSize = true;
-        this._lblSelectCustomer.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-        this._lblSelectCustomer.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        this._lblSelectCustomer.Location = new System.Drawing.Point(0, 9);
-        this._lblSelectCustomer.Margin = new System.Windows.Forms.Padding(0, 0, 10, 0);
-        this._lblSelectCustomer.Name = "_lblSelectCustomer";
-        this._lblSelectCustomer.Size = new System.Drawing.Size(115, 17);
-        this._lblSelectCustomer.TabIndex = 0;
-        this._lblSelectCustomer.Text = "Chọn khách hàng:";
-        this._lblSelectCustomer.UseMnemonic = false;
-
-        // 
-        // _cboCustomer
-        // 
-        this._cboCustomer.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-        this._cboCustomer.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
-        this._cboCustomer.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-        this._cboCustomer.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDown;
-        this._cboCustomer.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-        this._cboCustomer.FormattingEnabled = true;
-        this._cboCustomer.Location = new System.Drawing.Point(125, 5);
-        this._cboCustomer.Margin = new System.Windows.Forms.Padding(0, 3, 14, 3);
-        this._cboCustomer.MaximumSize = new System.Drawing.Size(420, 30);
-        this._cboCustomer.MinimumSize = new System.Drawing.Size(200, 0);
-        this._cboCustomer.Name = "_cboCustomer";
-        this._cboCustomer.Size = new System.Drawing.Size(420, 25);
-        this._cboCustomer.TabIndex = 1;
-        this._cboCustomer.SelectedIndexChanged += new System.EventHandler(this.CboCustomer_SelectedIndexChanged);
-
-        // 
-        // _txtQuickSearch
-        // 
-        this._txtQuickSearch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-        this._txtQuickSearch.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-        this._txtQuickSearch.Location = new System.Drawing.Point(577, 5);
-        this._txtQuickSearch.Margin = new System.Windows.Forms.Padding(0, 4, 14, 4);
-        this._txtQuickSearch.MaximumSize = new System.Drawing.Size(380, 30);
-        this._txtQuickSearch.MinimumSize = new System.Drawing.Size(180, 0);
-        this._txtQuickSearch.Name = "_txtQuickSearch";
-        this._txtQuickSearch.PlaceholderText = "Lọc nhanh theo tên, mã KH, SĐT...";
-        this._txtQuickSearch.Size = new System.Drawing.Size(369, 25);
-        this._txtQuickSearch.TabIndex = 2;
-        this._txtQuickSearch.TextChanged += new System.EventHandler(this.TxtQuickSearch_TextChanged);
-
-        // 
-        // _btnRefresh
-        // 
-        this._btnRefresh.Anchor = System.Windows.Forms.AnchorStyles.Left;
-        this._btnRefresh.BackColor = System.Drawing.Color.White;
-        this._btnRefresh.Cursor = System.Windows.Forms.Cursors.Hand;
-        this._btnRefresh.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(242, 220, 230);
-        this._btnRefresh.FlatAppearance.BorderSize = 1;
-        this._btnRefresh.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(252, 235, 242);
-        this._btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this._btnRefresh.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-        this._btnRefresh.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        this._btnRefresh.Location = new System.Drawing.Point(960, 2);
-        this._btnRefresh.Margin = new System.Windows.Forms.Padding(0);
-        this._btnRefresh.Name = "_btnRefresh";
-        this._btnRefresh.Size = new System.Drawing.Size(108, 32);
-        this._btnRefresh.TabIndex = 3;
-        this._btnRefresh.Text = "Làm mới";
-        this._btnRefresh.UseMnemonic = false;
-        this._btnRefresh.UseVisualStyleBackColor = false;
-        this._btnRefresh.Click += new System.EventHandler(this.BtnRefresh_Click);
-
-        // 
-        // _selectRowGrid
-        // 
-        this._selectRowGrid.AutoSize = true;
-        this._selectRowGrid.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-        this._selectRowGrid.ColumnCount = 4;
-        this._selectRowGrid.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
-        this._selectRowGrid.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 54F));
-        this._selectRowGrid.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 46F));
-        this._selectRowGrid.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
-        this._selectRowGrid.Controls.Add(this._lblSelectCustomer, 0, 0);
-        this._selectRowGrid.Controls.Add(this._cboCustomer, 1, 0);
-        this._selectRowGrid.Controls.Add(this._txtQuickSearch, 2, 0);
-        this._selectRowGrid.Controls.Add(this._btnRefresh, 3, 0);
-        this._selectRowGrid.Dock = System.Windows.Forms.DockStyle.Fill;
-        this._selectRowGrid.Location = new System.Drawing.Point(0, 52);
-        this._selectRowGrid.Margin = new System.Windows.Forms.Padding(0);
-        this._selectRowGrid.Name = "_selectRowGrid";
-        this._selectRowGrid.RowCount = 1;
-        this._selectRowGrid.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
-        this._selectRowGrid.Size = new System.Drawing.Size(1068, 36);
-        this._selectRowGrid.TabIndex = 2;
-
-        // 
-        // _lblCustomerMeta
-        // 
-        this._lblCustomerMeta.AutoEllipsis = true;
-        this._lblCustomerMeta.AutoSize = true;
-        this._lblCustomerMeta.Font = new System.Drawing.Font("Segoe UI", 9F);
-        this._lblCustomerMeta.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
-        this._lblCustomerMeta.Location = new System.Drawing.Point(0, 95);
-        this._lblCustomerMeta.Margin = new System.Windows.Forms.Padding(0, 7, 0, 0);
-        this._lblCustomerMeta.Name = "_lblCustomerMeta";
-        this._lblCustomerMeta.Size = new System.Drawing.Size(280, 15);
-        this._lblCustomerMeta.TabIndex = 3;
-        this._lblCustomerMeta.Text = "Thông tin khách hàng sẽ hiển thị sau khi chọn";
-        this._lblCustomerMeta.UseMnemonic = false;
-
-        // 
-        // _topLayout
-        // 
-        this._topLayout.AutoSize = true;
-        this._topLayout.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-        this._topLayout.ColumnCount = 1;
-        this._topLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-        this._topLayout.Controls.Add(this._lblScreenTitle, 0, 0);
-        this._topLayout.Controls.Add(this._lblScreenSubtitle, 0, 1);
-        this._topLayout.Controls.Add(this._selectRowGrid, 0, 2);
-        this._topLayout.Controls.Add(this._lblCustomerMeta, 0, 3);
-        this._topLayout.Dock = System.Windows.Forms.DockStyle.Top;
-        this._topLayout.Location = new System.Drawing.Point(16, 14);
-        this._topLayout.Name = "_topLayout";
-        this._topLayout.RowCount = 4;
-        this._topLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
-        this._topLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
-        this._topLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
-        this._topLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
-        this._topLayout.Size = new System.Drawing.Size(1068, 110);
-        this._topLayout.TabIndex = 0;
-
+        DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+        _pnlCustomerSelect = new Panel();
+        _topLayout = new TableLayoutPanel();
+        _lblScreenTitle = new Label();
+        _selectRowGrid = new TableLayoutPanel();
+        _lblSelectCustomer = new Label();
+        _cboCustomer = new ComboBox();
+        _txtQuickSearch = new TextBox();
+        _btnRefresh = new Button();
+        _lblCustomerMeta = new Label();
+        _spacerTop = new Panel();
+        _summaryGrid = new TableLayoutPanel();
+        _cardTotalOrders = new Panel();
+        _lblTotalOrdersValue = new Label();
+        _lblTotalOrdersTitle = new Label();
+        _cardTotalOrdersAccent = new Panel();
+        _cardTotalSpent = new Panel();
+        _lblTotalSpentValue = new Label();
+        _lblTotalSpentTitle = new Label();
+        _cardTotalSpentAccent = new Panel();
+        _cardTotalBooks = new Panel();
+        _lblTotalBooksValue = new Label();
+        _lblTotalBooksTitle = new Label();
+        _cardTotalBooksAccent = new Panel();
+        _spacerMid = new Panel();
+        _cardGrid = new Panel();
+        _pnlEmptyState = new Panel();
+        _emptyLayout = new TableLayoutPanel();
+        _lblEmptyTitle = new Label();
+        _lblEmptyDesc = new Label();
+        _grid = new DataGridView();
+        _pnlGridFooter = new Panel();
+        _lblGridFooter = new Label();
+        _pnlGridHeader = new Panel();
+        _lblGridSection = new Label();
+        _lblGridCount = new Label();
+        _pnlCustomerSelect.SuspendLayout();
+        _topLayout.SuspendLayout();
+        _selectRowGrid.SuspendLayout();
+        _summaryGrid.SuspendLayout();
+        _cardTotalOrders.SuspendLayout();
+        _cardTotalSpent.SuspendLayout();
+        _cardTotalBooks.SuspendLayout();
+        _cardGrid.SuspendLayout();
+        _pnlEmptyState.SuspendLayout();
+        _emptyLayout.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)_grid).BeginInit();
+        _pnlGridFooter.SuspendLayout();
+        _pnlGridHeader.SuspendLayout();
+        SuspendLayout();
         // 
         // _pnlCustomerSelect
         // 
-        this._pnlCustomerSelect.AutoSize = true;
-        this._pnlCustomerSelect.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-        this._pnlCustomerSelect.BackColor = System.Drawing.Color.White;
-        this._pnlCustomerSelect.Controls.Add(this._topLayout);
-        this._pnlCustomerSelect.Dock = System.Windows.Forms.DockStyle.Top;
-        this._pnlCustomerSelect.Location = new System.Drawing.Point(0, 0);
-        this._pnlCustomerSelect.Name = "_pnlCustomerSelect";
-        this._pnlCustomerSelect.Padding = new System.Windows.Forms.Padding(16, 14, 16, 12);
-        this._pnlCustomerSelect.Size = new System.Drawing.Size(1100, 136);
-        this._pnlCustomerSelect.TabIndex = 0;
-        this._pnlCustomerSelect.Paint += new System.Windows.Forms.PaintEventHandler(this.CardPanel_Paint);
-
+        _pnlCustomerSelect.AutoSize = true;
+        _pnlCustomerSelect.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        _pnlCustomerSelect.BackColor = Color.White;
+        _pnlCustomerSelect.Controls.Add(_topLayout);
+        _pnlCustomerSelect.Dock = DockStyle.Top;
+        _pnlCustomerSelect.Location = new Point(0, 0);
+        _pnlCustomerSelect.Margin = new Padding(3, 4, 3, 4);
+        _pnlCustomerSelect.Name = "_pnlCustomerSelect";
+        _pnlCustomerSelect.Padding = new Padding(18, 18, 18, 15);
+        _pnlCustomerSelect.Size = new Size(1257, 141);
+        _pnlCustomerSelect.TabIndex = 0;
+        _pnlCustomerSelect.Paint += CardPanel_Paint;
+        // 
+        // _topLayout
+        // 
+        _topLayout.AutoSize = true;
+        _topLayout.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        _topLayout.ColumnCount = 1;
+        _topLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        _topLayout.Controls.Add(_lblScreenTitle, 0, 0);
+        _topLayout.Controls.Add(_selectRowGrid, 0, 2);
+        _topLayout.Controls.Add(_lblCustomerMeta, 0, 3);
+        _topLayout.Dock = DockStyle.Top;
+        _topLayout.Location = new Point(18, 18);
+        _topLayout.Margin = new Padding(3, 4, 3, 4);
+        _topLayout.Name = "_topLayout";
+        _topLayout.RowCount = 4;
+        _topLayout.RowStyles.Add(new RowStyle());
+        _topLayout.RowStyles.Add(new RowStyle());
+        _topLayout.RowStyles.Add(new RowStyle());
+        _topLayout.RowStyles.Add(new RowStyle());
+        _topLayout.Size = new Size(1221, 108);
+        _topLayout.TabIndex = 0;
+        // 
+        // _lblScreenTitle
+        // 
+        _lblScreenTitle.AutoSize = true;
+        _lblScreenTitle.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+        _lblScreenTitle.ForeColor = Color.FromArgb(73, 59, 70);
+        _lblScreenTitle.Location = new Point(0, 0);
+        _lblScreenTitle.Margin = new Padding(0, 0, 0, 3);
+        _lblScreenTitle.Name = "_lblScreenTitle";
+        _lblScreenTitle.Size = new Size(348, 30);
+        _lblScreenTitle.TabIndex = 0;
+        _lblScreenTitle.Text = "Lịch sử mua hàng của khách hàng";
+        _lblScreenTitle.UseMnemonic = false;
+        // 
+        // _selectRowGrid
+        // 
+        _selectRowGrid.AutoSize = true;
+        _selectRowGrid.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        _selectRowGrid.ColumnCount = 4;
+        _selectRowGrid.ColumnStyles.Add(new ColumnStyle());
+        _selectRowGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 54F));
+        _selectRowGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 46F));
+        _selectRowGrid.ColumnStyles.Add(new ColumnStyle());
+        _selectRowGrid.Controls.Add(_lblSelectCustomer, 0, 0);
+        _selectRowGrid.Controls.Add(_cboCustomer, 1, 0);
+        _selectRowGrid.Controls.Add(_txtQuickSearch, 2, 0);
+        _selectRowGrid.Controls.Add(_btnRefresh, 3, 0);
+        _selectRowGrid.Dock = DockStyle.Fill;
+        _selectRowGrid.Location = new Point(0, 33);
+        _selectRowGrid.Margin = new Padding(0);
+        _selectRowGrid.Name = "_selectRowGrid";
+        _selectRowGrid.RowCount = 1;
+        _selectRowGrid.RowStyles.Add(new RowStyle(SizeType.Absolute, 46F));
+        _selectRowGrid.Size = new Size(1221, 46);
+        _selectRowGrid.TabIndex = 2;
+        // 
+        // _lblSelectCustomer
+        // 
+        _lblSelectCustomer.Anchor = AnchorStyles.Left;
+        _lblSelectCustomer.AutoSize = true;
+        _lblSelectCustomer.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        _lblSelectCustomer.ForeColor = Color.FromArgb(73, 59, 70);
+        _lblSelectCustomer.Location = new Point(0, 12);
+        _lblSelectCustomer.Margin = new Padding(0, 0, 11, 0);
+        _lblSelectCustomer.Name = "_lblSelectCustomer";
+        _lblSelectCustomer.Size = new Size(147, 21);
+        _lblSelectCustomer.TabIndex = 0;
+        _lblSelectCustomer.Text = "Chọn khách hàng:";
+        _lblSelectCustomer.UseMnemonic = false;
+        // 
+        // _cboCustomer
+        // 
+        _cboCustomer.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+        _cboCustomer.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+        _cboCustomer.AutoCompleteSource = AutoCompleteSource.ListItems;
+        _cboCustomer.Font = new Font("Segoe UI", 9.5F);
+        _cboCustomer.FormattingEnabled = true;
+        _cboCustomer.Location = new Point(158, 8);
+        _cboCustomer.Margin = new Padding(0, 4, 16, 4);
+        _cboCustomer.MaximumSize = new Size(479, 0);
+        _cboCustomer.MinimumSize = new Size(228, 0);
+        _cboCustomer.Name = "_cboCustomer";
+        _cboCustomer.Size = new Size(479, 28);
+        _cboCustomer.TabIndex = 1;
+        _cboCustomer.SelectedIndexChanged += CboCustomer_SelectedIndexChanged;
+        // 
+        // _txtQuickSearch
+        // 
+        _txtQuickSearch.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+        _txtQuickSearch.Font = new Font("Segoe UI", 9.5F);
+        _txtQuickSearch.Location = new Point(665, 9);
+        _txtQuickSearch.Margin = new Padding(0, 5, 16, 5);
+        _txtQuickSearch.MaximumSize = new Size(434, 30);
+        _txtQuickSearch.MinimumSize = new Size(205, 4);
+        _txtQuickSearch.Name = "_txtQuickSearch";
+        _txtQuickSearch.PlaceholderText = "Lọc nhanh theo tên, mã KH, SĐT...";
+        _txtQuickSearch.Size = new Size(416, 28);
+        _txtQuickSearch.TabIndex = 2;
+        _txtQuickSearch.TextChanged += TxtQuickSearch_TextChanged;
+        // 
+        // _btnRefresh
+        // 
+        _btnRefresh.Anchor = AnchorStyles.Left;
+        _btnRefresh.BackColor = Color.White;
+        _btnRefresh.Cursor = Cursors.Hand;
+        _btnRefresh.FlatAppearance.BorderColor = Color.FromArgb(242, 220, 230);
+        _btnRefresh.FlatAppearance.MouseOverBackColor = Color.FromArgb(252, 235, 242);
+        _btnRefresh.FlatStyle = FlatStyle.Flat;
+        _btnRefresh.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        _btnRefresh.ForeColor = Color.FromArgb(73, 59, 70);
+        _btnRefresh.Location = new Point(1097, 2);
+        _btnRefresh.Margin = new Padding(0);
+        _btnRefresh.Name = "_btnRefresh";
+        _btnRefresh.Size = new Size(123, 41);
+        _btnRefresh.TabIndex = 3;
+        _btnRefresh.Text = "Làm mới";
+        _btnRefresh.UseMnemonic = false;
+        _btnRefresh.UseVisualStyleBackColor = false;
+        _btnRefresh.Click += BtnRefresh_Click;
+        // 
+        // _lblCustomerMeta
+        // 
+        _lblCustomerMeta.AutoEllipsis = true;
+        _lblCustomerMeta.AutoSize = true;
+        _lblCustomerMeta.Font = new Font("Segoe UI", 9F);
+        _lblCustomerMeta.ForeColor = Color.FromArgb(145, 128, 140);
+        _lblCustomerMeta.Location = new Point(0, 88);
+        _lblCustomerMeta.Margin = new Padding(0, 9, 0, 0);
+        _lblCustomerMeta.Name = "_lblCustomerMeta";
+        _lblCustomerMeta.Size = new Size(307, 20);
+        _lblCustomerMeta.TabIndex = 3;
+        _lblCustomerMeta.Text = "Thông tin khách hàng sẽ hiển thị sau khi chọn";
+        _lblCustomerMeta.UseMnemonic = false;
         // 
         // _spacerTop
         // 
-        this._spacerTop.Dock = System.Windows.Forms.DockStyle.Top;
-        this._spacerTop.Location = new System.Drawing.Point(0, 136);
-        this._spacerTop.Name = "_spacerTop";
-        this._spacerTop.Size = new System.Drawing.Size(1100, 12);
-        this._spacerTop.TabIndex = 1;
-
-        // 
-        // _cardTotalOrdersAccent
-        // 
-        this._cardTotalOrdersAccent.BackColor = System.Drawing.Color.FromArgb(239, 190, 208);
-        this._cardTotalOrdersAccent.Dock = System.Windows.Forms.DockStyle.Top;
-        this._cardTotalOrdersAccent.Location = new System.Drawing.Point(16, 10);
-        this._cardTotalOrdersAccent.Name = "_cardTotalOrdersAccent";
-        this._cardTotalOrdersAccent.Size = new System.Drawing.Size(326, 3);
-        this._cardTotalOrdersAccent.TabIndex = 0;
-
-        // 
-        // _lblTotalOrdersTitle
-        // 
-        this._lblTotalOrdersTitle.Dock = System.Windows.Forms.DockStyle.Top;
-        this._lblTotalOrdersTitle.Font = new System.Drawing.Font("Segoe UI", 8.75F);
-        this._lblTotalOrdersTitle.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
-        this._lblTotalOrdersTitle.Location = new System.Drawing.Point(16, 13);
-        this._lblTotalOrdersTitle.Name = "_lblTotalOrdersTitle";
-        this._lblTotalOrdersTitle.Size = new System.Drawing.Size(326, 22);
-        this._lblTotalOrdersTitle.TabIndex = 1;
-        this._lblTotalOrdersTitle.Text = "Tổng số hóa đơn";
-        this._lblTotalOrdersTitle.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-        this._lblTotalOrdersTitle.UseMnemonic = false;
-
-        // 
-        // _lblTotalOrdersValue
-        // 
-        this._lblTotalOrdersValue.Dock = System.Windows.Forms.DockStyle.Fill;
-        this._lblTotalOrdersValue.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
-        this._lblTotalOrdersValue.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        this._lblTotalOrdersValue.Location = new System.Drawing.Point(16, 35);
-        this._lblTotalOrdersValue.Name = "_lblTotalOrdersValue";
-        this._lblTotalOrdersValue.Size = new System.Drawing.Size(326, 41);
-        this._lblTotalOrdersValue.TabIndex = 2;
-        this._lblTotalOrdersValue.Text = "0 đơn";
-        this._lblTotalOrdersValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this._lblTotalOrdersValue.UseMnemonic = false;
-
-        // 
-        // _cardTotalOrders
-        // 
-        this._cardTotalOrders.BackColor = System.Drawing.Color.White;
-        this._cardTotalOrders.Controls.Add(this._lblTotalOrdersValue);
-        this._cardTotalOrders.Controls.Add(this._lblTotalOrdersTitle);
-        this._cardTotalOrders.Controls.Add(this._cardTotalOrdersAccent);
-        this._cardTotalOrders.Dock = System.Windows.Forms.DockStyle.Fill;
-        this._cardTotalOrders.Location = new System.Drawing.Point(0, 0);
-        this._cardTotalOrders.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
-        this._cardTotalOrders.Name = "_cardTotalOrders";
-        this._cardTotalOrders.Padding = new System.Windows.Forms.Padding(16, 10, 16, 10);
-        this._cardTotalOrders.Size = new System.Drawing.Size(358, 86);
-        this._cardTotalOrders.TabIndex = 0;
-        this._cardTotalOrders.Paint += new System.Windows.Forms.PaintEventHandler(this.CardPanel_Paint);
-
-        // 
-        // _cardTotalSpentAccent
-        // 
-        this._cardTotalSpentAccent.BackColor = System.Drawing.Color.FromArgb(34, 150, 100);
-        this._cardTotalSpentAccent.Dock = System.Windows.Forms.DockStyle.Top;
-        this._cardTotalSpentAccent.Location = new System.Drawing.Point(16, 10);
-        this._cardTotalSpentAccent.Name = "_cardTotalSpentAccent";
-        this._cardTotalSpentAccent.Size = new System.Drawing.Size(326, 3);
-        this._cardTotalSpentAccent.TabIndex = 0;
-
-        // 
-        // _lblTotalSpentTitle
-        // 
-        this._lblTotalSpentTitle.Dock = System.Windows.Forms.DockStyle.Top;
-        this._lblTotalSpentTitle.Font = new System.Drawing.Font("Segoe UI", 8.75F);
-        this._lblTotalSpentTitle.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
-        this._lblTotalSpentTitle.Location = new System.Drawing.Point(16, 13);
-        this._lblTotalSpentTitle.Name = "_lblTotalSpentTitle";
-        this._lblTotalSpentTitle.Size = new System.Drawing.Size(326, 22);
-        this._lblTotalSpentTitle.TabIndex = 1;
-        this._lblTotalSpentTitle.Text = "Tổng tiền đã mua";
-        this._lblTotalSpentTitle.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-        this._lblTotalSpentTitle.UseMnemonic = false;
-
-        // 
-        // _lblTotalSpentValue
-        // 
-        this._lblTotalSpentValue.Dock = System.Windows.Forms.DockStyle.Fill;
-        this._lblTotalSpentValue.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
-        this._lblTotalSpentValue.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        this._lblTotalSpentValue.Location = new System.Drawing.Point(16, 35);
-        this._lblTotalSpentValue.Name = "_lblTotalSpentValue";
-        this._lblTotalSpentValue.Size = new System.Drawing.Size(326, 41);
-        this._lblTotalSpentValue.TabIndex = 2;
-        this._lblTotalSpentValue.Text = "0 ₫";
-        this._lblTotalSpentValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this._lblTotalSpentValue.UseMnemonic = false;
-
-        // 
-        // _cardTotalSpent
-        // 
-        this._cardTotalSpent.BackColor = System.Drawing.Color.White;
-        this._cardTotalSpent.Controls.Add(this._lblTotalSpentValue);
-        this._cardTotalSpent.Controls.Add(this._lblTotalSpentTitle);
-        this._cardTotalSpent.Controls.Add(this._cardTotalSpentAccent);
-        this._cardTotalSpent.Dock = System.Windows.Forms.DockStyle.Fill;
-        this._cardTotalSpent.Location = new System.Drawing.Point(370, 0);
-        this._cardTotalSpent.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
-        this._cardTotalSpent.Name = "_cardTotalSpent";
-        this._cardTotalSpent.Padding = new System.Windows.Forms.Padding(16, 10, 16, 10);
-        this._cardTotalSpent.Size = new System.Drawing.Size(358, 86);
-        this._cardTotalSpent.TabIndex = 1;
-        this._cardTotalSpent.Paint += new System.Windows.Forms.PaintEventHandler(this.CardPanel_Paint);
-
-        // 
-        // _cardTotalBooksAccent
-        // 
-        this._cardTotalBooksAccent.BackColor = System.Drawing.Color.FromArgb(52, 128, 205);
-        this._cardTotalBooksAccent.Dock = System.Windows.Forms.DockStyle.Top;
-        this._cardTotalBooksAccent.Location = new System.Drawing.Point(16, 10);
-        this._cardTotalBooksAccent.Name = "_cardTotalBooksAccent";
-        this._cardTotalBooksAccent.Size = new System.Drawing.Size(328, 3);
-        this._cardTotalBooksAccent.TabIndex = 0;
-
-        // 
-        // _lblTotalBooksTitle
-        // 
-        this._lblTotalBooksTitle.Dock = System.Windows.Forms.DockStyle.Top;
-        this._lblTotalBooksTitle.Font = new System.Drawing.Font("Segoe UI", 8.75F);
-        this._lblTotalBooksTitle.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
-        this._lblTotalBooksTitle.Location = new System.Drawing.Point(16, 13);
-        this._lblTotalBooksTitle.Name = "_lblTotalBooksTitle";
-        this._lblTotalBooksTitle.Size = new System.Drawing.Size(328, 22);
-        this._lblTotalBooksTitle.TabIndex = 1;
-        this._lblTotalBooksTitle.Text = "Tổng số sách đã mua";
-        this._lblTotalBooksTitle.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-        this._lblTotalBooksTitle.UseMnemonic = false;
-
-        // 
-        // _lblTotalBooksValue
-        // 
-        this._lblTotalBooksValue.Dock = System.Windows.Forms.DockStyle.Fill;
-        this._lblTotalBooksValue.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
-        this._lblTotalBooksValue.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        this._lblTotalBooksValue.Location = new System.Drawing.Point(16, 35);
-        this._lblTotalBooksValue.Name = "_lblTotalBooksValue";
-        this._lblTotalBooksValue.Size = new System.Drawing.Size(328, 41);
-        this._lblTotalBooksValue.TabIndex = 2;
-        this._lblTotalBooksValue.Text = "0 cuốn";
-        this._lblTotalBooksValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this._lblTotalBooksValue.UseMnemonic = false;
-
-        // 
-        // _cardTotalBooks
-        // 
-        this._cardTotalBooks.BackColor = System.Drawing.Color.White;
-        this._cardTotalBooks.Controls.Add(this._lblTotalBooksValue);
-        this._cardTotalBooks.Controls.Add(this._lblTotalBooksTitle);
-        this._cardTotalBooks.Controls.Add(this._cardTotalBooksAccent);
-        this._cardTotalBooks.Dock = System.Windows.Forms.DockStyle.Fill;
-        this._cardTotalBooks.Location = new System.Drawing.Point(740, 0);
-        this._cardTotalBooks.Margin = new System.Windows.Forms.Padding(0);
-        this._cardTotalBooks.Name = "_cardTotalBooks";
-        this._cardTotalBooks.Padding = new System.Windows.Forms.Padding(16, 10, 16, 10);
-        this._cardTotalBooks.Size = new System.Drawing.Size(360, 86);
-        this._cardTotalBooks.TabIndex = 2;
-        this._cardTotalBooks.Paint += new System.Windows.Forms.PaintEventHandler(this.CardPanel_Paint);
-
+        _spacerTop.Dock = DockStyle.Top;
+        _spacerTop.Location = new Point(0, 141);
+        _spacerTop.Margin = new Padding(3, 4, 3, 4);
+        _spacerTop.Name = "_spacerTop";
+        _spacerTop.Size = new Size(1257, 15);
+        _spacerTop.TabIndex = 1;
         // 
         // _summaryGrid
         // 
-        this._summaryGrid.ColumnCount = 3;
-        this._summaryGrid.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.3333F));
-        this._summaryGrid.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.3333F));
-        this._summaryGrid.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.3334F));
-        this._summaryGrid.Controls.Add(this._cardTotalOrders, 0, 0);
-        this._summaryGrid.Controls.Add(this._cardTotalSpent, 1, 0);
-        this._summaryGrid.Controls.Add(this._cardTotalBooks, 2, 0);
-        this._summaryGrid.Dock = System.Windows.Forms.DockStyle.Top;
-        this._summaryGrid.Location = new System.Drawing.Point(0, 148);
-        this._summaryGrid.Name = "_summaryGrid";
-        this._summaryGrid.RowCount = 1;
-        this._summaryGrid.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-        this._summaryGrid.Size = new System.Drawing.Size(1100, 86);
-        this._summaryGrid.TabIndex = 2;
-
+        _summaryGrid.ColumnCount = 3;
+        _summaryGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333F));
+        _summaryGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333F));
+        _summaryGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3334F));
+        _summaryGrid.Controls.Add(_cardTotalOrders, 0, 0);
+        _summaryGrid.Controls.Add(_cardTotalSpent, 1, 0);
+        _summaryGrid.Controls.Add(_cardTotalBooks, 2, 0);
+        _summaryGrid.Dock = DockStyle.Top;
+        _summaryGrid.Location = new Point(0, 156);
+        _summaryGrid.Margin = new Padding(3, 4, 3, 4);
+        _summaryGrid.Name = "_summaryGrid";
+        _summaryGrid.RowCount = 1;
+        _summaryGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        _summaryGrid.Size = new Size(1257, 109);
+        _summaryGrid.TabIndex = 2;
+        // 
+        // _cardTotalOrders
+        // 
+        _cardTotalOrders.BackColor = Color.White;
+        _cardTotalOrders.Controls.Add(_lblTotalOrdersValue);
+        _cardTotalOrders.Controls.Add(_lblTotalOrdersTitle);
+        _cardTotalOrders.Controls.Add(_cardTotalOrdersAccent);
+        _cardTotalOrders.Dock = DockStyle.Fill;
+        _cardTotalOrders.Location = new Point(0, 0);
+        _cardTotalOrders.Margin = new Padding(0, 0, 14, 0);
+        _cardTotalOrders.Name = "_cardTotalOrders";
+        _cardTotalOrders.Padding = new Padding(18, 13, 18, 13);
+        _cardTotalOrders.Size = new Size(404, 109);
+        _cardTotalOrders.TabIndex = 0;
+        _cardTotalOrders.Paint += CardPanel_Paint;
+        // 
+        // _lblTotalOrdersValue
+        // 
+        _lblTotalOrdersValue.Dock = DockStyle.Fill;
+        _lblTotalOrdersValue.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+        _lblTotalOrdersValue.ForeColor = Color.FromArgb(73, 59, 70);
+        _lblTotalOrdersValue.Location = new Point(18, 45);
+        _lblTotalOrdersValue.Name = "_lblTotalOrdersValue";
+        _lblTotalOrdersValue.Size = new Size(368, 51);
+        _lblTotalOrdersValue.TabIndex = 2;
+        _lblTotalOrdersValue.Text = "0 đơn";
+        _lblTotalOrdersValue.TextAlign = ContentAlignment.MiddleLeft;
+        _lblTotalOrdersValue.UseMnemonic = false;
+        // 
+        // _lblTotalOrdersTitle
+        // 
+        _lblTotalOrdersTitle.Dock = DockStyle.Top;
+        _lblTotalOrdersTitle.Font = new Font("Segoe UI", 8.75F);
+        _lblTotalOrdersTitle.ForeColor = Color.FromArgb(145, 128, 140);
+        _lblTotalOrdersTitle.Location = new Point(18, 17);
+        _lblTotalOrdersTitle.Name = "_lblTotalOrdersTitle";
+        _lblTotalOrdersTitle.Size = new Size(368, 28);
+        _lblTotalOrdersTitle.TabIndex = 1;
+        _lblTotalOrdersTitle.Text = "Tổng số hóa đơn";
+        _lblTotalOrdersTitle.TextAlign = ContentAlignment.BottomLeft;
+        _lblTotalOrdersTitle.UseMnemonic = false;
+        // 
+        // _cardTotalOrdersAccent
+        // 
+        _cardTotalOrdersAccent.BackColor = Color.FromArgb(239, 190, 208);
+        _cardTotalOrdersAccent.Dock = DockStyle.Top;
+        _cardTotalOrdersAccent.Location = new Point(18, 13);
+        _cardTotalOrdersAccent.Margin = new Padding(3, 4, 3, 4);
+        _cardTotalOrdersAccent.Name = "_cardTotalOrdersAccent";
+        _cardTotalOrdersAccent.Size = new Size(368, 4);
+        _cardTotalOrdersAccent.TabIndex = 0;
+        // 
+        // _cardTotalSpent
+        // 
+        _cardTotalSpent.BackColor = Color.White;
+        _cardTotalSpent.Controls.Add(_lblTotalSpentValue);
+        _cardTotalSpent.Controls.Add(_lblTotalSpentTitle);
+        _cardTotalSpent.Controls.Add(_cardTotalSpentAccent);
+        _cardTotalSpent.Dock = DockStyle.Fill;
+        _cardTotalSpent.Location = new Point(418, 0);
+        _cardTotalSpent.Margin = new Padding(0, 0, 14, 0);
+        _cardTotalSpent.Name = "_cardTotalSpent";
+        _cardTotalSpent.Padding = new Padding(18, 13, 18, 13);
+        _cardTotalSpent.Size = new Size(404, 109);
+        _cardTotalSpent.TabIndex = 1;
+        _cardTotalSpent.Paint += CardPanel_Paint;
+        // 
+        // _lblTotalSpentValue
+        // 
+        _lblTotalSpentValue.Dock = DockStyle.Fill;
+        _lblTotalSpentValue.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+        _lblTotalSpentValue.ForeColor = Color.FromArgb(73, 59, 70);
+        _lblTotalSpentValue.Location = new Point(18, 45);
+        _lblTotalSpentValue.Name = "_lblTotalSpentValue";
+        _lblTotalSpentValue.Size = new Size(368, 51);
+        _lblTotalSpentValue.TabIndex = 2;
+        _lblTotalSpentValue.Text = "0 ₫";
+        _lblTotalSpentValue.TextAlign = ContentAlignment.MiddleLeft;
+        _lblTotalSpentValue.UseMnemonic = false;
+        // 
+        // _lblTotalSpentTitle
+        // 
+        _lblTotalSpentTitle.Dock = DockStyle.Top;
+        _lblTotalSpentTitle.Font = new Font("Segoe UI", 8.75F);
+        _lblTotalSpentTitle.ForeColor = Color.FromArgb(145, 128, 140);
+        _lblTotalSpentTitle.Location = new Point(18, 17);
+        _lblTotalSpentTitle.Name = "_lblTotalSpentTitle";
+        _lblTotalSpentTitle.Size = new Size(368, 28);
+        _lblTotalSpentTitle.TabIndex = 1;
+        _lblTotalSpentTitle.Text = "Tổng tiền đã mua";
+        _lblTotalSpentTitle.TextAlign = ContentAlignment.BottomLeft;
+        _lblTotalSpentTitle.UseMnemonic = false;
+        // 
+        // _cardTotalSpentAccent
+        // 
+        _cardTotalSpentAccent.BackColor = Color.FromArgb(34, 150, 100);
+        _cardTotalSpentAccent.Dock = DockStyle.Top;
+        _cardTotalSpentAccent.Location = new Point(18, 13);
+        _cardTotalSpentAccent.Margin = new Padding(3, 4, 3, 4);
+        _cardTotalSpentAccent.Name = "_cardTotalSpentAccent";
+        _cardTotalSpentAccent.Size = new Size(368, 4);
+        _cardTotalSpentAccent.TabIndex = 0;
+        // 
+        // _cardTotalBooks
+        // 
+        _cardTotalBooks.BackColor = Color.White;
+        _cardTotalBooks.Controls.Add(_lblTotalBooksValue);
+        _cardTotalBooks.Controls.Add(_lblTotalBooksTitle);
+        _cardTotalBooks.Controls.Add(_cardTotalBooksAccent);
+        _cardTotalBooks.Dock = DockStyle.Fill;
+        _cardTotalBooks.Location = new Point(836, 0);
+        _cardTotalBooks.Margin = new Padding(0);
+        _cardTotalBooks.Name = "_cardTotalBooks";
+        _cardTotalBooks.Padding = new Padding(18, 13, 18, 13);
+        _cardTotalBooks.Size = new Size(421, 109);
+        _cardTotalBooks.TabIndex = 2;
+        _cardTotalBooks.Paint += CardPanel_Paint;
+        // 
+        // _lblTotalBooksValue
+        // 
+        _lblTotalBooksValue.Dock = DockStyle.Fill;
+        _lblTotalBooksValue.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+        _lblTotalBooksValue.ForeColor = Color.FromArgb(73, 59, 70);
+        _lblTotalBooksValue.Location = new Point(18, 45);
+        _lblTotalBooksValue.Name = "_lblTotalBooksValue";
+        _lblTotalBooksValue.Size = new Size(385, 51);
+        _lblTotalBooksValue.TabIndex = 2;
+        _lblTotalBooksValue.Text = "0 cuốn";
+        _lblTotalBooksValue.TextAlign = ContentAlignment.MiddleLeft;
+        _lblTotalBooksValue.UseMnemonic = false;
+        // 
+        // _lblTotalBooksTitle
+        // 
+        _lblTotalBooksTitle.Dock = DockStyle.Top;
+        _lblTotalBooksTitle.Font = new Font("Segoe UI", 8.75F);
+        _lblTotalBooksTitle.ForeColor = Color.FromArgb(145, 128, 140);
+        _lblTotalBooksTitle.Location = new Point(18, 17);
+        _lblTotalBooksTitle.Name = "_lblTotalBooksTitle";
+        _lblTotalBooksTitle.Size = new Size(385, 28);
+        _lblTotalBooksTitle.TabIndex = 1;
+        _lblTotalBooksTitle.Text = "Tổng số sách đã mua";
+        _lblTotalBooksTitle.TextAlign = ContentAlignment.BottomLeft;
+        _lblTotalBooksTitle.UseMnemonic = false;
+        // 
+        // _cardTotalBooksAccent
+        // 
+        _cardTotalBooksAccent.BackColor = Color.FromArgb(52, 128, 205);
+        _cardTotalBooksAccent.Dock = DockStyle.Top;
+        _cardTotalBooksAccent.Location = new Point(18, 13);
+        _cardTotalBooksAccent.Margin = new Padding(3, 4, 3, 4);
+        _cardTotalBooksAccent.Name = "_cardTotalBooksAccent";
+        _cardTotalBooksAccent.Size = new Size(385, 4);
+        _cardTotalBooksAccent.TabIndex = 0;
         // 
         // _spacerMid
         // 
-        this._spacerMid.Dock = System.Windows.Forms.DockStyle.Top;
-        this._spacerMid.Location = new System.Drawing.Point(0, 234);
-        this._spacerMid.Name = "_spacerMid";
-        this._spacerMid.Size = new System.Drawing.Size(1100, 12);
-        this._spacerMid.TabIndex = 3;
-
-        // 
-        // _lblGridSection
-        // 
-        this._lblGridSection.Dock = System.Windows.Forms.DockStyle.Left;
-        this._lblGridSection.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this._lblGridSection.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        this._lblGridSection.Location = new System.Drawing.Point(16, 0);
-        this._lblGridSection.Name = "_lblGridSection";
-        this._lblGridSection.Size = new System.Drawing.Size(340, 38);
-        this._lblGridSection.TabIndex = 0;
-        this._lblGridSection.Text = "Danh sách hóa đơn đã mua";
-        this._lblGridSection.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this._lblGridSection.UseMnemonic = false;
-
-        // 
-        // _lblGridCount
-        // 
-        this._lblGridCount.Dock = System.Windows.Forms.DockStyle.Right;
-        this._lblGridCount.Font = new System.Drawing.Font("Segoe UI", 8.75F);
-        this._lblGridCount.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
-        this._lblGridCount.Location = new System.Drawing.Point(782, 0);
-        this._lblGridCount.Name = "_lblGridCount";
-        this._lblGridCount.Size = new System.Drawing.Size(300, 38);
-        this._lblGridCount.TabIndex = 1;
-        this._lblGridCount.Text = "0 hóa đơn";
-        this._lblGridCount.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-        this._lblGridCount.UseMnemonic = false;
-
-        // 
-        // _pnlGridHeader
-        // 
-        this._pnlGridHeader.BackColor = System.Drawing.Color.White;
-        this._pnlGridHeader.Controls.Add(this._lblGridSection);
-        this._pnlGridHeader.Controls.Add(this._lblGridCount);
-        this._pnlGridHeader.Dock = System.Windows.Forms.DockStyle.Top;
-        this._pnlGridHeader.Location = new System.Drawing.Point(1, 1);
-        this._pnlGridHeader.Name = "_pnlGridHeader";
-        this._pnlGridHeader.Padding = new System.Windows.Forms.Padding(16, 0, 16, 1);
-        this._pnlGridHeader.Size = new System.Drawing.Size(1098, 39);
-        this._pnlGridHeader.TabIndex = 0;
-        this._pnlGridHeader.Paint += new System.Windows.Forms.PaintEventHandler(this.GridHeaderPanel_Paint);
-
-        // 
-        // _lblGridFooter
-        // 
-        this._lblGridFooter.Dock = System.Windows.Forms.DockStyle.Fill;
-        this._lblGridFooter.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-        this._lblGridFooter.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
-        this._lblGridFooter.Location = new System.Drawing.Point(16, 1);
-        this._lblGridFooter.Name = "_lblGridFooter";
-        this._lblGridFooter.Size = new System.Drawing.Size(1066, 31);
-        this._lblGridFooter.TabIndex = 0;
-        this._lblGridFooter.Text = "Chọn khách hàng để xem chi tiết lịch sử hóa đơn";
-        this._lblGridFooter.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-        this._lblGridFooter.UseMnemonic = false;
-
-        // 
-        // _pnlGridFooter
-        // 
-        this._pnlGridFooter.BackColor = System.Drawing.Color.FromArgb(255, 250, 252);
-        this._pnlGridFooter.Controls.Add(this._lblGridFooter);
-        this._pnlGridFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-        this._pnlGridFooter.Location = new System.Drawing.Point(1, 401);
-        this._pnlGridFooter.Name = "_pnlGridFooter";
-        this._pnlGridFooter.Padding = new System.Windows.Forms.Padding(16, 1, 16, 0);
-        this._pnlGridFooter.Size = new System.Drawing.Size(1098, 32);
-        this._pnlGridFooter.TabIndex = 2;
-        this._pnlGridFooter.Paint += new System.Windows.Forms.PaintEventHandler(this.GridFooterPanel_Paint);
-
-        // 
-        // _grid
-        // 
-        this._grid.AllowUserToAddRows = false;
-        this._grid.AllowUserToDeleteRows = false;
-        this._grid.AllowUserToResizeRows = false;
-        altCellStyle.BackColor = System.Drawing.Color.FromArgb(255, 250, 252);
-        this._grid.AlternatingRowsDefaultCellStyle = altCellStyle;
-        this._grid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-        this._grid.BackgroundColor = System.Drawing.Color.White;
-        this._grid.BorderStyle = System.Windows.Forms.BorderStyle.None;
-        this._grid.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
-        this._grid.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-        headerCellStyle.BackColor = System.Drawing.Color.FromArgb(252, 235, 242);
-        headerCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-        headerCellStyle.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        headerCellStyle.Padding = new System.Windows.Forms.Padding(12, 0, 12, 0);
-        headerCellStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-        this._grid.ColumnHeadersDefaultCellStyle = headerCellStyle;
-        this._grid.ColumnHeadersHeight = 44;
-        this._grid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-        defaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-        defaultCellStyle.BackColor = System.Drawing.Color.White;
-        defaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-        defaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        defaultCellStyle.Padding = new System.Windows.Forms.Padding(12, 0, 12, 0);
-        defaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(252, 229, 239);
-        defaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        defaultCellStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-        this._grid.DefaultCellStyle = defaultCellStyle;
-        this._grid.Dock = System.Windows.Forms.DockStyle.Fill;
-        this._grid.EnableHeadersVisualStyles = false;
-        this._grid.GridColor = System.Drawing.Color.FromArgb(242, 220, 230);
-        this._grid.Location = new System.Drawing.Point(1, 40);
-        this._grid.MultiSelect = false;
-        this._grid.Name = "_grid";
-        this._grid.ReadOnly = true;
-        this._grid.RowHeadersVisible = false;
-        this._grid.RowTemplate.Height = 42;
-        this._grid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-        this._grid.Size = new System.Drawing.Size(1098, 361);
-        this._grid.TabIndex = 1;
-
-        // 
-        // _lblEmptyTitle
-        // 
-        this._lblEmptyTitle.AutoSize = true;
-        this._lblEmptyTitle.Dock = System.Windows.Forms.DockStyle.Fill;
-        this._lblEmptyTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-        this._lblEmptyTitle.ForeColor = System.Drawing.Color.FromArgb(73, 59, 70);
-        this._lblEmptyTitle.Location = new System.Drawing.Point(3, 148);
-        this._lblEmptyTitle.Name = "_lblEmptyTitle";
-        this._lblEmptyTitle.Size = new System.Drawing.Size(1092, 21);
-        this._lblEmptyTitle.TabIndex = 0;
-        this._lblEmptyTitle.Text = "Khách hàng chưa có lịch sử mua hàng";
-        this._lblEmptyTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-
-        // 
-        // _lblEmptyDesc
-        // 
-        this._lblEmptyDesc.AutoSize = true;
-        this._lblEmptyDesc.Dock = System.Windows.Forms.DockStyle.Fill;
-        this._lblEmptyDesc.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-        this._lblEmptyDesc.ForeColor = System.Drawing.Color.FromArgb(145, 128, 140);
-        this._lblEmptyDesc.Location = new System.Drawing.Point(3, 169);
-        this._lblEmptyDesc.Name = "_lblEmptyDesc";
-        this._lblEmptyDesc.Padding = new System.Windows.Forms.Padding(24, 6, 24, 0);
-        this._lblEmptyDesc.Size = new System.Drawing.Size(1092, 23);
-        this._lblEmptyDesc.TabIndex = 1;
-        this._lblEmptyDesc.Text = "Các hóa đơn phát sinh tại quầy bán hàng sẽ tự động hiển thị tại đây.";
-        this._lblEmptyDesc.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-
-        // 
-        // _emptyLayout
-        // 
-        this._emptyLayout.ColumnCount = 1;
-        this._emptyLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-        this._emptyLayout.Controls.Add(this._lblEmptyTitle, 0, 1);
-        this._emptyLayout.Controls.Add(this._lblEmptyDesc, 0, 2);
-        this._emptyLayout.Dock = System.Windows.Forms.DockStyle.Fill;
-        this._emptyLayout.Location = new System.Drawing.Point(0, 0);
-        this._emptyLayout.Name = "_emptyLayout";
-        this._emptyLayout.RowCount = 4;
-        this._emptyLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 45F));
-        this._emptyLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
-        this._emptyLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
-        this._emptyLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 55F));
-        this._emptyLayout.Size = new System.Drawing.Size(1098, 361);
-        this._emptyLayout.TabIndex = 0;
-
-        // 
-        // _pnlEmptyState
-        // 
-        this._pnlEmptyState.BackColor = System.Drawing.Color.FromArgb(255, 251, 253);
-        this._pnlEmptyState.Controls.Add(this._emptyLayout);
-        this._pnlEmptyState.Dock = System.Windows.Forms.DockStyle.Fill;
-        this._pnlEmptyState.Location = new System.Drawing.Point(1, 40);
-        this._pnlEmptyState.Name = "_pnlEmptyState";
-        this._pnlEmptyState.Size = new System.Drawing.Size(1098, 361);
-        this._pnlEmptyState.TabIndex = 3;
-        this._pnlEmptyState.Visible = false;
-
+        _spacerMid.Dock = DockStyle.Top;
+        _spacerMid.Location = new Point(0, 265);
+        _spacerMid.Margin = new Padding(3, 4, 3, 4);
+        _spacerMid.Name = "_spacerMid";
+        _spacerMid.Size = new Size(1257, 15);
+        _spacerMid.TabIndex = 3;
         // 
         // _cardGrid
         // 
-        this._cardGrid.BackColor = System.Drawing.Color.White;
-        this._cardGrid.Controls.Add(this._pnlEmptyState);
-        this._cardGrid.Controls.Add(this._grid);
-        this._cardGrid.Controls.Add(this._pnlGridFooter);
-        this._cardGrid.Controls.Add(this._pnlGridHeader);
-        this._cardGrid.Dock = System.Windows.Forms.DockStyle.Fill;
-        this._cardGrid.Location = new System.Drawing.Point(0, 246);
-        this._cardGrid.Name = "_cardGrid";
-        this._cardGrid.Padding = new System.Windows.Forms.Padding(1);
-        this._cardGrid.Size = new System.Drawing.Size(1100, 434);
-        this._cardGrid.TabIndex = 4;
-        this._cardGrid.Paint += new System.Windows.Forms.PaintEventHandler(this.CardPanel_Paint);
-
+        _cardGrid.BackColor = Color.White;
+        _cardGrid.Controls.Add(_pnlEmptyState);
+        _cardGrid.Controls.Add(_grid);
+        _cardGrid.Controls.Add(_pnlGridFooter);
+        _cardGrid.Controls.Add(_pnlGridHeader);
+        _cardGrid.Dock = DockStyle.Fill;
+        _cardGrid.Location = new Point(0, 280);
+        _cardGrid.Margin = new Padding(3, 4, 3, 4);
+        _cardGrid.Name = "_cardGrid";
+        _cardGrid.Padding = new Padding(1);
+        _cardGrid.Size = new Size(1257, 581);
+        _cardGrid.TabIndex = 4;
+        _cardGrid.Paint += CardPanel_Paint;
+        // 
+        // _pnlEmptyState
+        // 
+        _pnlEmptyState.BackColor = Color.FromArgb(255, 251, 253);
+        _pnlEmptyState.Controls.Add(_emptyLayout);
+        _pnlEmptyState.Dock = DockStyle.Fill;
+        _pnlEmptyState.Location = new Point(1, 50);
+        _pnlEmptyState.Margin = new Padding(3, 4, 3, 4);
+        _pnlEmptyState.Name = "_pnlEmptyState";
+        _pnlEmptyState.Size = new Size(1255, 489);
+        _pnlEmptyState.TabIndex = 3;
+        _pnlEmptyState.Visible = false;
+        // 
+        // _emptyLayout
+        // 
+        _emptyLayout.ColumnCount = 1;
+        _emptyLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        _emptyLayout.Controls.Add(_lblEmptyTitle, 0, 1);
+        _emptyLayout.Controls.Add(_lblEmptyDesc, 0, 2);
+        _emptyLayout.Dock = DockStyle.Fill;
+        _emptyLayout.Location = new Point(0, 0);
+        _emptyLayout.Margin = new Padding(3, 4, 3, 4);
+        _emptyLayout.Name = "_emptyLayout";
+        _emptyLayout.RowCount = 4;
+        _emptyLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 45F));
+        _emptyLayout.RowStyles.Add(new RowStyle());
+        _emptyLayout.RowStyles.Add(new RowStyle());
+        _emptyLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 55F));
+        _emptyLayout.Size = new Size(1255, 489);
+        _emptyLayout.TabIndex = 0;
+        // 
+        // _lblEmptyTitle
+        // 
+        _lblEmptyTitle.AutoSize = true;
+        _lblEmptyTitle.Dock = DockStyle.Fill;
+        _lblEmptyTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+        _lblEmptyTitle.ForeColor = Color.FromArgb(73, 59, 70);
+        _lblEmptyTitle.Location = new Point(3, 194);
+        _lblEmptyTitle.Name = "_lblEmptyTitle";
+        _lblEmptyTitle.Size = new Size(1249, 28);
+        _lblEmptyTitle.TabIndex = 0;
+        _lblEmptyTitle.Text = "Khách hàng chưa có lịch sử mua hàng";
+        _lblEmptyTitle.TextAlign = ContentAlignment.MiddleCenter;
+        // 
+        // _lblEmptyDesc
+        // 
+        _lblEmptyDesc.AutoSize = true;
+        _lblEmptyDesc.Dock = DockStyle.Fill;
+        _lblEmptyDesc.Font = new Font("Segoe UI", 9.5F);
+        _lblEmptyDesc.ForeColor = Color.FromArgb(145, 128, 140);
+        _lblEmptyDesc.Location = new Point(3, 222);
+        _lblEmptyDesc.Name = "_lblEmptyDesc";
+        _lblEmptyDesc.Padding = new Padding(27, 8, 27, 0);
+        _lblEmptyDesc.Size = new Size(1249, 29);
+        _lblEmptyDesc.TabIndex = 1;
+        _lblEmptyDesc.Text = "Các hóa đơn phát sinh tại quầy bán hàng sẽ tự động hiển thị tại đây.";
+        _lblEmptyDesc.TextAlign = ContentAlignment.MiddleCenter;
+        // 
+        // _grid
+        // 
+        _grid.AllowUserToAddRows = false;
+        _grid.AllowUserToDeleteRows = false;
+        _grid.AllowUserToResizeRows = false;
+        dataGridViewCellStyle1.BackColor = Color.FromArgb(255, 250, 252);
+        _grid.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+        _grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        _grid.BackgroundColor = Color.White;
+        _grid.BorderStyle = BorderStyle.None;
+        _grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+        _grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+        dataGridViewCellStyle2.BackColor = Color.FromArgb(252, 235, 242);
+        dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        dataGridViewCellStyle2.ForeColor = Color.FromArgb(73, 59, 70);
+        dataGridViewCellStyle2.Padding = new Padding(12, 0, 12, 0);
+        dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+        _grid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+        _grid.ColumnHeadersHeight = 44;
+        _grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+        dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle3.BackColor = Color.White;
+        dataGridViewCellStyle3.Font = new Font("Segoe UI", 9.5F);
+        dataGridViewCellStyle3.ForeColor = Color.FromArgb(73, 59, 70);
+        dataGridViewCellStyle3.Padding = new Padding(12, 0, 12, 0);
+        dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(252, 229, 239);
+        dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(73, 59, 70);
+        dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+        _grid.DefaultCellStyle = dataGridViewCellStyle3;
+        _grid.Dock = DockStyle.Fill;
+        _grid.EnableHeadersVisualStyles = false;
+        _grid.GridColor = Color.FromArgb(242, 220, 230);
+        _grid.Location = new Point(1, 50);
+        _grid.Margin = new Padding(3, 4, 3, 4);
+        _grid.MultiSelect = false;
+        _grid.Name = "_grid";
+        _grid.ReadOnly = true;
+        _grid.RowHeadersVisible = false;
+        _grid.RowHeadersWidth = 49;
+        _grid.RowTemplate.Height = 42;
+        _grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        _grid.Size = new Size(1255, 489);
+        _grid.TabIndex = 1;
+        // 
+        // _pnlGridFooter
+        // 
+        _pnlGridFooter.BackColor = Color.FromArgb(255, 250, 252);
+        _pnlGridFooter.Controls.Add(_lblGridFooter);
+        _pnlGridFooter.Dock = DockStyle.Bottom;
+        _pnlGridFooter.Location = new Point(1, 539);
+        _pnlGridFooter.Margin = new Padding(3, 4, 3, 4);
+        _pnlGridFooter.Name = "_pnlGridFooter";
+        _pnlGridFooter.Padding = new Padding(18, 1, 18, 0);
+        _pnlGridFooter.Size = new Size(1255, 41);
+        _pnlGridFooter.TabIndex = 2;
+        _pnlGridFooter.Paint += GridFooterPanel_Paint;
+        // 
+        // _lblGridFooter
+        // 
+        _lblGridFooter.Dock = DockStyle.Fill;
+        _lblGridFooter.Font = new Font("Segoe UI", 8.5F);
+        _lblGridFooter.ForeColor = Color.FromArgb(145, 128, 140);
+        _lblGridFooter.Location = new Point(18, 1);
+        _lblGridFooter.Name = "_lblGridFooter";
+        _lblGridFooter.Size = new Size(1219, 40);
+        _lblGridFooter.TabIndex = 0;
+        _lblGridFooter.Text = "Chọn khách hàng để xem chi tiết lịch sử hóa đơn";
+        _lblGridFooter.TextAlign = ContentAlignment.MiddleLeft;
+        _lblGridFooter.UseMnemonic = false;
+        // 
+        // _pnlGridHeader
+        // 
+        _pnlGridHeader.BackColor = Color.White;
+        _pnlGridHeader.Controls.Add(_lblGridSection);
+        _pnlGridHeader.Controls.Add(_lblGridCount);
+        _pnlGridHeader.Dock = DockStyle.Top;
+        _pnlGridHeader.Location = new Point(1, 1);
+        _pnlGridHeader.Margin = new Padding(3, 4, 3, 4);
+        _pnlGridHeader.Name = "_pnlGridHeader";
+        _pnlGridHeader.Padding = new Padding(18, 0, 18, 1);
+        _pnlGridHeader.Size = new Size(1255, 49);
+        _pnlGridHeader.TabIndex = 0;
+        _pnlGridHeader.Paint += GridHeaderPanel_Paint;
+        // 
+        // _lblGridSection
+        // 
+        _lblGridSection.Dock = DockStyle.Left;
+        _lblGridSection.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        _lblGridSection.ForeColor = Color.FromArgb(73, 59, 70);
+        _lblGridSection.Location = new Point(18, 0);
+        _lblGridSection.Name = "_lblGridSection";
+        _lblGridSection.Size = new Size(389, 48);
+        _lblGridSection.TabIndex = 0;
+        _lblGridSection.Text = "Danh sách hóa đơn đã mua";
+        _lblGridSection.TextAlign = ContentAlignment.MiddleLeft;
+        _lblGridSection.UseMnemonic = false;
+        // 
+        // _lblGridCount
+        // 
+        _lblGridCount.Dock = DockStyle.Right;
+        _lblGridCount.Font = new Font("Segoe UI", 8.75F);
+        _lblGridCount.ForeColor = Color.FromArgb(145, 128, 140);
+        _lblGridCount.Location = new Point(894, 0);
+        _lblGridCount.Name = "_lblGridCount";
+        _lblGridCount.Size = new Size(343, 48);
+        _lblGridCount.TabIndex = 1;
+        _lblGridCount.Text = "0 hóa đơn";
+        _lblGridCount.TextAlign = ContentAlignment.MiddleRight;
+        _lblGridCount.UseMnemonic = false;
         // 
         // CustomerPurchaseHistoryView
         // 
-        this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        this.BackColor = System.Drawing.Color.FromArgb(255, 247, 250);
-        this.Controls.Add(this._cardGrid);
-        this.Controls.Add(this._spacerMid);
-        this.Controls.Add(this._summaryGrid);
-        this.Controls.Add(this._spacerTop);
-        this.Controls.Add(this._pnlCustomerSelect);
-        this.Name = "CustomerPurchaseHistoryView";
-        this.Size = new System.Drawing.Size(1100, 680);
-        this.Load += new System.EventHandler(this.CustomerPurchaseHistoryView_Load);
-
-        this._pnlCustomerSelect.ResumeLayout(false);
-        this._pnlCustomerSelect.PerformLayout();
-        this._topLayout.ResumeLayout(false);
-        this._topLayout.PerformLayout();
-        this._selectRowGrid.ResumeLayout(false);
-        this._selectRowGrid.PerformLayout();
-        this._summaryGrid.ResumeLayout(false);
-        this._cardTotalOrders.ResumeLayout(false);
-        this._cardTotalSpent.ResumeLayout(false);
-        this._cardTotalBooks.ResumeLayout(false);
-        this._cardGrid.ResumeLayout(false);
-        this._pnlGridHeader.ResumeLayout(false);
-        this._pnlGridFooter.ResumeLayout(false);
-        ((System.ComponentModel.ISupportInitialize)(this._grid)).EndInit();
-        this._pnlEmptyState.ResumeLayout(false);
-        this._emptyLayout.ResumeLayout(false);
-        this._emptyLayout.PerformLayout();
-        this.ResumeLayout(false);
-        this.PerformLayout();
+        AutoScaleDimensions = new SizeF(8F, 19F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackColor = Color.FromArgb(255, 247, 250);
+        Controls.Add(_cardGrid);
+        Controls.Add(_spacerMid);
+        Controls.Add(_summaryGrid);
+        Controls.Add(_spacerTop);
+        Controls.Add(_pnlCustomerSelect);
+        Margin = new Padding(3, 4, 3, 4);
+        Name = "CustomerPurchaseHistoryView";
+        Size = new Size(1257, 861);
+        Load += CustomerPurchaseHistoryView_Load;
+        _pnlCustomerSelect.ResumeLayout(false);
+        _pnlCustomerSelect.PerformLayout();
+        _topLayout.ResumeLayout(false);
+        _topLayout.PerformLayout();
+        _selectRowGrid.ResumeLayout(false);
+        _selectRowGrid.PerformLayout();
+        _summaryGrid.ResumeLayout(false);
+        _cardTotalOrders.ResumeLayout(false);
+        _cardTotalSpent.ResumeLayout(false);
+        _cardTotalBooks.ResumeLayout(false);
+        _cardGrid.ResumeLayout(false);
+        _pnlEmptyState.ResumeLayout(false);
+        _emptyLayout.ResumeLayout(false);
+        _emptyLayout.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)_grid).EndInit();
+        _pnlGridFooter.ResumeLayout(false);
+        _pnlGridHeader.ResumeLayout(false);
+        ResumeLayout(false);
+        PerformLayout();
     }
 }
