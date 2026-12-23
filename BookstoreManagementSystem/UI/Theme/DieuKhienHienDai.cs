@@ -10,6 +10,7 @@ public sealed class CardPanel : Panel
         BackColor = Color.White;
         Padding = new Padding(16);
         DoubleBuffered = true;
+        SetStyle(ControlStyles.ResizeRedraw, true);
     }
 
     protected override void OnPaint(PaintEventArgs e)
@@ -35,6 +36,7 @@ public sealed class KpiCard : Panel
         Margin = new Padding(0, 0, 10, 10);
         Height = 84;
         DoubleBuffered = true;
+        SetStyle(ControlStyles.ResizeRedraw, true);
 
         _lblTitle = new Label
         {
@@ -127,6 +129,7 @@ public sealed class BarChartPanel : Panel
     {
         BackColor = Color.White;
         DoubleBuffered = true;
+        SetStyle(ControlStyles.ResizeRedraw, true);
         Resize += (_, _) => Invalidate();
     }
 
@@ -251,6 +254,7 @@ public sealed class DonutChartPanel : Panel
     {
         BackColor = Color.White;
         DoubleBuffered = true;
+        SetStyle(ControlStyles.ResizeRedraw, true);
         Resize += (_, _) => Invalidate();
     }
 

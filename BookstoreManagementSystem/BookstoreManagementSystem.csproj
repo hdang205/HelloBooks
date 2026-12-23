@@ -162,6 +162,12 @@
     <Compile Update="UI\Forms\HopThoaiThanhToan.Designer.cs">
       <DependentUpon>HopThoaiThanhToan.cs</DependentUpon>
     </Compile>
+    <Compile Update="UI\Forms\HopThoaiGhiCongNoPhaiThu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UI\Forms\HopThoaiGhiCongNoPhaiThu.Designer.cs">
+      <DependentUpon>HopThoaiGhiCongNoPhaiThu.cs</DependentUpon>
+    </Compile>
     <Compile Update="UI\Forms\HopThoaiThanhToanCongNo.cs">
       <SubType>Form</SubType>
     </Compile>

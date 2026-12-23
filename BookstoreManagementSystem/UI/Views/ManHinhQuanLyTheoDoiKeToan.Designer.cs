@@ -22,7 +22,7 @@ partial class ManagerTrackAccountingView
 
     private void InitializeComponent()
     {
-        DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
         _toolbar = new Panel();
         _flow = new FlowLayoutPanel();
         _cboKind = new ComboBox();
@@ -81,8 +81,8 @@ partial class ManagerTrackAccountingView
         _dtpFrom.Location = new Point(194, 3);
         _dtpFrom.Name = "_dtpFrom";
         _dtpFrom.Size = new Size(110, 28);
-        _dtpFrom.ValueChanged += _dtpRange_ValueChanged;
         _dtpFrom.TabIndex = 1;
+        _dtpFrom.ValueChanged += _dtpRange_ValueChanged;
         // 
         // _dtpTo
         // 
@@ -91,8 +91,8 @@ partial class ManagerTrackAccountingView
         _dtpTo.Location = new Point(310, 3);
         _dtpTo.Name = "_dtpTo";
         _dtpTo.Size = new Size(110, 28);
-        _dtpTo.ValueChanged += _dtpRange_ValueChanged;
         _dtpTo.TabIndex = 2;
+        _dtpTo.ValueChanged += _dtpRange_ValueChanged;
         // 
         // _spacer
         // 
@@ -121,14 +121,14 @@ partial class ManagerTrackAccountingView
         _grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         _grid.BackgroundColor = Color.White;
         _grid.BorderStyle = BorderStyle.None;
-        dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-        dataGridViewCellStyle1.BackColor = Color.FromArgb(252, 235, 242);
-        dataGridViewCellStyle1.Font = new Font("Segoe UI", 8.765218F);
-        dataGridViewCellStyle1.ForeColor = Color.FromArgb(73, 59, 70);
-        dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-        dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-        dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-        _grid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+        dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle2.BackColor = Color.FromArgb(252, 235, 242);
+        dataGridViewCellStyle2.Font = new Font("Segoe UI", 8.765218F);
+        dataGridViewCellStyle2.ForeColor = Color.FromArgb(73, 59, 70);
+        dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+        dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+        dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+        _grid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
         _grid.ColumnHeadersHeight = 28;
         _grid.Dock = DockStyle.Fill;
         _grid.EnableHeadersVisualStyles = false;
@@ -144,13 +144,13 @@ partial class ManagerTrackAccountingView
         // _lblTitle
         // 
         _lblTitle.Dock = DockStyle.Top;
-        _lblTitle.Font = new Font("Segoe UI", 8.5F);
-        _lblTitle.ForeColor = Color.FromArgb(145, 128, 140);
+        _lblTitle.Font = new Font("Segoe UI", 8.765218F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        _lblTitle.ForeColor = Color.Black;
         _lblTitle.Location = new Point(10, 10);
         _lblTitle.Name = "_lblTitle";
         _lblTitle.Size = new Size(978, 24);
         _lblTitle.TabIndex = 1;
-        _lblTitle.Text = "Theo dõi thu chi & công nợ kế toán (Chỉ xem — Quản lý không trực tiếp sửa chứng từ kế toán)";
+        _lblTitle.Text = "Theo dõi thu chi & công nợ kế toán ";
         // 
         // ManagerTrackAccountingView
         // 

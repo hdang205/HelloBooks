@@ -16,15 +16,12 @@ partial class CustomerPurchaseHistoryView
     private System.Windows.Forms.Panel _spacerTop = null!;
     private System.Windows.Forms.TableLayoutPanel _summaryGrid = null!;
     private System.Windows.Forms.Panel _cardTotalOrders = null!;
-    private System.Windows.Forms.Panel _cardTotalOrdersAccent = null!;
     private System.Windows.Forms.Label _lblTotalOrdersTitle = null!;
     private System.Windows.Forms.Label _lblTotalOrdersValue = null!;
     private System.Windows.Forms.Panel _cardTotalSpent = null!;
-    private System.Windows.Forms.Panel _cardTotalSpentAccent = null!;
     private System.Windows.Forms.Label _lblTotalSpentTitle = null!;
     private System.Windows.Forms.Label _lblTotalSpentValue = null!;
     private System.Windows.Forms.Panel _cardTotalBooks = null!;
-    private System.Windows.Forms.Panel _cardTotalBooksAccent = null!;
     private System.Windows.Forms.Label _lblTotalBooksTitle = null!;
     private System.Windows.Forms.Label _lblTotalBooksValue = null!;
     private System.Windows.Forms.Panel _spacerMid = null!;
@@ -65,15 +62,12 @@ partial class CustomerPurchaseHistoryView
         _cardTotalOrders = new Panel();
         _lblTotalOrdersValue = new Label();
         _lblTotalOrdersTitle = new Label();
-        _cardTotalOrdersAccent = new Panel();
         _cardTotalSpent = new Panel();
         _lblTotalSpentValue = new Label();
         _lblTotalSpentTitle = new Label();
-        _cardTotalSpentAccent = new Panel();
         _cardTotalBooks = new Panel();
         _lblTotalBooksValue = new Label();
         _lblTotalBooksTitle = new Label();
-        _cardTotalBooksAccent = new Panel();
         _spacerMid = new Panel();
         _cardGrid = new Panel();
         _pnlEmptyState = new Panel();
@@ -282,7 +276,6 @@ partial class CustomerPurchaseHistoryView
         _cardTotalOrders.BackColor = Color.White;
         _cardTotalOrders.Controls.Add(_lblTotalOrdersValue);
         _cardTotalOrders.Controls.Add(_lblTotalOrdersTitle);
-        _cardTotalOrders.Controls.Add(_cardTotalOrdersAccent);
         _cardTotalOrders.Dock = DockStyle.Fill;
         _cardTotalOrders.Location = new Point(0, 0);
         _cardTotalOrders.Margin = new Padding(0, 0, 14, 0);
@@ -297,9 +290,9 @@ partial class CustomerPurchaseHistoryView
         _lblTotalOrdersValue.Dock = DockStyle.Fill;
         _lblTotalOrdersValue.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
         _lblTotalOrdersValue.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblTotalOrdersValue.Location = new Point(18, 45);
+        _lblTotalOrdersValue.Location = new Point(18, 41);
         _lblTotalOrdersValue.Name = "_lblTotalOrdersValue";
-        _lblTotalOrdersValue.Size = new Size(368, 51);
+        _lblTotalOrdersValue.Size = new Size(368, 55);
         _lblTotalOrdersValue.TabIndex = 2;
         _lblTotalOrdersValue.Text = "0 đơn";
         _lblTotalOrdersValue.TextAlign = ContentAlignment.MiddleLeft;
@@ -310,7 +303,7 @@ partial class CustomerPurchaseHistoryView
         _lblTotalOrdersTitle.Dock = DockStyle.Top;
         _lblTotalOrdersTitle.Font = new Font("Segoe UI", 8.75F);
         _lblTotalOrdersTitle.ForeColor = Color.FromArgb(145, 128, 140);
-        _lblTotalOrdersTitle.Location = new Point(18, 17);
+        _lblTotalOrdersTitle.Location = new Point(18, 13);
         _lblTotalOrdersTitle.Name = "_lblTotalOrdersTitle";
         _lblTotalOrdersTitle.Size = new Size(368, 28);
         _lblTotalOrdersTitle.TabIndex = 1;
@@ -318,22 +311,11 @@ partial class CustomerPurchaseHistoryView
         _lblTotalOrdersTitle.TextAlign = ContentAlignment.BottomLeft;
         _lblTotalOrdersTitle.UseMnemonic = false;
         // 
-        // _cardTotalOrdersAccent
-        // 
-        _cardTotalOrdersAccent.BackColor = Color.FromArgb(239, 190, 208);
-        _cardTotalOrdersAccent.Dock = DockStyle.Top;
-        _cardTotalOrdersAccent.Location = new Point(18, 13);
-        _cardTotalOrdersAccent.Margin = new Padding(3, 4, 3, 4);
-        _cardTotalOrdersAccent.Name = "_cardTotalOrdersAccent";
-        _cardTotalOrdersAccent.Size = new Size(368, 4);
-        _cardTotalOrdersAccent.TabIndex = 0;
-        // 
         // _cardTotalSpent
         // 
         _cardTotalSpent.BackColor = Color.White;
         _cardTotalSpent.Controls.Add(_lblTotalSpentValue);
         _cardTotalSpent.Controls.Add(_lblTotalSpentTitle);
-        _cardTotalSpent.Controls.Add(_cardTotalSpentAccent);
         _cardTotalSpent.Dock = DockStyle.Fill;
         _cardTotalSpent.Location = new Point(418, 0);
         _cardTotalSpent.Margin = new Padding(0, 0, 14, 0);
@@ -348,9 +330,9 @@ partial class CustomerPurchaseHistoryView
         _lblTotalSpentValue.Dock = DockStyle.Fill;
         _lblTotalSpentValue.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
         _lblTotalSpentValue.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblTotalSpentValue.Location = new Point(18, 45);
+        _lblTotalSpentValue.Location = new Point(18, 41);
         _lblTotalSpentValue.Name = "_lblTotalSpentValue";
-        _lblTotalSpentValue.Size = new Size(368, 51);
+        _lblTotalSpentValue.Size = new Size(368, 55);
         _lblTotalSpentValue.TabIndex = 2;
         _lblTotalSpentValue.Text = "0 ₫";
         _lblTotalSpentValue.TextAlign = ContentAlignment.MiddleLeft;
@@ -361,7 +343,7 @@ partial class CustomerPurchaseHistoryView
         _lblTotalSpentTitle.Dock = DockStyle.Top;
         _lblTotalSpentTitle.Font = new Font("Segoe UI", 8.75F);
         _lblTotalSpentTitle.ForeColor = Color.FromArgb(145, 128, 140);
-        _lblTotalSpentTitle.Location = new Point(18, 17);
+        _lblTotalSpentTitle.Location = new Point(18, 13);
         _lblTotalSpentTitle.Name = "_lblTotalSpentTitle";
         _lblTotalSpentTitle.Size = new Size(368, 28);
         _lblTotalSpentTitle.TabIndex = 1;
@@ -369,22 +351,11 @@ partial class CustomerPurchaseHistoryView
         _lblTotalSpentTitle.TextAlign = ContentAlignment.BottomLeft;
         _lblTotalSpentTitle.UseMnemonic = false;
         // 
-        // _cardTotalSpentAccent
-        // 
-        _cardTotalSpentAccent.BackColor = Color.FromArgb(34, 150, 100);
-        _cardTotalSpentAccent.Dock = DockStyle.Top;
-        _cardTotalSpentAccent.Location = new Point(18, 13);
-        _cardTotalSpentAccent.Margin = new Padding(3, 4, 3, 4);
-        _cardTotalSpentAccent.Name = "_cardTotalSpentAccent";
-        _cardTotalSpentAccent.Size = new Size(368, 4);
-        _cardTotalSpentAccent.TabIndex = 0;
-        // 
         // _cardTotalBooks
         // 
         _cardTotalBooks.BackColor = Color.White;
         _cardTotalBooks.Controls.Add(_lblTotalBooksValue);
         _cardTotalBooks.Controls.Add(_lblTotalBooksTitle);
-        _cardTotalBooks.Controls.Add(_cardTotalBooksAccent);
         _cardTotalBooks.Dock = DockStyle.Fill;
         _cardTotalBooks.Location = new Point(836, 0);
         _cardTotalBooks.Margin = new Padding(0);
@@ -399,9 +370,9 @@ partial class CustomerPurchaseHistoryView
         _lblTotalBooksValue.Dock = DockStyle.Fill;
         _lblTotalBooksValue.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
         _lblTotalBooksValue.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblTotalBooksValue.Location = new Point(18, 45);
+        _lblTotalBooksValue.Location = new Point(18, 41);
         _lblTotalBooksValue.Name = "_lblTotalBooksValue";
-        _lblTotalBooksValue.Size = new Size(385, 51);
+        _lblTotalBooksValue.Size = new Size(385, 55);
         _lblTotalBooksValue.TabIndex = 2;
         _lblTotalBooksValue.Text = "0 cuốn";
         _lblTotalBooksValue.TextAlign = ContentAlignment.MiddleLeft;
@@ -412,23 +383,13 @@ partial class CustomerPurchaseHistoryView
         _lblTotalBooksTitle.Dock = DockStyle.Top;
         _lblTotalBooksTitle.Font = new Font("Segoe UI", 8.75F);
         _lblTotalBooksTitle.ForeColor = Color.FromArgb(145, 128, 140);
-        _lblTotalBooksTitle.Location = new Point(18, 17);
+        _lblTotalBooksTitle.Location = new Point(18, 13);
         _lblTotalBooksTitle.Name = "_lblTotalBooksTitle";
         _lblTotalBooksTitle.Size = new Size(385, 28);
         _lblTotalBooksTitle.TabIndex = 1;
         _lblTotalBooksTitle.Text = "Tổng số sách đã mua";
         _lblTotalBooksTitle.TextAlign = ContentAlignment.BottomLeft;
         _lblTotalBooksTitle.UseMnemonic = false;
-        // 
-        // _cardTotalBooksAccent
-        // 
-        _cardTotalBooksAccent.BackColor = Color.FromArgb(52, 128, 205);
-        _cardTotalBooksAccent.Dock = DockStyle.Top;
-        _cardTotalBooksAccent.Location = new Point(18, 13);
-        _cardTotalBooksAccent.Margin = new Padding(3, 4, 3, 4);
-        _cardTotalBooksAccent.Name = "_cardTotalBooksAccent";
-        _cardTotalBooksAccent.Size = new Size(385, 4);
-        _cardTotalBooksAccent.TabIndex = 0;
         // 
         // _spacerMid
         // 

@@ -81,8 +81,8 @@ partial class ManagerTrackWarehouseView
         _dtpFrom.Location = new Point(149, 3);
         _dtpFrom.Name = "_dtpFrom";
         _dtpFrom.Size = new Size(110, 28);
-        _dtpFrom.ValueChanged += _dtpRange_ValueChanged;
         _dtpFrom.TabIndex = 1;
+        _dtpFrom.ValueChanged += _dtpRange_ValueChanged;
         // 
         // _dtpTo
         // 
@@ -91,8 +91,8 @@ partial class ManagerTrackWarehouseView
         _dtpTo.Location = new Point(265, 3);
         _dtpTo.Name = "_dtpTo";
         _dtpTo.Size = new Size(110, 28);
-        _dtpTo.ValueChanged += _dtpRange_ValueChanged;
         _dtpTo.TabIndex = 2;
+        _dtpTo.ValueChanged += _dtpRange_ValueChanged;
         // 
         // _spacer
         // 
@@ -150,7 +150,7 @@ partial class ManagerTrackWarehouseView
         _lblTitle.Name = "_lblTitle";
         _lblTitle.Size = new Size(978, 24);
         _lblTitle.TabIndex = 1;
-        _lblTitle.Text = "Theo dõi hoạt động nhập, xuất, kiểm kê kho (Chỉ xem)";
+        _lblTitle.Text = "Theo dõi hoạt động nhập, xuất, kiểm kê kho ";
         // 
         // ManagerTrackWarehouseView
         // 

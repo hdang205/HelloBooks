@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.ComponentModel;
+using System.Reflection;
 using BookstoreManagementSystem.Data;
 using BookstoreManagementSystem.Models;
 using BookstoreManagementSystem.Services;
@@ -19,12 +20,22 @@ public partial class ManagerDashboardView : UserControl
     private int _currentLayoutTier = -1;
     private bool _loaded;
     private bool _isLoading;
+    private bool _firstDataLoaded;
     private readonly Label _loadingState;
+    private readonly System.Windows.Forms.Timer _resizeLayoutTimer;
 
     public ManagerDashboardView()
     {
         InitializeComponent();
         DoubleBuffered = true;
+        SetStyle(
+            ControlStyles.AllPaintingInWmPaint |
+            ControlStyles.OptimizedDoubleBuffer |
+            ControlStyles.ResizeRedraw,
+            true);
+        UpdateStyles();
+        EnableDoubleBuffering(this);
+
         _loadingState = new Label
         {
             Text = "Đang tải dữ liệu tổng quan...",
@@ -34,28 +45,75 @@ public partial class ManagerDashboardView : UserControl
             ForeColor = AppTheme.TextSecondary,
             BackColor = Color.White
         };
+
+        // Keep the whole dashboard hidden until the first layout (at the final
+        // size, after the shell has applied its responsive sidebar) and the
+        // first data load have both finished. Showing it earlier is what
+        // produced the half-width, smeared-cards first paint in the video:
+        // the view is created at its designer size (1220px), laid out, then
+        // resized to the maximised content area and reflowed a second time.
+        if (!IsInDesignMode())
+        {
+            _stackPanel.Visible = false;
+            Controls.Add(_loadingState);
+            _loadingState.BringToFront();
+        }
+
+        _chartRevenue.Resize += (_, _) => _chartRevenue.Invalidate();
+        _chartTopBooks.Resize += (_, _) => _chartTopBooks.Invalidate();
+
+        // Coalesce a burst of Resize events (maximise, sidebar collapse)
+        // into a single reflow instead of clearing/re-adding every KPI
+        // card on each intermediate size.
+        _resizeLayoutTimer = new System.Windows.Forms.Timer { Interval = 75 };
+        _resizeLayoutTimer.Tick += (_, _) =>
+        {
+            _resizeLayoutTimer.Stop();
+            ApplyResponsiveLayout();
+        };
+        Disposed += (_, _) =>
+        {
+            _resizeLayoutTimer.Stop();
+            _resizeLayoutTimer.Dispose();
+        };
+
         Load += ManagerDashboardView_Load;
         Resize += ManagerDashboardView_Resize;
     }
 
-    private static bool IsInDesignMode() => LicenseManager.UsageMode == LicenseUsageMode.Designtime;
+    // DoubleBuffered on the UserControl only buffers its own surface; every
+    // child Panel/Label is a separate window handle and still repaints (and
+    // smears its accent line / text) on its own during a resize.
+    private static void EnableDoubleBuffering(Control root)
+    {
+        var doubleBuffered = typeof(Control).GetProperty(
+            "DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic);
+        foreach (Control child in root.Controls)
+        {
+            if (child is Panel or Label)
+                doubleBuffered?.SetValue(child, true);
+            EnableDoubleBuffering(child);
+        }
+    }
+
+    private bool IsInDesignMode() =>
+        DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime || Site?.DesignMode == true;
 
     private void ManagerDashboardView_Load(object? sender, EventArgs e)
     {
-        if (DesignMode || IsInDesignMode() || _loaded) return;
+        if (IsInDesignMode() || _loaded) return;
         _loaded = true;
 
-        Controls.Add(_loadingState);
-        _loadingState.BringToFront();
         SessionContext.RequirePermission(ModuleCodes.ManagerDashboard, PermissionActions.View);
-        _cboPreset.SelectedIndex = 2; // Tháng này -> calls ApplyPreset -> LoadData
         ApplyResponsiveLayout();
+        _cboPreset.SelectedIndex = 2; // Tháng này -> calls ApplyPreset -> LoadData
     }
 
     private void ManagerDashboardView_Resize(object? sender, EventArgs e)
     {
-        if (DesignMode || IsInDesignMode()) return;
-        ApplyResponsiveLayout();
+        if (!_loaded || IsInDesignMode()) return;
+        _resizeLayoutTimer.Stop();
+        _resizeLayoutTimer.Start();
     }
 
     private void _cboPreset_SelectedIndexChanged(object? sender, EventArgs e)
@@ -114,18 +172,27 @@ public partial class ManagerDashboardView : UserControl
         int gap = tier >= 4 ? 8 : 6;
 
         _stackPanel.SuspendLayout();
-        ReflowGroupCard(_secSales, _gridSales, salesCols, cardHeight, gap,
-            _kpiSalesToday, _kpiSalesMonth, _kpiTotalOrders, _kpiBooksSold, _kpiCash, _kpiTransfer, _kpiPaidOrders);
-        ReflowGroupCard(_secKho, _gridKho, khoCols, cardHeight, gap,
-            _kpiTitles, _kpiStockQty, _kpiLowStock, _kpiOutStock, _kpiStockValue, _kpiImports, _kpiExports, _kpiAudits);
-        ReflowGroupCard(_secAcc, _gridAcc, accCols, cardHeight, gap,
-            _kpiReceipts, _kpiPayments, _kpiAp, _kpiAr, _kpiOpExp, _kpiProfit);
-        ReflowGroupCard(_secHr, _gridHr, hrCols, cardHeight, gap,
-            _kpiStaffTotal, _kpiAccActive, _kpiSalesAcc, _kpiKhoAcc, _kpiKtAcc);
+        try
+        {
+            ReflowGroupCard(_secSales, _gridSales, salesCols, cardHeight, gap,
+                _kpiSalesToday, _kpiSalesMonth, _kpiTotalOrders, _kpiBooksSold, _kpiCash, _kpiTransfer, _kpiPaidOrders);
+            ReflowGroupCard(_secKho, _gridKho, khoCols, cardHeight, gap,
+                _kpiTitles, _kpiStockQty, _kpiLowStock, _kpiOutStock, _kpiStockValue, _kpiImports, _kpiExports, _kpiAudits);
+            ReflowGroupCard(_secAcc, _gridAcc, accCols, cardHeight, gap,
+                _kpiReceipts, _kpiPayments, _kpiAp, _kpiAr, _kpiOpExp, _kpiProfit);
+            ReflowGroupCard(_secHr, _gridHr, hrCols, cardHeight, gap,
+                _kpiStaffTotal, _kpiAccActive, _kpiSalesAcc, _kpiKhoAcc, _kpiKtAcc);
 
-        _spacer1.Height = _spacer2.Height = _spacer3.Height = _spacer4.Height = _spacer5.Height = gap;
-        ReflowChartsGrid(chartCols, gap);
-        _stackPanel.ResumeLayout(true);
+            _spacer1.Height = _spacer2.Height = _spacer3.Height = _spacer4.Height = _spacer5.Height = gap;
+            ReflowChartsGrid(chartCols, gap);
+        }
+        finally
+        {
+            // One layout pass for the whole stack. The per-grid
+            // ResumeLayout(false) calls below must not force their own
+            // layout/paint while the stack is still suspended.
+            _stackPanel.ResumeLayout(true);
+        }
     }
 
     private static void ReflowGroupCard(Panel container, TableLayoutPanel grid, int columnsPerRow, int cardHeight, int rowGap, params Panel[] cards)
@@ -154,7 +221,7 @@ public partial class ManagerDashboardView : UserControl
             cards[i].Margin = new Padding(0, 0, col < columnsPerRow - 1 ? rowGap : 0, row < rowCount - 1 ? rowGap : 0);
             grid.Controls.Add(cards[i], col, row);
         }
-        grid.ResumeLayout(true);
+        grid.ResumeLayout(false);
     }
 
     private void ReflowChartsGrid(int chartCols, int gap)
@@ -190,7 +257,7 @@ public partial class ManagerDashboardView : UserControl
             _chartsPanel.Controls.Add(_chartRevenue, 0, 0);
             _chartsPanel.Controls.Add(_chartTopBooks, 0, 1);
         }
-        _chartsPanel.ResumeLayout(true);
+        _chartsPanel.ResumeLayout(false);
     }
 
     private void ApplyPreset()
@@ -238,9 +305,16 @@ public partial class ManagerDashboardView : UserControl
 
         _isLoading = true;
         var timer = Stopwatch.StartNew();
-        _loadingState.Text = "Đang tải dữ liệu tổng quan...";
-        _loadingState.Visible = true;
-        _loadingState.BringToFront();
+        if (!_firstDataLoaded)
+        {
+            _stackPanel.Visible = false;
+            _loadingState.Text = "Đang tải dữ liệu tổng quan...";
+            _loadingState.Visible = true;
+            _loadingState.BringToFront();
+        }
+        // On a filter change keep the previous figures on screen instead
+        // of blanking the dashboard again.
+        UseWaitCursor = true;
         SetFilterControlsEnabled(false);
 
         var managerRepository = MgrRepo;
@@ -256,12 +330,18 @@ public partial class ManagerDashboardView : UserControl
                 {
                     var stats = managerRepository.GetComprehensiveStats(fromDate, toDate);
                     var revenue = dashboardRepository.GetMonthlyRevenue(6);
-                    var topBooks = dashboardRepository.GetTopSellingBooks();
+                    var topBooks = dashboardRepository.GetTopSellingBooks(fromDate, toDate);
                     return (Stats: stats, Revenue: revenue, TopBooks: topBooks);
                 }));
 
             if (IsDisposed || Disposing)
                 return;
+
+            // Settle the layout at the current (final) size while the
+            // dashboard is still hidden, so KPI font sizing below uses
+            // the real card widths and no reflow is painted.
+            _resizeLayoutTimer.Stop();
+            ApplyResponsiveLayout();
 
             var s = data.Stats;
 
@@ -273,20 +353,27 @@ public partial class ManagerDashboardView : UserControl
             UpdateKpi(_kpiTransfer, _lblValTransfer, null, AppTheme.FormatCurrency(s.TransferCollected));
             UpdateKpi(_kpiPaidOrders, _lblValPaidOrders, null, AppTheme.FormatNumber(s.PaidOrdersCount));
 
-            UpdateKpi(_kpiTitles, _lblValTitles, _lblSubTitles, AppTheme.FormatNumber(s.TotalBookTitles));
+            UpdateKpi(_kpiTitles, _lblValTitles, null, AppTheme.FormatNumber(s.TotalBookTitles));
             UpdateKpi(_kpiStockQty, _lblValStockQty, null, AppTheme.FormatNumber(s.TotalStockCopies));
             UpdateKpi(_kpiLowStock, _lblValLowStock, null, AppTheme.FormatNumber(s.LowStockCount));
             UpdateKpi(_kpiOutStock, _lblValOutStock, null, AppTheme.FormatNumber(s.OutOfStockCount));
-            UpdateKpi(_kpiStockValue, _lblValStockValue, _lblSubStockValue, AppTheme.FormatCurrency(s.InventoryRetailValue), $"Vốn: {AppTheme.FormatCurrency(s.InventoryCostValue)}");
+            UpdateKpi(_kpiStockValue, _lblValStockValue, null, AppTheme.FormatCurrency(s.InventoryRetailValue));
             UpdateKpi(_kpiImports, _lblValImports, null, AppTheme.FormatNumber(s.ImportsCountPeriod));
             UpdateKpi(_kpiExports, _lblValExports, null, AppTheme.FormatNumber(s.ExportsCountPeriod));
             UpdateKpi(_kpiAudits, _lblValAudits, null, AppTheme.FormatNumber(s.AuditsCountPeriod));
 
-            UpdateKpi(_kpiReceipts, _lblValReceipts, _lblSubReceipts, AppTheme.FormatCurrency(s.TotalReceiptsPeriod));
-            UpdateKpi(_kpiPayments, _lblValPayments, _lblSubPayments, AppTheme.FormatCurrency(s.TotalPaymentsPeriod));
-            UpdateKpi(_kpiAp, _lblValAp, _lblSubAp, AppTheme.FormatCurrency(s.AccountsPayableTotal));
+            UpdateKpi(_kpiReceipts, _lblValReceipts, null, AppTheme.FormatCurrency(s.TotalReceiptsPeriod));
+            UpdateKpi(_kpiPayments, _lblValPayments, null, AppTheme.FormatCurrency(s.TotalPaymentsPeriod));
+            UpdateKpi(_kpiAp, _lblValAp, null, AppTheme.FormatCurrency(s.AccountsPayableTotal));
             UpdateKpi(_kpiAr, _lblValAr, null, AppTheme.FormatCurrency(s.AccountsReceivableTotal));
             UpdateKpi(_kpiOpExp, _lblValOpExp, null, AppTheme.FormatCurrency(s.OperatingExpensesPeriod));
+            // EstimatedProfitPeriod already subtracts COGS, but COGS is 0
+            // when Books.CostPrice is null/0, which makes profit look equal
+            // to revenue. Say so on the card instead of showing a bare
+            // figure that reads as real profit.
+            _kpiProfit_title.Text = s.HasCostBasisForAllSoldItems
+                ? "Lợi nhuận ước tính"
+                : "Lợi nhuận ước tính (chưa có giá vốn)";
             UpdateKpi(_kpiProfit, _lblValProfit, null, AppTheme.FormatCurrency(s.EstimatedProfitPeriod));
 
             UpdateKpi(_kpiStaffTotal, _lblValStaffTotal, null, AppTheme.FormatNumber(s.TotalStaffCount));
@@ -297,9 +384,11 @@ public partial class ManagerDashboardView : UserControl
 
             _revenueData = data.Revenue;
             _topBooksData = data.TopBooks;
+            _firstDataLoaded = true;
+            _stackPanel.Visible = true;
+            _loadingState.Visible = false;
             _chartRevenue.Invalidate();
             _chartTopBooks.Invalidate();
-            _loadingState.Visible = false;
         }
         catch (Exception ex)
         {
@@ -307,15 +396,22 @@ public partial class ManagerDashboardView : UserControl
             if (IsDisposed || Disposing)
                 return;
 
-            _loadingState.Text = $"Không thể tải dữ liệu tổng quan:\n{ex.Message}";
-            _loadingState.Visible = true;
+            if (!_firstDataLoaded)
+            {
+                _loadingState.Text = $"Không thể tải dữ liệu tổng quan:\n{ex.Message}";
+                _loadingState.Visible = true;
+                _loadingState.BringToFront();
+            }
             MessageBox.Show($"Không thể tải dữ liệu Dashboard:\n{ex.Message}", "Lỗi truy vấn", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         finally
         {
             _isLoading = false;
             if (!IsDisposed && !Disposing)
+            {
+                UseWaitCursor = false;
                 SetFilterControlsEnabled(true);
+            }
             StartupPerformance.Record("Manager dashboard data load and binding", timer.Elapsed);
         }
     }

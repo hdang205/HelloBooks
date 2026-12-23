@@ -441,4 +441,9 @@ public sealed partial class PermissionConfigForm : Form
                 cell.Checked = value;
         }
     }
+
+    private void label2_Click(object? sender, EventArgs e)
+    {
+
+    }
 }

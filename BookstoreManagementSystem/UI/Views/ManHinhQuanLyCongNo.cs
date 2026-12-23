@@ -30,6 +30,7 @@ public partial class DebtManagementView : UserControl
         SessionContext.RequirePermission(ModuleCodes.AccDebts, PermissionActions.View);
         _cboType.SelectedIndex = 0;
         _btnPay.Visible = SessionContext.HasPermission(ModuleCodes.AccDebts, PermissionActions.Create);
+        _btnCreateReceivable.Visible = SessionContext.HasPermission(ModuleCodes.AccDebts, PermissionActions.Create);
         _btnExport.Visible = SessionContext.HasPermission(ModuleCodes.AccDebts, PermissionActions.Export);
 
         AppTheme.StyleDataGridView(_gridDebts);
@@ -53,6 +54,17 @@ public partial class DebtManagementView : UserControl
     {
         if (!_loaded || DesignMode || IsInDesignMode()) return;
         LoadData();
+    }
+
+    private void _btnCreateReceivable_Click(object? sender, EventArgs e)
+    {
+        if (DesignMode || IsInDesignMode()) return;
+        using var dlg = new ReceivableDebtDialog();
+        if (dlg.ShowDialog() == DialogResult.OK)
+        {
+            _cboType.SelectedItem = "RECEIVABLE";
+            LoadData();
+        }
     }
 
     private void _btnPay_Click(object? sender, EventArgs e)

@@ -38,12 +38,12 @@ public sealed partial class PermissionConfigForm
 
     private void InitializeComponent()
     {
-        DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-        DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-        DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-        DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-        DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-        DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
         _tabs = new TabControl();
         _tabRole = new TabPage();
         _roleGridCard = new Panel();
@@ -65,6 +65,8 @@ public sealed partial class PermissionConfigForm
         _txtUserSearch = new TextBox();
         _btnUserReset = new Button();
         _btnUserSave = new Button();
+        label1 = new Label();
+        label2 = new Label();
         _tabs.SuspendLayout();
         _tabRole.SuspendLayout();
         _roleGridCard.SuspendLayout();
@@ -102,6 +104,8 @@ public sealed partial class PermissionConfigForm
         // _roleGridCard
         // 
         _roleGridCard.BackColor = Color.White;
+        _roleGridCard.Controls.Add(label2);
+        _roleGridCard.Controls.Add(label1);
         _roleGridCard.Controls.Add(_gridRole);
         _roleGridCard.Dock = DockStyle.Fill;
         _roleGridCard.Location = new Point(12, 60);
@@ -116,30 +120,30 @@ public sealed partial class PermissionConfigForm
         _gridRole.AllowUserToAddRows = false;
         _gridRole.AllowUserToDeleteRows = false;
         _gridRole.AllowUserToResizeRows = false;
-        dataGridViewCellStyle1.BackColor = Color.FromArgb(255, 250, 252);
-        _gridRole.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+        dataGridViewCellStyle7.BackColor = Color.FromArgb(255, 250, 252);
+        _gridRole.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle7;
         _gridRole.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         _gridRole.BackgroundColor = Color.White;
         _gridRole.BorderStyle = BorderStyle.None;
         _gridRole.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
         _gridRole.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-        dataGridViewCellStyle2.BackColor = Color.FromArgb(252, 235, 242);
-        dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-        dataGridViewCellStyle2.ForeColor = Color.FromArgb(73, 59, 70);
-        dataGridViewCellStyle2.Padding = new Padding(10, 0, 10, 0);
-        dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-        _gridRole.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+        dataGridViewCellStyle8.BackColor = Color.FromArgb(252, 235, 242);
+        dataGridViewCellStyle8.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        dataGridViewCellStyle8.ForeColor = Color.FromArgb(73, 59, 70);
+        dataGridViewCellStyle8.Padding = new Padding(10, 0, 10, 0);
+        dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
+        _gridRole.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
         _gridRole.ColumnHeadersHeight = 42;
         _gridRole.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-        dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-        dataGridViewCellStyle3.BackColor = Color.White;
-        dataGridViewCellStyle3.Font = new Font("Segoe UI", 9.5F);
-        dataGridViewCellStyle3.ForeColor = Color.FromArgb(73, 59, 70);
-        dataGridViewCellStyle3.Padding = new Padding(10, 0, 10, 0);
-        dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(252, 229, 239);
-        dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(73, 59, 70);
-        dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-        _gridRole.DefaultCellStyle = dataGridViewCellStyle3;
+        dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle9.BackColor = Color.White;
+        dataGridViewCellStyle9.Font = new Font("Segoe UI", 9.5F);
+        dataGridViewCellStyle9.ForeColor = Color.FromArgb(73, 59, 70);
+        dataGridViewCellStyle9.Padding = new Padding(10, 0, 10, 0);
+        dataGridViewCellStyle9.SelectionBackColor = Color.FromArgb(252, 229, 239);
+        dataGridViewCellStyle9.SelectionForeColor = Color.FromArgb(73, 59, 70);
+        dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
+        _gridRole.DefaultCellStyle = dataGridViewCellStyle9;
         _gridRole.Dock = DockStyle.Fill;
         _gridRole.EditMode = DataGridViewEditMode.EditOnEnter;
         _gridRole.EnableHeadersVisualStyles = false;
@@ -285,30 +289,30 @@ public sealed partial class PermissionConfigForm
         _gridUser.AllowUserToAddRows = false;
         _gridUser.AllowUserToDeleteRows = false;
         _gridUser.AllowUserToResizeRows = false;
-        dataGridViewCellStyle4.BackColor = Color.FromArgb(255, 250, 252);
-        _gridUser.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+        dataGridViewCellStyle10.BackColor = Color.FromArgb(255, 250, 252);
+        _gridUser.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle10;
         _gridUser.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         _gridUser.BackgroundColor = Color.White;
         _gridUser.BorderStyle = BorderStyle.None;
         _gridUser.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
         _gridUser.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-        dataGridViewCellStyle5.BackColor = Color.FromArgb(252, 235, 242);
-        dataGridViewCellStyle5.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-        dataGridViewCellStyle5.ForeColor = Color.FromArgb(73, 59, 70);
-        dataGridViewCellStyle5.Padding = new Padding(10, 0, 10, 0);
-        dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
-        _gridUser.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+        dataGridViewCellStyle11.BackColor = Color.FromArgb(252, 235, 242);
+        dataGridViewCellStyle11.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        dataGridViewCellStyle11.ForeColor = Color.FromArgb(73, 59, 70);
+        dataGridViewCellStyle11.Padding = new Padding(10, 0, 10, 0);
+        dataGridViewCellStyle11.WrapMode = DataGridViewTriState.False;
+        _gridUser.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
         _gridUser.ColumnHeadersHeight = 42;
         _gridUser.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-        dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-        dataGridViewCellStyle6.BackColor = Color.White;
-        dataGridViewCellStyle6.Font = new Font("Segoe UI", 9.5F);
-        dataGridViewCellStyle6.ForeColor = Color.FromArgb(73, 59, 70);
-        dataGridViewCellStyle6.Padding = new Padding(10, 0, 10, 0);
-        dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(252, 229, 239);
-        dataGridViewCellStyle6.SelectionForeColor = Color.FromArgb(73, 59, 70);
-        dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-        _gridUser.DefaultCellStyle = dataGridViewCellStyle6;
+        dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle12.BackColor = Color.White;
+        dataGridViewCellStyle12.Font = new Font("Segoe UI", 9.5F);
+        dataGridViewCellStyle12.ForeColor = Color.FromArgb(73, 59, 70);
+        dataGridViewCellStyle12.Padding = new Padding(10, 0, 10, 0);
+        dataGridViewCellStyle12.SelectionBackColor = Color.FromArgb(252, 229, 239);
+        dataGridViewCellStyle12.SelectionForeColor = Color.FromArgb(73, 59, 70);
+        dataGridViewCellStyle12.WrapMode = DataGridViewTriState.False;
+        _gridUser.DefaultCellStyle = dataGridViewCellStyle12;
         _gridUser.Dock = DockStyle.Fill;
         _gridUser.EditMode = DataGridViewEditMode.EditOnEnter;
         _gridUser.EnableHeadersVisualStyles = false;
@@ -416,6 +420,24 @@ public sealed partial class PermissionConfigForm
         _btnUserSave.UseVisualStyleBackColor = false;
         _btnUserSave.Click += BtnUserSave_Click;
         // 
+        // label1
+        // 
+        label1.AutoSize = true;
+        label1.Location = new Point(79, 46);
+        label1.Name = "label1";
+        label1.Size = new Size(0, 20);
+        label1.TabIndex = 1;
+        // 
+        // label2
+        // 
+        label2.AutoSize = true;
+        label2.Location = new Point(79, 26);
+        label2.Name = "label2";
+        label2.Size = new Size(50, 20);
+        label2.TabIndex = 2;
+        label2.Text = "label2";
+        label2.Click += label2_Click;
+        // 
         // PermissionConfigForm
         // 
         BackColor = Color.White;
@@ -428,6 +450,7 @@ public sealed partial class PermissionConfigForm
         _tabs.ResumeLayout(false);
         _tabRole.ResumeLayout(false);
         _roleGridCard.ResumeLayout(false);
+        _roleGridCard.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)_gridRole).EndInit();
         _roleTopFlow.ResumeLayout(false);
         _roleTopFlow.PerformLayout();
@@ -438,4 +461,6 @@ public sealed partial class PermissionConfigForm
         _userTopFlow.PerformLayout();
         ResumeLayout(false);
     }
+    private Label label1;
+    private Label label2;
 }

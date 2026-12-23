@@ -407,12 +407,29 @@ public sealed class RoleWorkspaceShellController
 
     private void LoadView(Control view)
     {
+        // Snapshot first: disposing a child removes it from Controls, so
+        // disposing inside a foreach over Controls mutates the collection
+        // being enumerated. Swap the views under SuspendLayout, then
+        // dispose the old view only after the new one is in place, so the
+        // content area never paints an empty intermediate state.
+        var oldControls = _contentHost.Controls.Cast<Control>().ToArray();
         _contentHost.SuspendLayout();
-        foreach (Control c in _contentHost.Controls) c.Dispose();
-        _contentHost.Controls.Clear();
-        view.Dock = DockStyle.Fill;
-        _contentHost.Controls.Add(view);
-        _contentHost.ResumeLayout(true);
+        try
+        {
+            _contentHost.Controls.Clear();
+            view.Dock = DockStyle.Fill;
+            _contentHost.Controls.Add(view);
+        }
+        finally
+        {
+            _contentHost.ResumeLayout(true);
+        }
+
+        foreach (var old in oldControls)
+        {
+            if (!ReferenceEquals(old, view))
+                old.Dispose();
+        }
     }
 
     private void ShowControlledAccessMessage(string message)

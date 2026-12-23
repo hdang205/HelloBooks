@@ -4,21 +4,6 @@ namespace BookstoreManagementSystem.UI.Views;
 partial class CustomerCareView
 {
     private System.ComponentModel.IContainer? components = null;
-    private System.Windows.Forms.Panel _pnlEditor = null!;
-    private System.Windows.Forms.Label _lblTitle = null!;
-    private System.Windows.Forms.Label _lblCustomer = null!;
-    private System.Windows.Forms.ComboBox _cboCustomer = null!;
-    private System.Windows.Forms.Label _lblContact = null!;
-    private System.Windows.Forms.ComboBox _cboContact = null!;
-    private System.Windows.Forms.Label _lblContent = null!;
-    private System.Windows.Forms.TextBox _txtContent = null!;
-    private System.Windows.Forms.Button _btnSave = null!;
-    private System.Windows.Forms.Panel _spacer = null!;
-    private System.Windows.Forms.Panel _cardGrid = null!;
-    private System.Windows.Forms.Label _lblHistoryTitle = null!;
-    private System.Windows.Forms.DataGridView _grid = null!;
-    private System.Windows.Forms.Panel _pnlEmptyState = null!;
-    private System.Windows.Forms.Label _lblEmptyTitle = null!;
 
     protected override void Dispose(bool disposing)
     {
@@ -297,5 +282,21 @@ partial class CustomerCareView
         ((System.ComponentModel.ISupportInitialize)_grid).EndInit();
         ResumeLayout(false);
     }
-    private Label _lblCustomerMeta;
+
+    private System.Windows.Forms.Panel _pnlEditor = null!;
+    private System.Windows.Forms.Label _lblTitle = null!;
+    private System.Windows.Forms.Label _lblCustomer = null!;
+    private System.Windows.Forms.ComboBox _cboCustomer = null!;
+    private System.Windows.Forms.Label _lblContact = null!;
+    private System.Windows.Forms.ComboBox _cboContact = null!;
+    private System.Windows.Forms.Label _lblContent = null!;
+    private System.Windows.Forms.TextBox _txtContent = null!;
+    private System.Windows.Forms.Button _btnSave = null!;
+    private System.Windows.Forms.Panel _spacer = null!;
+    private System.Windows.Forms.Panel _cardGrid = null!;
+    private System.Windows.Forms.Label _lblHistoryTitle = null!;
+    private System.Windows.Forms.DataGridView _grid = null!;
+    private System.Windows.Forms.Panel _pnlEmptyState = null!;
+    private System.Windows.Forms.Label _lblEmptyTitle = null!;
+    private System.Windows.Forms.Label _lblCustomerMeta = null!;
 }

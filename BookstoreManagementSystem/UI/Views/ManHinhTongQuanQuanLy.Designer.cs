@@ -1,117 +1,30 @@
 #nullable enable
 
+
+
 namespace BookstoreManagementSystem.UI.Views;
 
+
+
 partial class ManagerDashboardView
+
 {
     private System.ComponentModel.IContainer? components = null;
-    private System.Windows.Forms.Panel _stackPanel = null!;
-    private System.Windows.Forms.Panel _filterBar = null!;
-    private System.Windows.Forms.FlowLayoutPanel _filterFlow = null!;
-    private System.Windows.Forms.Label _lblPreset = null!;
-    private System.Windows.Forms.ComboBox _cboPreset = null!;
-    private System.Windows.Forms.Label _lblFrom = null!;
-    private System.Windows.Forms.DateTimePicker _dtpFrom = null!;
-    private System.Windows.Forms.Label _lblTo = null!;
-    private System.Windows.Forms.DateTimePicker _dtpTo = null!;
-    private System.Windows.Forms.Button _btnApply = null!;
-
-    private System.Windows.Forms.Panel _spacer1 = null!;
-    private System.Windows.Forms.Panel _spacer2 = null!;
-    private System.Windows.Forms.Panel _spacer3 = null!;
-    private System.Windows.Forms.Panel _spacer4 = null!;
-    private System.Windows.Forms.Panel _spacer5 = null!;
-
-    private System.Windows.Forms.Panel _secSales = null!;
-    private System.Windows.Forms.Label _lblSecSales = null!;
-    private System.Windows.Forms.TableLayoutPanel _gridSales = null!;
-
-    private System.Windows.Forms.Panel _secKho = null!;
-    private System.Windows.Forms.Label _lblSecKho = null!;
-    private System.Windows.Forms.TableLayoutPanel _gridKho = null!;
-
-    private System.Windows.Forms.Panel _secAcc = null!;
-    private System.Windows.Forms.Label _lblSecAcc = null!;
-    private System.Windows.Forms.TableLayoutPanel _gridAcc = null!;
-
-    private System.Windows.Forms.Panel _secHr = null!;
-    private System.Windows.Forms.Label _lblSecHr = null!;
-    private System.Windows.Forms.TableLayoutPanel _gridHr = null!;
-
-    private System.Windows.Forms.TableLayoutPanel _chartsPanel = null!;
-    private System.Windows.Forms.Panel _chartRevenue = null!;
-    private System.Windows.Forms.Panel _chartTopBooks = null!;
-
-    private System.Windows.Forms.Panel _kpiSalesToday = null!;
-    private System.Windows.Forms.Label _lblValSalesToday = null!;
-    private System.Windows.Forms.Label _lblSubSalesToday = null!;
-    private System.Windows.Forms.Panel _kpiSalesMonth = null!;
-    private System.Windows.Forms.Label _lblValSalesMonth = null!;
-    private System.Windows.Forms.Panel _kpiTotalOrders = null!;
-    private System.Windows.Forms.Label _lblValTotalOrders = null!;
-    private System.Windows.Forms.Label _lblSubTotalOrders = null!;
-    private System.Windows.Forms.Panel _kpiBooksSold = null!;
-    private System.Windows.Forms.Label _lblValBooksSold = null!;
-    private System.Windows.Forms.Label _lblSubBooksSold = null!;
-    private System.Windows.Forms.Panel _kpiCash = null!;
-    private System.Windows.Forms.Label _lblValCash = null!;
-    private System.Windows.Forms.Panel _kpiTransfer = null!;
-    private System.Windows.Forms.Label _lblValTransfer = null!;
-    private System.Windows.Forms.Panel _kpiPaidOrders = null!;
-    private System.Windows.Forms.Label _lblValPaidOrders = null!;
-
-    private System.Windows.Forms.Panel _kpiTitles = null!;
-    private System.Windows.Forms.Label _lblValTitles = null!;
-    private System.Windows.Forms.Label _lblSubTitles = null!;
-    private System.Windows.Forms.Panel _kpiStockQty = null!;
-    private System.Windows.Forms.Label _lblValStockQty = null!;
-    private System.Windows.Forms.Panel _kpiLowStock = null!;
-    private System.Windows.Forms.Label _lblValLowStock = null!;
-    private System.Windows.Forms.Panel _kpiOutStock = null!;
-    private System.Windows.Forms.Label _lblValOutStock = null!;
-    private System.Windows.Forms.Panel _kpiStockValue = null!;
-    private System.Windows.Forms.Label _lblValStockValue = null!;
-    private System.Windows.Forms.Label _lblSubStockValue = null!;
-    private System.Windows.Forms.Panel _kpiImports = null!;
-    private System.Windows.Forms.Label _lblValImports = null!;
-    private System.Windows.Forms.Panel _kpiExports = null!;
-    private System.Windows.Forms.Label _lblValExports = null!;
-    private System.Windows.Forms.Panel _kpiAudits = null!;
-    private System.Windows.Forms.Label _lblValAudits = null!;
-
-    private System.Windows.Forms.Panel _kpiReceipts = null!;
-    private System.Windows.Forms.Label _lblValReceipts = null!;
-    private System.Windows.Forms.Label _lblSubReceipts = null!;
-    private System.Windows.Forms.Panel _kpiPayments = null!;
-    private System.Windows.Forms.Label _lblValPayments = null!;
-    private System.Windows.Forms.Label _lblSubPayments = null!;
-    private System.Windows.Forms.Panel _kpiAp = null!;
-    private System.Windows.Forms.Label _lblValAp = null!;
-    private System.Windows.Forms.Panel _kpiAr = null!;
-    private System.Windows.Forms.Label _lblValAr = null!;
-    private System.Windows.Forms.Panel _kpiOpExp = null!;
-    private System.Windows.Forms.Label _lblValOpExp = null!;
-    private System.Windows.Forms.Panel _kpiProfit = null!;
-    private System.Windows.Forms.Label _lblValProfit = null!;
-
-    private System.Windows.Forms.Panel _kpiStaffTotal = null!;
-    private System.Windows.Forms.Label _lblValStaffTotal = null!;
-    private System.Windows.Forms.Panel _kpiAccActive = null!;
-    private System.Windows.Forms.Label _lblValAccActive = null!;
-    private System.Windows.Forms.Panel _kpiSalesAcc = null!;
-    private System.Windows.Forms.Label _lblValSalesAcc = null!;
-    private System.Windows.Forms.Panel _kpiKhoAcc = null!;
-    private System.Windows.Forms.Label _lblValKhoAcc = null!;
-    private System.Windows.Forms.Panel _kpiKtAcc = null!;
-    private System.Windows.Forms.Label _lblValKtAcc = null!;
 
     protected override void Dispose(bool disposing)
+
     {
+
         if (disposing && (components != null)) components.Dispose();
+
         base.Dispose(disposing);
+
     }
 
+
+
     private void InitializeComponent()
+
     {
         _stackPanel = new Panel();
         _chartsPanel = new TableLayoutPanel();
@@ -123,60 +36,46 @@ partial class ManagerDashboardView
         _kpiStaffTotal = new Panel();
         _lblValStaffTotal = new Label();
         _kpiStaffTotal_title = new Label();
-        _kpiStaffTotal_accent = new Panel();
         _kpiAccActive = new Panel();
         _lblValAccActive = new Label();
         _kpiAccActive_title = new Label();
-        _kpiAccActive_accent = new Panel();
         _kpiSalesAcc = new Panel();
         _lblValSalesAcc = new Label();
         _kpiSalesAcc_title = new Label();
-        _kpiSalesAcc_accent = new Panel();
         _kpiKhoAcc = new Panel();
         _lblValKhoAcc = new Label();
         _kpiKhoAcc_title = new Label();
-        _kpiKhoAcc_accent = new Panel();
         _kpiKtAcc = new Panel();
         _lblValKtAcc = new Label();
         _kpiKtAcc_title = new Label();
-        _kpiKtAcc_accent = new Panel();
         _lblSecHr = new Label();
         _spacer4 = new Panel();
         _secAcc = new Panel();
         _gridAcc = new TableLayoutPanel();
         _kpiReceipts = new Panel();
         _lblValReceipts = new Label();
-        _lblSubReceipts = new Label();
         _kpiReceipts_title = new Label();
-        _kpiReceipts_accent = new Panel();
         _kpiPayments = new Panel();
         _lblValPayments = new Label();
-        _lblSubPayments = new Label();
         _kpiPayments_title = new Label();
-        _kpiPayments_accent = new Panel();
         _kpiAp = new Panel();
         _lblValAp = new Label();
         _kpiAp_title = new Label();
-        _kpiAp_accent = new Panel();
         _kpiAr = new Panel();
         _lblValAr = new Label();
         _kpiAr_title = new Label();
-        _kpiAr_accent = new Panel();
         _kpiOpExp = new Panel();
         _lblValOpExp = new Label();
         _kpiOpExp_title = new Label();
-        _kpiOpExp_accent = new Panel();
         _kpiProfit = new Panel();
         _lblValProfit = new Label();
         _kpiProfit_title = new Label();
-        _kpiProfit_accent = new Panel();
         _lblSecAcc = new Label();
         _spacer3 = new Panel();
         _secKho = new Panel();
         _gridKho = new TableLayoutPanel();
         _kpiTitles = new Panel();
         _lblValTitles = new Label();
-        _lblSubTitles = new Label();
         _kpiTitles_title = new Label();
         _kpiStockQty = new Panel();
         _lblValStockQty = new Label();
@@ -189,21 +88,16 @@ partial class ManagerDashboardView
         _kpiOutStock_title = new Label();
         _kpiStockValue = new Panel();
         _lblValStockValue = new Label();
-        _lblSubStockValue = new Label();
         _kpiStockValue_title = new Label();
-        _kpiStockValue_accent = new Panel();
         _kpiImports = new Panel();
         _lblValImports = new Label();
         _kpiImports_title = new Label();
-        _kpiImports_accent = new Panel();
         _kpiExports = new Panel();
         _lblValExports = new Label();
         _kpiExports_title = new Label();
-        _kpiExports_accent = new Panel();
         _kpiAudits = new Panel();
         _lblValAudits = new Label();
         _kpiAudits_title = new Label();
-        _kpiAudits_accent = new Panel();
         _lblSecKho = new Label();
         _spacer2 = new Panel();
         _secSales = new Panel();
@@ -302,7 +196,7 @@ partial class ManagerDashboardView
         _stackPanel.Location = new Point(0, 0);
         _stackPanel.Name = "_stackPanel";
         _stackPanel.Padding = new Padding(0, 0, 14, 10);
-        _stackPanel.Size = new Size(1240, 1084);
+        _stackPanel.Size = new Size(1180, 1086);
         _stackPanel.TabIndex = 0;
         // 
         // _chartsPanel
@@ -313,11 +207,11 @@ partial class ManagerDashboardView
         _chartsPanel.Controls.Add(_chartRevenue, 0, 0);
         _chartsPanel.Controls.Add(_chartTopBooks, 1, 0);
         _chartsPanel.Dock = DockStyle.Top;
-        _chartsPanel.Location = new Point(0, 818);
+        _chartsPanel.Location = new Point(0, 820);
         _chartsPanel.Name = "_chartsPanel";
         _chartsPanel.RowCount = 1;
         _chartsPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        _chartsPanel.Size = new Size(1226, 256);
+        _chartsPanel.Size = new Size(1166, 256);
         _chartsPanel.TabIndex = 0;
         // 
         // _chartRevenue
@@ -328,7 +222,7 @@ partial class ManagerDashboardView
         _chartRevenue.Location = new Point(0, 0);
         _chartRevenue.Margin = new Padding(0, 0, 10, 0);
         _chartRevenue.Name = "_chartRevenue";
-        _chartRevenue.Size = new Size(701, 256);
+        _chartRevenue.Size = new Size(666, 256);
         _chartRevenue.TabIndex = 0;
         _chartRevenue.Paint += _chartRevenue_Paint;
         // 
@@ -337,18 +231,18 @@ partial class ManagerDashboardView
         _chartTopBooks.BackColor = Color.White;
         _chartTopBooks.BorderStyle = BorderStyle.FixedSingle;
         _chartTopBooks.Dock = DockStyle.Fill;
-        _chartTopBooks.Location = new Point(714, 3);
+        _chartTopBooks.Location = new Point(679, 3);
         _chartTopBooks.Name = "_chartTopBooks";
-        _chartTopBooks.Size = new Size(509, 250);
+        _chartTopBooks.Size = new Size(484, 250);
         _chartTopBooks.TabIndex = 1;
         _chartTopBooks.Paint += _chartTopBooks_Paint;
         // 
         // _spacer5
         // 
         _spacer5.Dock = DockStyle.Top;
-        _spacer5.Location = new Point(0, 810);
+        _spacer5.Location = new Point(0, 812);
         _spacer5.Name = "_spacer5";
-        _spacer5.Size = new Size(1226, 8);
+        _spacer5.Size = new Size(1166, 8);
         _spacer5.TabIndex = 1;
         // 
         // _secHr
@@ -358,10 +252,10 @@ partial class ManagerDashboardView
         _secHr.Controls.Add(_gridHr);
         _secHr.Controls.Add(_lblSecHr);
         _secHr.Dock = DockStyle.Top;
-        _secHr.Location = new Point(0, 690);
+        _secHr.Location = new Point(0, 692);
         _secHr.Name = "_secHr";
         _secHr.Padding = new Padding(12, 8, 12, 10);
-        _secHr.Size = new Size(1226, 120);
+        _secHr.Size = new Size(1166, 120);
         _secHr.TabIndex = 2;
         // 
         // _gridHr
@@ -382,7 +276,7 @@ partial class ManagerDashboardView
         _gridHr.Name = "_gridHr";
         _gridHr.RowCount = 1;
         _gridHr.RowStyles.Add(new RowStyle(SizeType.Absolute, 76F));
-        _gridHr.Size = new Size(1200, 78);
+        _gridHr.Size = new Size(1140, 78);
         _gridHr.TabIndex = 0;
         // 
         // _kpiStaffTotal
@@ -391,13 +285,12 @@ partial class ManagerDashboardView
         _kpiStaffTotal.BorderStyle = BorderStyle.FixedSingle;
         _kpiStaffTotal.Controls.Add(_lblValStaffTotal);
         _kpiStaffTotal.Controls.Add(_kpiStaffTotal_title);
-        _kpiStaffTotal.Controls.Add(_kpiStaffTotal_accent);
         _kpiStaffTotal.Dock = DockStyle.Fill;
         _kpiStaffTotal.Location = new Point(0, 0);
         _kpiStaffTotal.Margin = new Padding(0, 0, 8, 8);
         _kpiStaffTotal.Name = "_kpiStaffTotal";
         _kpiStaffTotal.Padding = new Padding(10, 6, 10, 6);
-        _kpiStaffTotal.Size = new Size(232, 70);
+        _kpiStaffTotal.Size = new Size(220, 70);
         _kpiStaffTotal.TabIndex = 0;
         // 
         // _lblValStaffTotal
@@ -405,9 +298,9 @@ partial class ManagerDashboardView
         _lblValStaffTotal.Dock = DockStyle.Fill;
         _lblValStaffTotal.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValStaffTotal.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValStaffTotal.Location = new Point(10, 27);
+        _lblValStaffTotal.Location = new Point(10, 24);
         _lblValStaffTotal.Name = "_lblValStaffTotal";
-        _lblValStaffTotal.Size = new Size(210, 35);
+        _lblValStaffTotal.Size = new Size(198, 38);
         _lblValStaffTotal.TabIndex = 0;
         _lblValStaffTotal.Text = "0";
         _lblValStaffTotal.TextAlign = ContentAlignment.MiddleLeft;
@@ -418,21 +311,12 @@ partial class ManagerDashboardView
         _kpiStaffTotal_title.Dock = DockStyle.Top;
         _kpiStaffTotal_title.Font = new Font("Segoe UI", 8.5F);
         _kpiStaffTotal_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiStaffTotal_title.Location = new Point(10, 9);
+        _kpiStaffTotal_title.Location = new Point(10, 6);
         _kpiStaffTotal_title.Name = "_kpiStaffTotal_title";
-        _kpiStaffTotal_title.Size = new Size(210, 18);
+        _kpiStaffTotal_title.Size = new Size(198, 18);
         _kpiStaffTotal_title.TabIndex = 2;
         _kpiStaffTotal_title.Text = "Tổng số nhân viên";
         _kpiStaffTotal_title.UseMnemonic = false;
-        // 
-        // _kpiStaffTotal_accent
-        // 
-        _kpiStaffTotal_accent.BackColor = Color.FromArgb(132, 102, 196);
-        _kpiStaffTotal_accent.Dock = DockStyle.Top;
-        _kpiStaffTotal_accent.Location = new Point(10, 6);
-        _kpiStaffTotal_accent.Name = "_kpiStaffTotal_accent";
-        _kpiStaffTotal_accent.Size = new Size(210, 3);
-        _kpiStaffTotal_accent.TabIndex = 3;
         // 
         // _kpiAccActive
         // 
@@ -440,13 +324,12 @@ partial class ManagerDashboardView
         _kpiAccActive.BorderStyle = BorderStyle.FixedSingle;
         _kpiAccActive.Controls.Add(_lblValAccActive);
         _kpiAccActive.Controls.Add(_kpiAccActive_title);
-        _kpiAccActive.Controls.Add(_kpiAccActive_accent);
         _kpiAccActive.Dock = DockStyle.Fill;
-        _kpiAccActive.Location = new Point(240, 0);
+        _kpiAccActive.Location = new Point(228, 0);
         _kpiAccActive.Margin = new Padding(0, 0, 8, 8);
         _kpiAccActive.Name = "_kpiAccActive";
         _kpiAccActive.Padding = new Padding(10, 6, 10, 6);
-        _kpiAccActive.Size = new Size(232, 70);
+        _kpiAccActive.Size = new Size(220, 70);
         _kpiAccActive.TabIndex = 1;
         // 
         // _lblValAccActive
@@ -454,9 +337,9 @@ partial class ManagerDashboardView
         _lblValAccActive.Dock = DockStyle.Fill;
         _lblValAccActive.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValAccActive.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValAccActive.Location = new Point(10, 27);
+        _lblValAccActive.Location = new Point(10, 24);
         _lblValAccActive.Name = "_lblValAccActive";
-        _lblValAccActive.Size = new Size(210, 35);
+        _lblValAccActive.Size = new Size(198, 38);
         _lblValAccActive.TabIndex = 0;
         _lblValAccActive.Text = "0";
         _lblValAccActive.TextAlign = ContentAlignment.MiddleLeft;
@@ -467,21 +350,12 @@ partial class ManagerDashboardView
         _kpiAccActive_title.Dock = DockStyle.Top;
         _kpiAccActive_title.Font = new Font("Segoe UI", 8.5F);
         _kpiAccActive_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiAccActive_title.Location = new Point(10, 9);
+        _kpiAccActive_title.Location = new Point(10, 6);
         _kpiAccActive_title.Name = "_kpiAccActive_title";
-        _kpiAccActive_title.Size = new Size(210, 18);
+        _kpiAccActive_title.Size = new Size(198, 18);
         _kpiAccActive_title.TabIndex = 2;
         _kpiAccActive_title.Text = "Tài khoản hoạt động";
         _kpiAccActive_title.UseMnemonic = false;
-        // 
-        // _kpiAccActive_accent
-        // 
-        _kpiAccActive_accent.BackColor = Color.FromArgb(132, 102, 196);
-        _kpiAccActive_accent.Dock = DockStyle.Top;
-        _kpiAccActive_accent.Location = new Point(10, 6);
-        _kpiAccActive_accent.Name = "_kpiAccActive_accent";
-        _kpiAccActive_accent.Size = new Size(210, 3);
-        _kpiAccActive_accent.TabIndex = 3;
         // 
         // _kpiSalesAcc
         // 
@@ -489,13 +363,12 @@ partial class ManagerDashboardView
         _kpiSalesAcc.BorderStyle = BorderStyle.FixedSingle;
         _kpiSalesAcc.Controls.Add(_lblValSalesAcc);
         _kpiSalesAcc.Controls.Add(_kpiSalesAcc_title);
-        _kpiSalesAcc.Controls.Add(_kpiSalesAcc_accent);
         _kpiSalesAcc.Dock = DockStyle.Fill;
-        _kpiSalesAcc.Location = new Point(480, 0);
+        _kpiSalesAcc.Location = new Point(456, 0);
         _kpiSalesAcc.Margin = new Padding(0, 0, 8, 8);
         _kpiSalesAcc.Name = "_kpiSalesAcc";
         _kpiSalesAcc.Padding = new Padding(10, 6, 10, 6);
-        _kpiSalesAcc.Size = new Size(232, 70);
+        _kpiSalesAcc.Size = new Size(220, 70);
         _kpiSalesAcc.TabIndex = 2;
         // 
         // _lblValSalesAcc
@@ -503,9 +376,9 @@ partial class ManagerDashboardView
         _lblValSalesAcc.Dock = DockStyle.Fill;
         _lblValSalesAcc.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValSalesAcc.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValSalesAcc.Location = new Point(10, 27);
+        _lblValSalesAcc.Location = new Point(10, 24);
         _lblValSalesAcc.Name = "_lblValSalesAcc";
-        _lblValSalesAcc.Size = new Size(210, 35);
+        _lblValSalesAcc.Size = new Size(198, 38);
         _lblValSalesAcc.TabIndex = 0;
         _lblValSalesAcc.Text = "0";
         _lblValSalesAcc.TextAlign = ContentAlignment.MiddleLeft;
@@ -516,21 +389,12 @@ partial class ManagerDashboardView
         _kpiSalesAcc_title.Dock = DockStyle.Top;
         _kpiSalesAcc_title.Font = new Font("Segoe UI", 8.5F);
         _kpiSalesAcc_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiSalesAcc_title.Location = new Point(10, 9);
+        _kpiSalesAcc_title.Location = new Point(10, 6);
         _kpiSalesAcc_title.Name = "_kpiSalesAcc_title";
-        _kpiSalesAcc_title.Size = new Size(210, 18);
+        _kpiSalesAcc_title.Size = new Size(198, 18);
         _kpiSalesAcc_title.TabIndex = 2;
         _kpiSalesAcc_title.Text = "Nhân viên bán hàng";
         _kpiSalesAcc_title.UseMnemonic = false;
-        // 
-        // _kpiSalesAcc_accent
-        // 
-        _kpiSalesAcc_accent.BackColor = Color.FromArgb(132, 102, 196);
-        _kpiSalesAcc_accent.Dock = DockStyle.Top;
-        _kpiSalesAcc_accent.Location = new Point(10, 6);
-        _kpiSalesAcc_accent.Name = "_kpiSalesAcc_accent";
-        _kpiSalesAcc_accent.Size = new Size(210, 3);
-        _kpiSalesAcc_accent.TabIndex = 3;
         // 
         // _kpiKhoAcc
         // 
@@ -538,13 +402,12 @@ partial class ManagerDashboardView
         _kpiKhoAcc.BorderStyle = BorderStyle.FixedSingle;
         _kpiKhoAcc.Controls.Add(_lblValKhoAcc);
         _kpiKhoAcc.Controls.Add(_kpiKhoAcc_title);
-        _kpiKhoAcc.Controls.Add(_kpiKhoAcc_accent);
         _kpiKhoAcc.Dock = DockStyle.Fill;
-        _kpiKhoAcc.Location = new Point(720, 0);
+        _kpiKhoAcc.Location = new Point(684, 0);
         _kpiKhoAcc.Margin = new Padding(0, 0, 8, 8);
         _kpiKhoAcc.Name = "_kpiKhoAcc";
         _kpiKhoAcc.Padding = new Padding(10, 6, 10, 6);
-        _kpiKhoAcc.Size = new Size(232, 70);
+        _kpiKhoAcc.Size = new Size(220, 70);
         _kpiKhoAcc.TabIndex = 3;
         // 
         // _lblValKhoAcc
@@ -552,9 +415,9 @@ partial class ManagerDashboardView
         _lblValKhoAcc.Dock = DockStyle.Fill;
         _lblValKhoAcc.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValKhoAcc.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValKhoAcc.Location = new Point(10, 27);
+        _lblValKhoAcc.Location = new Point(10, 24);
         _lblValKhoAcc.Name = "_lblValKhoAcc";
-        _lblValKhoAcc.Size = new Size(210, 35);
+        _lblValKhoAcc.Size = new Size(198, 38);
         _lblValKhoAcc.TabIndex = 0;
         _lblValKhoAcc.Text = "0";
         _lblValKhoAcc.TextAlign = ContentAlignment.MiddleLeft;
@@ -565,21 +428,12 @@ partial class ManagerDashboardView
         _kpiKhoAcc_title.Dock = DockStyle.Top;
         _kpiKhoAcc_title.Font = new Font("Segoe UI", 8.5F);
         _kpiKhoAcc_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiKhoAcc_title.Location = new Point(10, 9);
+        _kpiKhoAcc_title.Location = new Point(10, 6);
         _kpiKhoAcc_title.Name = "_kpiKhoAcc_title";
-        _kpiKhoAcc_title.Size = new Size(210, 18);
+        _kpiKhoAcc_title.Size = new Size(198, 18);
         _kpiKhoAcc_title.TabIndex = 2;
         _kpiKhoAcc_title.Text = "Nhân viên kho";
         _kpiKhoAcc_title.UseMnemonic = false;
-        // 
-        // _kpiKhoAcc_accent
-        // 
-        _kpiKhoAcc_accent.BackColor = Color.FromArgb(132, 102, 196);
-        _kpiKhoAcc_accent.Dock = DockStyle.Top;
-        _kpiKhoAcc_accent.Location = new Point(10, 6);
-        _kpiKhoAcc_accent.Name = "_kpiKhoAcc_accent";
-        _kpiKhoAcc_accent.Size = new Size(210, 3);
-        _kpiKhoAcc_accent.TabIndex = 3;
         // 
         // _kpiKtAcc
         // 
@@ -587,13 +441,12 @@ partial class ManagerDashboardView
         _kpiKtAcc.BorderStyle = BorderStyle.FixedSingle;
         _kpiKtAcc.Controls.Add(_lblValKtAcc);
         _kpiKtAcc.Controls.Add(_kpiKtAcc_title);
-        _kpiKtAcc.Controls.Add(_kpiKtAcc_accent);
         _kpiKtAcc.Dock = DockStyle.Fill;
-        _kpiKtAcc.Location = new Point(960, 0);
+        _kpiKtAcc.Location = new Point(912, 0);
         _kpiKtAcc.Margin = new Padding(0, 0, 8, 8);
         _kpiKtAcc.Name = "_kpiKtAcc";
         _kpiKtAcc.Padding = new Padding(10, 6, 10, 6);
-        _kpiKtAcc.Size = new Size(232, 70);
+        _kpiKtAcc.Size = new Size(220, 70);
         _kpiKtAcc.TabIndex = 4;
         // 
         // _lblValKtAcc
@@ -601,9 +454,9 @@ partial class ManagerDashboardView
         _lblValKtAcc.Dock = DockStyle.Fill;
         _lblValKtAcc.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValKtAcc.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValKtAcc.Location = new Point(10, 27);
+        _lblValKtAcc.Location = new Point(10, 24);
         _lblValKtAcc.Name = "_lblValKtAcc";
-        _lblValKtAcc.Size = new Size(210, 35);
+        _lblValKtAcc.Size = new Size(198, 38);
         _lblValKtAcc.TabIndex = 0;
         _lblValKtAcc.Text = "0";
         _lblValKtAcc.TextAlign = ContentAlignment.MiddleLeft;
@@ -614,21 +467,12 @@ partial class ManagerDashboardView
         _kpiKtAcc_title.Dock = DockStyle.Top;
         _kpiKtAcc_title.Font = new Font("Segoe UI", 8.5F);
         _kpiKtAcc_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiKtAcc_title.Location = new Point(10, 9);
+        _kpiKtAcc_title.Location = new Point(10, 6);
         _kpiKtAcc_title.Name = "_kpiKtAcc_title";
-        _kpiKtAcc_title.Size = new Size(210, 18);
+        _kpiKtAcc_title.Size = new Size(198, 18);
         _kpiKtAcc_title.TabIndex = 2;
         _kpiKtAcc_title.Text = "Nhân viên kế toán";
         _kpiKtAcc_title.UseMnemonic = false;
-        // 
-        // _kpiKtAcc_accent
-        // 
-        _kpiKtAcc_accent.BackColor = Color.FromArgb(132, 102, 196);
-        _kpiKtAcc_accent.Dock = DockStyle.Top;
-        _kpiKtAcc_accent.Location = new Point(10, 6);
-        _kpiKtAcc_accent.Name = "_kpiKtAcc_accent";
-        _kpiKtAcc_accent.Size = new Size(210, 3);
-        _kpiKtAcc_accent.TabIndex = 3;
         // 
         // _lblSecHr
         // 
@@ -637,7 +481,7 @@ partial class ManagerDashboardView
         _lblSecHr.ForeColor = Color.FromArgb(73, 59, 70);
         _lblSecHr.Location = new Point(12, 8);
         _lblSecHr.Name = "_lblSecHr";
-        _lblSecHr.Size = new Size(1200, 22);
+        _lblSecHr.Size = new Size(1140, 22);
         _lblSecHr.TabIndex = 1;
         _lblSecHr.Text = "Nhân sự và tài khoản";
         _lblSecHr.UseMnemonic = false;
@@ -645,9 +489,9 @@ partial class ManagerDashboardView
         // _spacer4
         // 
         _spacer4.Dock = DockStyle.Top;
-        _spacer4.Location = new Point(0, 682);
+        _spacer4.Location = new Point(0, 684);
         _spacer4.Name = "_spacer4";
-        _spacer4.Size = new Size(1226, 8);
+        _spacer4.Size = new Size(1166, 8);
         _spacer4.TabIndex = 3;
         // 
         // _secAcc
@@ -657,10 +501,10 @@ partial class ManagerDashboardView
         _secAcc.Controls.Add(_gridAcc);
         _secAcc.Controls.Add(_lblSecAcc);
         _secAcc.Dock = DockStyle.Top;
-        _secAcc.Location = new Point(0, 478);
+        _secAcc.Location = new Point(0, 480);
         _secAcc.Name = "_secAcc";
         _secAcc.Padding = new Padding(12, 8, 12, 10);
-        _secAcc.Size = new Size(1226, 204);
+        _secAcc.Size = new Size(1166, 204);
         _secAcc.TabIndex = 4;
         // 
         // _gridAcc
@@ -681,7 +525,7 @@ partial class ManagerDashboardView
         _gridAcc.RowCount = 2;
         _gridAcc.RowStyles.Add(new RowStyle(SizeType.Absolute, 84F));
         _gridAcc.RowStyles.Add(new RowStyle(SizeType.Absolute, 76F));
-        _gridAcc.Size = new Size(1200, 162);
+        _gridAcc.Size = new Size(1140, 162);
         _gridAcc.TabIndex = 0;
         // 
         // _kpiReceipts
@@ -689,15 +533,13 @@ partial class ManagerDashboardView
         _kpiReceipts.BackColor = Color.White;
         _kpiReceipts.BorderStyle = BorderStyle.FixedSingle;
         _kpiReceipts.Controls.Add(_lblValReceipts);
-        _kpiReceipts.Controls.Add(_lblSubReceipts);
         _kpiReceipts.Controls.Add(_kpiReceipts_title);
-        _kpiReceipts.Controls.Add(_kpiReceipts_accent);
         _kpiReceipts.Dock = DockStyle.Fill;
         _kpiReceipts.Location = new Point(0, 0);
         _kpiReceipts.Margin = new Padding(0, 0, 8, 8);
         _kpiReceipts.Name = "_kpiReceipts";
         _kpiReceipts.Padding = new Padding(10, 6, 10, 6);
-        _kpiReceipts.Size = new Size(391, 76);
+        _kpiReceipts.Size = new Size(372, 76);
         _kpiReceipts.TabIndex = 0;
         // 
         // _lblValReceipts
@@ -705,61 +547,38 @@ partial class ManagerDashboardView
         _lblValReceipts.Dock = DockStyle.Fill;
         _lblValReceipts.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValReceipts.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValReceipts.Location = new Point(10, 27);
+        _lblValReceipts.Location = new Point(10, 24);
         _lblValReceipts.Name = "_lblValReceipts";
-        _lblValReceipts.Size = new Size(369, 26);
+        _lblValReceipts.Size = new Size(350, 44);
         _lblValReceipts.TabIndex = 0;
         _lblValReceipts.Text = "0 đ";
         _lblValReceipts.TextAlign = ContentAlignment.MiddleLeft;
         _lblValReceipts.UseMnemonic = false;
-        // 
-        // _lblSubReceipts
-        // 
-        _lblSubReceipts.Dock = DockStyle.Bottom;
-        _lblSubReceipts.Font = new Font("Segoe UI", 8F);
-        _lblSubReceipts.ForeColor = Color.FromArgb(145, 128, 140);
-        _lblSubReceipts.Location = new Point(10, 53);
-        _lblSubReceipts.Name = "_lblSubReceipts";
-        _lblSubReceipts.Size = new Size(369, 15);
-        _lblSubReceipts.TabIndex = 1;
-        _lblSubReceipts.UseMnemonic = false;
-        _lblSubReceipts.Visible = false;
         // 
         // _kpiReceipts_title
         // 
         _kpiReceipts_title.Dock = DockStyle.Top;
         _kpiReceipts_title.Font = new Font("Segoe UI", 8.5F);
         _kpiReceipts_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiReceipts_title.Location = new Point(10, 9);
+        _kpiReceipts_title.Location = new Point(10, 6);
         _kpiReceipts_title.Name = "_kpiReceipts_title";
-        _kpiReceipts_title.Size = new Size(369, 18);
+        _kpiReceipts_title.Size = new Size(350, 18);
         _kpiReceipts_title.TabIndex = 2;
         _kpiReceipts_title.Text = "Tổng thu";
         _kpiReceipts_title.UseMnemonic = false;
-        // 
-        // _kpiReceipts_accent
-        // 
-        _kpiReceipts_accent.BackColor = Color.FromArgb(34, 150, 100);
-        _kpiReceipts_accent.Dock = DockStyle.Top;
-        _kpiReceipts_accent.Location = new Point(10, 6);
-        _kpiReceipts_accent.Name = "_kpiReceipts_accent";
-        _kpiReceipts_accent.Size = new Size(369, 3);
-        _kpiReceipts_accent.TabIndex = 3;
         // 
         // _kpiPayments
         // 
         _kpiPayments.BackColor = Color.White;
         _kpiPayments.BorderStyle = BorderStyle.FixedSingle;
         _kpiPayments.Controls.Add(_lblValPayments);
-        _kpiPayments.Controls.Add(_lblSubPayments);
         _kpiPayments.Controls.Add(_kpiPayments_title);
-        _kpiPayments.Controls.Add(_kpiPayments_accent);
         _kpiPayments.Dock = DockStyle.Fill;
-        _kpiPayments.Location = new Point(399, 0);
+        _kpiPayments.Location = new Point(380, 0);
         _kpiPayments.Margin = new Padding(0, 0, 8, 8);
         _kpiPayments.Name = "_kpiPayments";
         _kpiPayments.Padding = new Padding(10, 6, 10, 6);
-        _kpiPayments.Size = new Size(391, 76);
+        _kpiPayments.Size = new Size(372, 76);
         _kpiPayments.TabIndex = 1;
         // 
         // _lblValPayments
@@ -767,46 +586,25 @@ partial class ManagerDashboardView
         _lblValPayments.Dock = DockStyle.Fill;
         _lblValPayments.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValPayments.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValPayments.Location = new Point(10, 27);
+        _lblValPayments.Location = new Point(10, 24);
         _lblValPayments.Name = "_lblValPayments";
-        _lblValPayments.Size = new Size(369, 26);
+        _lblValPayments.Size = new Size(350, 44);
         _lblValPayments.TabIndex = 0;
         _lblValPayments.Text = "0 đ";
         _lblValPayments.TextAlign = ContentAlignment.MiddleLeft;
         _lblValPayments.UseMnemonic = false;
-        // 
-        // _lblSubPayments
-        // 
-        _lblSubPayments.Dock = DockStyle.Bottom;
-        _lblSubPayments.Font = new Font("Segoe UI", 8F);
-        _lblSubPayments.ForeColor = Color.FromArgb(145, 128, 140);
-        _lblSubPayments.Location = new Point(10, 53);
-        _lblSubPayments.Name = "_lblSubPayments";
-        _lblSubPayments.Size = new Size(369, 15);
-        _lblSubPayments.TabIndex = 1;
-        _lblSubPayments.UseMnemonic = false;
-        _lblSubPayments.Visible = false;
         // 
         // _kpiPayments_title
         // 
         _kpiPayments_title.Dock = DockStyle.Top;
         _kpiPayments_title.Font = new Font("Segoe UI", 8.5F);
         _kpiPayments_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiPayments_title.Location = new Point(10, 9);
+        _kpiPayments_title.Location = new Point(10, 6);
         _kpiPayments_title.Name = "_kpiPayments_title";
-        _kpiPayments_title.Size = new Size(369, 18);
+        _kpiPayments_title.Size = new Size(350, 18);
         _kpiPayments_title.TabIndex = 2;
         _kpiPayments_title.Text = "Tổng chi";
         _kpiPayments_title.UseMnemonic = false;
-        // 
-        // _kpiPayments_accent
-        // 
-        _kpiPayments_accent.BackColor = Color.FromArgb(217, 119, 46);
-        _kpiPayments_accent.Dock = DockStyle.Top;
-        _kpiPayments_accent.Location = new Point(10, 6);
-        _kpiPayments_accent.Name = "_kpiPayments_accent";
-        _kpiPayments_accent.Size = new Size(369, 3);
-        _kpiPayments_accent.TabIndex = 3;
         // 
         // _kpiAp
         // 
@@ -814,13 +612,12 @@ partial class ManagerDashboardView
         _kpiAp.BorderStyle = BorderStyle.FixedSingle;
         _kpiAp.Controls.Add(_lblValAp);
         _kpiAp.Controls.Add(_kpiAp_title);
-        _kpiAp.Controls.Add(_kpiAp_accent);
         _kpiAp.Dock = DockStyle.Fill;
-        _kpiAp.Location = new Point(798, 0);
+        _kpiAp.Location = new Point(760, 0);
         _kpiAp.Margin = new Padding(0, 0, 8, 8);
         _kpiAp.Name = "_kpiAp";
         _kpiAp.Padding = new Padding(10, 6, 10, 6);
-        _kpiAp.Size = new Size(394, 76);
+        _kpiAp.Size = new Size(372, 76);
         _kpiAp.TabIndex = 2;
         // 
         // _lblValAp
@@ -828,9 +625,9 @@ partial class ManagerDashboardView
         _lblValAp.Dock = DockStyle.Fill;
         _lblValAp.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValAp.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValAp.Location = new Point(10, 27);
+        _lblValAp.Location = new Point(10, 24);
         _lblValAp.Name = "_lblValAp";
-        _lblValAp.Size = new Size(372, 41);
+        _lblValAp.Size = new Size(350, 44);
         _lblValAp.TabIndex = 0;
         _lblValAp.Text = "0 đ";
         _lblValAp.TextAlign = ContentAlignment.MiddleLeft;
@@ -841,21 +638,12 @@ partial class ManagerDashboardView
         _kpiAp_title.Dock = DockStyle.Top;
         _kpiAp_title.Font = new Font("Segoe UI", 8.5F);
         _kpiAp_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiAp_title.Location = new Point(10, 9);
+        _kpiAp_title.Location = new Point(10, 6);
         _kpiAp_title.Name = "_kpiAp_title";
-        _kpiAp_title.Size = new Size(372, 18);
+        _kpiAp_title.Size = new Size(350, 18);
         _kpiAp_title.TabIndex = 2;
         _kpiAp_title.Text = "Công nợ phải trả";
         _kpiAp_title.UseMnemonic = false;
-        // 
-        // _kpiAp_accent
-        // 
-        _kpiAp_accent.BackColor = Color.FromArgb(208, 78, 92);
-        _kpiAp_accent.Dock = DockStyle.Top;
-        _kpiAp_accent.Location = new Point(10, 6);
-        _kpiAp_accent.Name = "_kpiAp_accent";
-        _kpiAp_accent.Size = new Size(372, 3);
-        _kpiAp_accent.TabIndex = 3;
         // 
         // _kpiAr
         // 
@@ -863,13 +651,12 @@ partial class ManagerDashboardView
         _kpiAr.BorderStyle = BorderStyle.FixedSingle;
         _kpiAr.Controls.Add(_lblValAr);
         _kpiAr.Controls.Add(_kpiAr_title);
-        _kpiAr.Controls.Add(_kpiAr_accent);
         _kpiAr.Dock = DockStyle.Fill;
         _kpiAr.Location = new Point(0, 84);
         _kpiAr.Margin = new Padding(0, 0, 8, 8);
         _kpiAr.Name = "_kpiAr";
         _kpiAr.Padding = new Padding(10, 6, 10, 6);
-        _kpiAr.Size = new Size(391, 70);
+        _kpiAr.Size = new Size(372, 70);
         _kpiAr.TabIndex = 3;
         // 
         // _lblValAr
@@ -877,9 +664,9 @@ partial class ManagerDashboardView
         _lblValAr.Dock = DockStyle.Fill;
         _lblValAr.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValAr.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValAr.Location = new Point(10, 27);
+        _lblValAr.Location = new Point(10, 24);
         _lblValAr.Name = "_lblValAr";
-        _lblValAr.Size = new Size(369, 35);
+        _lblValAr.Size = new Size(350, 38);
         _lblValAr.TabIndex = 0;
         _lblValAr.Text = "0 đ";
         _lblValAr.TextAlign = ContentAlignment.MiddleLeft;
@@ -890,21 +677,12 @@ partial class ManagerDashboardView
         _kpiAr_title.Dock = DockStyle.Top;
         _kpiAr_title.Font = new Font("Segoe UI", 8.5F);
         _kpiAr_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiAr_title.Location = new Point(10, 9);
+        _kpiAr_title.Location = new Point(10, 6);
         _kpiAr_title.Name = "_kpiAr_title";
-        _kpiAr_title.Size = new Size(369, 18);
+        _kpiAr_title.Size = new Size(350, 18);
         _kpiAr_title.TabIndex = 2;
         _kpiAr_title.Text = "Công nợ phải thu";
         _kpiAr_title.UseMnemonic = false;
-        // 
-        // _kpiAr_accent
-        // 
-        _kpiAr_accent.BackColor = Color.FromArgb(217, 119, 46);
-        _kpiAr_accent.Dock = DockStyle.Top;
-        _kpiAr_accent.Location = new Point(10, 6);
-        _kpiAr_accent.Name = "_kpiAr_accent";
-        _kpiAr_accent.Size = new Size(369, 3);
-        _kpiAr_accent.TabIndex = 3;
         // 
         // _kpiOpExp
         // 
@@ -912,13 +690,12 @@ partial class ManagerDashboardView
         _kpiOpExp.BorderStyle = BorderStyle.FixedSingle;
         _kpiOpExp.Controls.Add(_lblValOpExp);
         _kpiOpExp.Controls.Add(_kpiOpExp_title);
-        _kpiOpExp.Controls.Add(_kpiOpExp_accent);
         _kpiOpExp.Dock = DockStyle.Fill;
-        _kpiOpExp.Location = new Point(399, 84);
+        _kpiOpExp.Location = new Point(380, 84);
         _kpiOpExp.Margin = new Padding(0, 0, 8, 8);
         _kpiOpExp.Name = "_kpiOpExp";
         _kpiOpExp.Padding = new Padding(10, 6, 10, 6);
-        _kpiOpExp.Size = new Size(391, 70);
+        _kpiOpExp.Size = new Size(372, 70);
         _kpiOpExp.TabIndex = 4;
         // 
         // _lblValOpExp
@@ -926,9 +703,9 @@ partial class ManagerDashboardView
         _lblValOpExp.Dock = DockStyle.Fill;
         _lblValOpExp.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValOpExp.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValOpExp.Location = new Point(10, 27);
+        _lblValOpExp.Location = new Point(10, 24);
         _lblValOpExp.Name = "_lblValOpExp";
-        _lblValOpExp.Size = new Size(369, 35);
+        _lblValOpExp.Size = new Size(350, 38);
         _lblValOpExp.TabIndex = 0;
         _lblValOpExp.Text = "0 đ";
         _lblValOpExp.TextAlign = ContentAlignment.MiddleLeft;
@@ -939,21 +716,12 @@ partial class ManagerDashboardView
         _kpiOpExp_title.Dock = DockStyle.Top;
         _kpiOpExp_title.Font = new Font("Segoe UI", 8.5F);
         _kpiOpExp_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiOpExp_title.Location = new Point(10, 9);
+        _kpiOpExp_title.Location = new Point(10, 6);
         _kpiOpExp_title.Name = "_kpiOpExp_title";
-        _kpiOpExp_title.Size = new Size(369, 18);
+        _kpiOpExp_title.Size = new Size(350, 18);
         _kpiOpExp_title.TabIndex = 2;
         _kpiOpExp_title.Text = "Chi phí hoạt động";
         _kpiOpExp_title.UseMnemonic = false;
-        // 
-        // _kpiOpExp_accent
-        // 
-        _kpiOpExp_accent.BackColor = Color.FromArgb(217, 119, 46);
-        _kpiOpExp_accent.Dock = DockStyle.Top;
-        _kpiOpExp_accent.Location = new Point(10, 6);
-        _kpiOpExp_accent.Name = "_kpiOpExp_accent";
-        _kpiOpExp_accent.Size = new Size(369, 3);
-        _kpiOpExp_accent.TabIndex = 3;
         // 
         // _kpiProfit
         // 
@@ -961,13 +729,12 @@ partial class ManagerDashboardView
         _kpiProfit.BorderStyle = BorderStyle.FixedSingle;
         _kpiProfit.Controls.Add(_lblValProfit);
         _kpiProfit.Controls.Add(_kpiProfit_title);
-        _kpiProfit.Controls.Add(_kpiProfit_accent);
         _kpiProfit.Dock = DockStyle.Fill;
-        _kpiProfit.Location = new Point(798, 84);
+        _kpiProfit.Location = new Point(760, 84);
         _kpiProfit.Margin = new Padding(0, 0, 8, 8);
         _kpiProfit.Name = "_kpiProfit";
         _kpiProfit.Padding = new Padding(10, 6, 10, 6);
-        _kpiProfit.Size = new Size(394, 70);
+        _kpiProfit.Size = new Size(372, 70);
         _kpiProfit.TabIndex = 5;
         // 
         // _lblValProfit
@@ -975,9 +742,9 @@ partial class ManagerDashboardView
         _lblValProfit.Dock = DockStyle.Fill;
         _lblValProfit.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValProfit.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValProfit.Location = new Point(10, 27);
+        _lblValProfit.Location = new Point(10, 24);
         _lblValProfit.Name = "_lblValProfit";
-        _lblValProfit.Size = new Size(372, 35);
+        _lblValProfit.Size = new Size(350, 38);
         _lblValProfit.TabIndex = 0;
         _lblValProfit.Text = "0 đ";
         _lblValProfit.TextAlign = ContentAlignment.MiddleLeft;
@@ -988,21 +755,12 @@ partial class ManagerDashboardView
         _kpiProfit_title.Dock = DockStyle.Top;
         _kpiProfit_title.Font = new Font("Segoe UI", 8.5F);
         _kpiProfit_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiProfit_title.Location = new Point(10, 9);
+        _kpiProfit_title.Location = new Point(10, 6);
         _kpiProfit_title.Name = "_kpiProfit_title";
-        _kpiProfit_title.Size = new Size(372, 18);
+        _kpiProfit_title.Size = new Size(350, 18);
         _kpiProfit_title.TabIndex = 2;
         _kpiProfit_title.Text = "Lợi nhuận ước tính";
         _kpiProfit_title.UseMnemonic = false;
-        // 
-        // _kpiProfit_accent
-        // 
-        _kpiProfit_accent.BackColor = Color.FromArgb(34, 150, 100);
-        _kpiProfit_accent.Dock = DockStyle.Top;
-        _kpiProfit_accent.Location = new Point(10, 6);
-        _kpiProfit_accent.Name = "_kpiProfit_accent";
-        _kpiProfit_accent.Size = new Size(372, 3);
-        _kpiProfit_accent.TabIndex = 3;
         // 
         // _lblSecAcc
         // 
@@ -1011,7 +769,7 @@ partial class ManagerDashboardView
         _lblSecAcc.ForeColor = Color.FromArgb(73, 59, 70);
         _lblSecAcc.Location = new Point(12, 8);
         _lblSecAcc.Name = "_lblSecAcc";
-        _lblSecAcc.Size = new Size(1200, 22);
+        _lblSecAcc.Size = new Size(1140, 22);
         _lblSecAcc.TabIndex = 1;
         _lblSecAcc.Text = "Hoạt động kế toán";
         _lblSecAcc.UseMnemonic = false;
@@ -1019,9 +777,9 @@ partial class ManagerDashboardView
         // _spacer3
         // 
         _spacer3.Dock = DockStyle.Top;
-        _spacer3.Location = new Point(0, 470);
+        _spacer3.Location = new Point(0, 472);
         _spacer3.Name = "_spacer3";
-        _spacer3.Size = new Size(1226, 8);
+        _spacer3.Size = new Size(1166, 8);
         _spacer3.TabIndex = 5;
         // 
         // _secKho
@@ -1031,10 +789,10 @@ partial class ManagerDashboardView
         _secKho.Controls.Add(_gridKho);
         _secKho.Controls.Add(_lblSecKho);
         _secKho.Dock = DockStyle.Top;
-        _secKho.Location = new Point(0, 266);
+        _secKho.Location = new Point(0, 268);
         _secKho.Name = "_secKho";
         _secKho.Padding = new Padding(12, 8, 12, 10);
-        _secKho.Size = new Size(1226, 204);
+        _secKho.Size = new Size(1166, 204);
         _secKho.TabIndex = 6;
         // 
         // _gridKho
@@ -1058,7 +816,7 @@ partial class ManagerDashboardView
         _gridKho.RowCount = 2;
         _gridKho.RowStyles.Add(new RowStyle(SizeType.Absolute, 84F));
         _gridKho.RowStyles.Add(new RowStyle(SizeType.Absolute, 76F));
-        _gridKho.Size = new Size(1200, 162);
+        _gridKho.Size = new Size(1140, 162);
         _gridKho.TabIndex = 0;
         // 
         // _kpiTitles
@@ -1066,14 +824,13 @@ partial class ManagerDashboardView
         _kpiTitles.BackColor = Color.White;
         _kpiTitles.BorderStyle = BorderStyle.FixedSingle;
         _kpiTitles.Controls.Add(_lblValTitles);
-        _kpiTitles.Controls.Add(_lblSubTitles);
         _kpiTitles.Controls.Add(_kpiTitles_title);
         _kpiTitles.Dock = DockStyle.Fill;
         _kpiTitles.Location = new Point(0, 0);
         _kpiTitles.Margin = new Padding(0, 0, 8, 8);
         _kpiTitles.Name = "_kpiTitles";
         _kpiTitles.Padding = new Padding(10, 6, 10, 6);
-        _kpiTitles.Size = new Size(292, 76);
+        _kpiTitles.Size = new Size(277, 76);
         _kpiTitles.TabIndex = 0;
         // 
         // _lblValTitles
@@ -1083,23 +840,11 @@ partial class ManagerDashboardView
         _lblValTitles.ForeColor = Color.FromArgb(73, 59, 70);
         _lblValTitles.Location = new Point(10, 24);
         _lblValTitles.Name = "_lblValTitles";
-        _lblValTitles.Size = new Size(270, 29);
+        _lblValTitles.Size = new Size(255, 44);
         _lblValTitles.TabIndex = 0;
         _lblValTitles.Text = "0";
         _lblValTitles.TextAlign = ContentAlignment.MiddleLeft;
         _lblValTitles.UseMnemonic = false;
-        // 
-        // _lblSubTitles
-        // 
-        _lblSubTitles.Dock = DockStyle.Bottom;
-        _lblSubTitles.Font = new Font("Segoe UI", 8F);
-        _lblSubTitles.ForeColor = Color.FromArgb(145, 128, 140);
-        _lblSubTitles.Location = new Point(10, 53);
-        _lblSubTitles.Name = "_lblSubTitles";
-        _lblSubTitles.Size = new Size(270, 15);
-        _lblSubTitles.TabIndex = 1;
-        _lblSubTitles.UseMnemonic = false;
-        _lblSubTitles.Visible = false;
         // 
         // _kpiTitles_title
         // 
@@ -1108,7 +853,7 @@ partial class ManagerDashboardView
         _kpiTitles_title.ForeColor = Color.FromArgb(145, 128, 140);
         _kpiTitles_title.Location = new Point(10, 6);
         _kpiTitles_title.Name = "_kpiTitles_title";
-        _kpiTitles_title.Size = new Size(270, 18);
+        _kpiTitles_title.Size = new Size(255, 18);
         _kpiTitles_title.TabIndex = 2;
         _kpiTitles_title.Text = "Tổng số đầu sách";
         _kpiTitles_title.UseMnemonic = false;
@@ -1120,11 +865,11 @@ partial class ManagerDashboardView
         _kpiStockQty.Controls.Add(_lblValStockQty);
         _kpiStockQty.Controls.Add(_kpiStockQty_title);
         _kpiStockQty.Dock = DockStyle.Fill;
-        _kpiStockQty.Location = new Point(300, 0);
+        _kpiStockQty.Location = new Point(285, 0);
         _kpiStockQty.Margin = new Padding(0, 0, 8, 8);
         _kpiStockQty.Name = "_kpiStockQty";
         _kpiStockQty.Padding = new Padding(10, 6, 10, 6);
-        _kpiStockQty.Size = new Size(292, 76);
+        _kpiStockQty.Size = new Size(277, 76);
         _kpiStockQty.TabIndex = 1;
         // 
         // _lblValStockQty
@@ -1134,7 +879,7 @@ partial class ManagerDashboardView
         _lblValStockQty.ForeColor = Color.FromArgb(73, 59, 70);
         _lblValStockQty.Location = new Point(10, 24);
         _lblValStockQty.Name = "_lblValStockQty";
-        _lblValStockQty.Size = new Size(270, 44);
+        _lblValStockQty.Size = new Size(255, 44);
         _lblValStockQty.TabIndex = 0;
         _lblValStockQty.Text = "0";
         _lblValStockQty.TextAlign = ContentAlignment.MiddleLeft;
@@ -1147,7 +892,7 @@ partial class ManagerDashboardView
         _kpiStockQty_title.ForeColor = Color.FromArgb(145, 128, 140);
         _kpiStockQty_title.Location = new Point(10, 6);
         _kpiStockQty_title.Name = "_kpiStockQty_title";
-        _kpiStockQty_title.Size = new Size(270, 18);
+        _kpiStockQty_title.Size = new Size(255, 18);
         _kpiStockQty_title.TabIndex = 2;
         _kpiStockQty_title.Text = "Tổng số lượng tồn";
         _kpiStockQty_title.UseMnemonic = false;
@@ -1159,11 +904,11 @@ partial class ManagerDashboardView
         _kpiLowStock.Controls.Add(_lblValLowStock);
         _kpiLowStock.Controls.Add(_kpiLowStock_title);
         _kpiLowStock.Dock = DockStyle.Fill;
-        _kpiLowStock.Location = new Point(600, 0);
+        _kpiLowStock.Location = new Point(570, 0);
         _kpiLowStock.Margin = new Padding(0, 0, 8, 8);
         _kpiLowStock.Name = "_kpiLowStock";
         _kpiLowStock.Padding = new Padding(10, 6, 10, 6);
-        _kpiLowStock.Size = new Size(292, 76);
+        _kpiLowStock.Size = new Size(277, 76);
         _kpiLowStock.TabIndex = 2;
         // 
         // _lblValLowStock
@@ -1173,7 +918,7 @@ partial class ManagerDashboardView
         _lblValLowStock.ForeColor = Color.FromArgb(73, 59, 70);
         _lblValLowStock.Location = new Point(10, 24);
         _lblValLowStock.Name = "_lblValLowStock";
-        _lblValLowStock.Size = new Size(270, 44);
+        _lblValLowStock.Size = new Size(255, 44);
         _lblValLowStock.TabIndex = 0;
         _lblValLowStock.Text = "0";
         _lblValLowStock.TextAlign = ContentAlignment.MiddleLeft;
@@ -1186,7 +931,7 @@ partial class ManagerDashboardView
         _kpiLowStock_title.ForeColor = Color.FromArgb(145, 128, 140);
         _kpiLowStock_title.Location = new Point(10, 6);
         _kpiLowStock_title.Name = "_kpiLowStock_title";
-        _kpiLowStock_title.Size = new Size(270, 18);
+        _kpiLowStock_title.Size = new Size(255, 18);
         _kpiLowStock_title.TabIndex = 2;
         _kpiLowStock_title.Text = "Sách sắp hết hàng";
         _kpiLowStock_title.UseMnemonic = false;
@@ -1198,11 +943,11 @@ partial class ManagerDashboardView
         _kpiOutStock.Controls.Add(_lblValOutStock);
         _kpiOutStock.Controls.Add(_kpiOutStock_title);
         _kpiOutStock.Dock = DockStyle.Fill;
-        _kpiOutStock.Location = new Point(900, 0);
+        _kpiOutStock.Location = new Point(855, 0);
         _kpiOutStock.Margin = new Padding(0, 0, 8, 8);
         _kpiOutStock.Name = "_kpiOutStock";
         _kpiOutStock.Padding = new Padding(10, 6, 10, 6);
-        _kpiOutStock.Size = new Size(292, 76);
+        _kpiOutStock.Size = new Size(277, 76);
         _kpiOutStock.TabIndex = 3;
         // 
         // _lblValOutStock
@@ -1212,7 +957,7 @@ partial class ManagerDashboardView
         _lblValOutStock.ForeColor = Color.FromArgb(73, 59, 70);
         _lblValOutStock.Location = new Point(10, 24);
         _lblValOutStock.Name = "_lblValOutStock";
-        _lblValOutStock.Size = new Size(270, 44);
+        _lblValOutStock.Size = new Size(255, 44);
         _lblValOutStock.TabIndex = 0;
         _lblValOutStock.Text = "0";
         _lblValOutStock.TextAlign = ContentAlignment.MiddleLeft;
@@ -1225,7 +970,7 @@ partial class ManagerDashboardView
         _kpiOutStock_title.ForeColor = Color.FromArgb(145, 128, 140);
         _kpiOutStock_title.Location = new Point(10, 6);
         _kpiOutStock_title.Name = "_kpiOutStock_title";
-        _kpiOutStock_title.Size = new Size(270, 18);
+        _kpiOutStock_title.Size = new Size(255, 18);
         _kpiOutStock_title.TabIndex = 2;
         _kpiOutStock_title.Text = "Sách hết hàng";
         _kpiOutStock_title.UseMnemonic = false;
@@ -1235,15 +980,13 @@ partial class ManagerDashboardView
         _kpiStockValue.BackColor = Color.White;
         _kpiStockValue.BorderStyle = BorderStyle.FixedSingle;
         _kpiStockValue.Controls.Add(_lblValStockValue);
-        _kpiStockValue.Controls.Add(_lblSubStockValue);
         _kpiStockValue.Controls.Add(_kpiStockValue_title);
-        _kpiStockValue.Controls.Add(_kpiStockValue_accent);
         _kpiStockValue.Dock = DockStyle.Fill;
         _kpiStockValue.Location = new Point(0, 84);
         _kpiStockValue.Margin = new Padding(0, 0, 8, 8);
         _kpiStockValue.Name = "_kpiStockValue";
         _kpiStockValue.Padding = new Padding(10, 6, 10, 6);
-        _kpiStockValue.Size = new Size(292, 70);
+        _kpiStockValue.Size = new Size(277, 70);
         _kpiStockValue.TabIndex = 4;
         // 
         // _lblValStockValue
@@ -1251,46 +994,25 @@ partial class ManagerDashboardView
         _lblValStockValue.Dock = DockStyle.Fill;
         _lblValStockValue.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValStockValue.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValStockValue.Location = new Point(10, 27);
+        _lblValStockValue.Location = new Point(10, 24);
         _lblValStockValue.Name = "_lblValStockValue";
-        _lblValStockValue.Size = new Size(270, 20);
+        _lblValStockValue.Size = new Size(255, 38);
         _lblValStockValue.TabIndex = 0;
         _lblValStockValue.Text = "0 đ";
         _lblValStockValue.TextAlign = ContentAlignment.MiddleLeft;
         _lblValStockValue.UseMnemonic = false;
-        // 
-        // _lblSubStockValue
-        // 
-        _lblSubStockValue.Dock = DockStyle.Bottom;
-        _lblSubStockValue.Font = new Font("Segoe UI", 8F);
-        _lblSubStockValue.ForeColor = Color.FromArgb(145, 128, 140);
-        _lblSubStockValue.Location = new Point(10, 47);
-        _lblSubStockValue.Name = "_lblSubStockValue";
-        _lblSubStockValue.Size = new Size(270, 15);
-        _lblSubStockValue.TabIndex = 1;
-        _lblSubStockValue.UseMnemonic = false;
-        _lblSubStockValue.Visible = false;
         // 
         // _kpiStockValue_title
         // 
         _kpiStockValue_title.Dock = DockStyle.Top;
         _kpiStockValue_title.Font = new Font("Segoe UI", 8.5F);
         _kpiStockValue_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiStockValue_title.Location = new Point(10, 9);
+        _kpiStockValue_title.Location = new Point(10, 6);
         _kpiStockValue_title.Name = "_kpiStockValue_title";
-        _kpiStockValue_title.Size = new Size(270, 18);
+        _kpiStockValue_title.Size = new Size(255, 18);
         _kpiStockValue_title.TabIndex = 2;
         _kpiStockValue_title.Text = "Giá trị tồn kho";
         _kpiStockValue_title.UseMnemonic = false;
-        // 
-        // _kpiStockValue_accent
-        // 
-        _kpiStockValue_accent.BackColor = Color.FromArgb(52, 128, 205);
-        _kpiStockValue_accent.Dock = DockStyle.Top;
-        _kpiStockValue_accent.Location = new Point(10, 6);
-        _kpiStockValue_accent.Name = "_kpiStockValue_accent";
-        _kpiStockValue_accent.Size = new Size(270, 3);
-        _kpiStockValue_accent.TabIndex = 3;
         // 
         // _kpiImports
         // 
@@ -1298,13 +1020,12 @@ partial class ManagerDashboardView
         _kpiImports.BorderStyle = BorderStyle.FixedSingle;
         _kpiImports.Controls.Add(_lblValImports);
         _kpiImports.Controls.Add(_kpiImports_title);
-        _kpiImports.Controls.Add(_kpiImports_accent);
         _kpiImports.Dock = DockStyle.Fill;
-        _kpiImports.Location = new Point(300, 84);
+        _kpiImports.Location = new Point(285, 84);
         _kpiImports.Margin = new Padding(0, 0, 8, 8);
         _kpiImports.Name = "_kpiImports";
         _kpiImports.Padding = new Padding(10, 6, 10, 6);
-        _kpiImports.Size = new Size(292, 70);
+        _kpiImports.Size = new Size(277, 70);
         _kpiImports.TabIndex = 5;
         // 
         // _lblValImports
@@ -1312,9 +1033,9 @@ partial class ManagerDashboardView
         _lblValImports.Dock = DockStyle.Fill;
         _lblValImports.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValImports.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValImports.Location = new Point(10, 27);
+        _lblValImports.Location = new Point(10, 24);
         _lblValImports.Name = "_lblValImports";
-        _lblValImports.Size = new Size(270, 35);
+        _lblValImports.Size = new Size(255, 38);
         _lblValImports.TabIndex = 0;
         _lblValImports.Text = "0";
         _lblValImports.TextAlign = ContentAlignment.MiddleLeft;
@@ -1325,21 +1046,12 @@ partial class ManagerDashboardView
         _kpiImports_title.Dock = DockStyle.Top;
         _kpiImports_title.Font = new Font("Segoe UI", 8.5F);
         _kpiImports_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiImports_title.Location = new Point(10, 9);
+        _kpiImports_title.Location = new Point(10, 6);
         _kpiImports_title.Name = "_kpiImports_title";
-        _kpiImports_title.Size = new Size(270, 18);
+        _kpiImports_title.Size = new Size(255, 18);
         _kpiImports_title.TabIndex = 2;
         _kpiImports_title.Text = "Số phiếu nhập";
         _kpiImports_title.UseMnemonic = false;
-        // 
-        // _kpiImports_accent
-        // 
-        _kpiImports_accent.BackColor = Color.FromArgb(52, 128, 205);
-        _kpiImports_accent.Dock = DockStyle.Top;
-        _kpiImports_accent.Location = new Point(10, 6);
-        _kpiImports_accent.Name = "_kpiImports_accent";
-        _kpiImports_accent.Size = new Size(270, 3);
-        _kpiImports_accent.TabIndex = 3;
         // 
         // _kpiExports
         // 
@@ -1347,13 +1059,12 @@ partial class ManagerDashboardView
         _kpiExports.BorderStyle = BorderStyle.FixedSingle;
         _kpiExports.Controls.Add(_lblValExports);
         _kpiExports.Controls.Add(_kpiExports_title);
-        _kpiExports.Controls.Add(_kpiExports_accent);
         _kpiExports.Dock = DockStyle.Fill;
-        _kpiExports.Location = new Point(600, 84);
+        _kpiExports.Location = new Point(570, 84);
         _kpiExports.Margin = new Padding(0, 0, 8, 8);
         _kpiExports.Name = "_kpiExports";
         _kpiExports.Padding = new Padding(10, 6, 10, 6);
-        _kpiExports.Size = new Size(292, 70);
+        _kpiExports.Size = new Size(277, 70);
         _kpiExports.TabIndex = 6;
         // 
         // _lblValExports
@@ -1361,9 +1072,9 @@ partial class ManagerDashboardView
         _lblValExports.Dock = DockStyle.Fill;
         _lblValExports.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValExports.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValExports.Location = new Point(10, 27);
+        _lblValExports.Location = new Point(10, 24);
         _lblValExports.Name = "_lblValExports";
-        _lblValExports.Size = new Size(270, 35);
+        _lblValExports.Size = new Size(255, 38);
         _lblValExports.TabIndex = 0;
         _lblValExports.Text = "0";
         _lblValExports.TextAlign = ContentAlignment.MiddleLeft;
@@ -1374,21 +1085,12 @@ partial class ManagerDashboardView
         _kpiExports_title.Dock = DockStyle.Top;
         _kpiExports_title.Font = new Font("Segoe UI", 8.5F);
         _kpiExports_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiExports_title.Location = new Point(10, 9);
+        _kpiExports_title.Location = new Point(10, 6);
         _kpiExports_title.Name = "_kpiExports_title";
-        _kpiExports_title.Size = new Size(270, 18);
+        _kpiExports_title.Size = new Size(255, 18);
         _kpiExports_title.TabIndex = 2;
         _kpiExports_title.Text = "Số phiếu xuất";
         _kpiExports_title.UseMnemonic = false;
-        // 
-        // _kpiExports_accent
-        // 
-        _kpiExports_accent.BackColor = Color.FromArgb(52, 128, 205);
-        _kpiExports_accent.Dock = DockStyle.Top;
-        _kpiExports_accent.Location = new Point(10, 6);
-        _kpiExports_accent.Name = "_kpiExports_accent";
-        _kpiExports_accent.Size = new Size(270, 3);
-        _kpiExports_accent.TabIndex = 3;
         // 
         // _kpiAudits
         // 
@@ -1396,13 +1098,12 @@ partial class ManagerDashboardView
         _kpiAudits.BorderStyle = BorderStyle.FixedSingle;
         _kpiAudits.Controls.Add(_lblValAudits);
         _kpiAudits.Controls.Add(_kpiAudits_title);
-        _kpiAudits.Controls.Add(_kpiAudits_accent);
         _kpiAudits.Dock = DockStyle.Fill;
-        _kpiAudits.Location = new Point(900, 84);
+        _kpiAudits.Location = new Point(855, 84);
         _kpiAudits.Margin = new Padding(0, 0, 8, 8);
         _kpiAudits.Name = "_kpiAudits";
         _kpiAudits.Padding = new Padding(10, 6, 10, 6);
-        _kpiAudits.Size = new Size(292, 70);
+        _kpiAudits.Size = new Size(277, 70);
         _kpiAudits.TabIndex = 7;
         // 
         // _lblValAudits
@@ -1410,9 +1111,9 @@ partial class ManagerDashboardView
         _lblValAudits.Dock = DockStyle.Fill;
         _lblValAudits.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValAudits.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValAudits.Location = new Point(10, 27);
+        _lblValAudits.Location = new Point(10, 24);
         _lblValAudits.Name = "_lblValAudits";
-        _lblValAudits.Size = new Size(270, 35);
+        _lblValAudits.Size = new Size(255, 38);
         _lblValAudits.TabIndex = 0;
         _lblValAudits.Text = "0";
         _lblValAudits.TextAlign = ContentAlignment.MiddleLeft;
@@ -1423,21 +1124,12 @@ partial class ManagerDashboardView
         _kpiAudits_title.Dock = DockStyle.Top;
         _kpiAudits_title.Font = new Font("Segoe UI", 8.5F);
         _kpiAudits_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiAudits_title.Location = new Point(10, 9);
+        _kpiAudits_title.Location = new Point(10, 6);
         _kpiAudits_title.Name = "_kpiAudits_title";
-        _kpiAudits_title.Size = new Size(270, 18);
+        _kpiAudits_title.Size = new Size(255, 18);
         _kpiAudits_title.TabIndex = 2;
         _kpiAudits_title.Text = "Số lần kiểm kê";
         _kpiAudits_title.UseMnemonic = false;
-        // 
-        // _kpiAudits_accent
-        // 
-        _kpiAudits_accent.BackColor = Color.FromArgb(52, 128, 205);
-        _kpiAudits_accent.Dock = DockStyle.Top;
-        _kpiAudits_accent.Location = new Point(10, 6);
-        _kpiAudits_accent.Name = "_kpiAudits_accent";
-        _kpiAudits_accent.Size = new Size(270, 3);
-        _kpiAudits_accent.TabIndex = 3;
         // 
         // _lblSecKho
         // 
@@ -1446,7 +1138,7 @@ partial class ManagerDashboardView
         _lblSecKho.ForeColor = Color.FromArgb(73, 59, 70);
         _lblSecKho.Location = new Point(12, 8);
         _lblSecKho.Name = "_lblSecKho";
-        _lblSecKho.Size = new Size(1200, 22);
+        _lblSecKho.Size = new Size(1140, 22);
         _lblSecKho.TabIndex = 1;
         _lblSecKho.Text = "Hoạt động kho vận";
         _lblSecKho.UseMnemonic = false;
@@ -1454,9 +1146,9 @@ partial class ManagerDashboardView
         // _spacer2
         // 
         _spacer2.Dock = DockStyle.Top;
-        _spacer2.Location = new Point(0, 258);
+        _spacer2.Location = new Point(0, 260);
         _spacer2.Name = "_spacer2";
-        _spacer2.Size = new Size(1226, 8);
+        _spacer2.Size = new Size(1166, 8);
         _spacer2.TabIndex = 7;
         // 
         // _secSales
@@ -1466,10 +1158,10 @@ partial class ManagerDashboardView
         _secSales.Controls.Add(_gridSales);
         _secSales.Controls.Add(_lblSecSales);
         _secSales.Dock = DockStyle.Top;
-        _secSales.Location = new Point(0, 54);
+        _secSales.Location = new Point(0, 56);
         _secSales.Name = "_secSales";
         _secSales.Padding = new Padding(12, 8, 12, 10);
-        _secSales.Size = new Size(1226, 204);
+        _secSales.Size = new Size(1166, 204);
         _secSales.TabIndex = 8;
         // 
         // _gridSales
@@ -1492,7 +1184,7 @@ partial class ManagerDashboardView
         _gridSales.RowCount = 2;
         _gridSales.RowStyles.Add(new RowStyle(SizeType.Absolute, 84F));
         _gridSales.RowStyles.Add(new RowStyle(SizeType.Absolute, 76F));
-        _gridSales.Size = new Size(1200, 162);
+        _gridSales.Size = new Size(1140, 162);
         _gridSales.TabIndex = 0;
         // 
         // _kpiSalesToday
@@ -1507,7 +1199,7 @@ partial class ManagerDashboardView
         _kpiSalesToday.Margin = new Padding(0, 0, 8, 8);
         _kpiSalesToday.Name = "_kpiSalesToday";
         _kpiSalesToday.Padding = new Padding(10, 6, 10, 6);
-        _kpiSalesToday.Size = new Size(292, 76);
+        _kpiSalesToday.Size = new Size(277, 76);
         _kpiSalesToday.TabIndex = 0;
         // 
         // _lblValSalesToday
@@ -1517,7 +1209,7 @@ partial class ManagerDashboardView
         _lblValSalesToday.ForeColor = Color.FromArgb(73, 59, 70);
         _lblValSalesToday.Location = new Point(10, 24);
         _lblValSalesToday.Name = "_lblValSalesToday";
-        _lblValSalesToday.Size = new Size(270, 29);
+        _lblValSalesToday.Size = new Size(255, 29);
         _lblValSalesToday.TabIndex = 0;
         _lblValSalesToday.Text = "0 đ";
         _lblValSalesToday.TextAlign = ContentAlignment.MiddleLeft;
@@ -1530,7 +1222,7 @@ partial class ManagerDashboardView
         _lblSubSalesToday.ForeColor = Color.FromArgb(145, 128, 140);
         _lblSubSalesToday.Location = new Point(10, 53);
         _lblSubSalesToday.Name = "_lblSubSalesToday";
-        _lblSubSalesToday.Size = new Size(270, 15);
+        _lblSubSalesToday.Size = new Size(255, 15);
         _lblSubSalesToday.TabIndex = 1;
         _lblSubSalesToday.UseMnemonic = false;
         _lblSubSalesToday.Visible = false;
@@ -1542,7 +1234,7 @@ partial class ManagerDashboardView
         _kpiSalesToday_title.ForeColor = Color.FromArgb(145, 128, 140);
         _kpiSalesToday_title.Location = new Point(10, 6);
         _kpiSalesToday_title.Name = "_kpiSalesToday_title";
-        _kpiSalesToday_title.Size = new Size(270, 18);
+        _kpiSalesToday_title.Size = new Size(255, 18);
         _kpiSalesToday_title.TabIndex = 2;
         _kpiSalesToday_title.Text = "Doanh thu hôm nay";
         _kpiSalesToday_title.UseMnemonic = false;
@@ -1554,11 +1246,11 @@ partial class ManagerDashboardView
         _kpiSalesMonth.Controls.Add(_lblValSalesMonth);
         _kpiSalesMonth.Controls.Add(_kpiSalesMonth_title);
         _kpiSalesMonth.Dock = DockStyle.Fill;
-        _kpiSalesMonth.Location = new Point(300, 0);
+        _kpiSalesMonth.Location = new Point(285, 0);
         _kpiSalesMonth.Margin = new Padding(0, 0, 8, 8);
         _kpiSalesMonth.Name = "_kpiSalesMonth";
         _kpiSalesMonth.Padding = new Padding(10, 6, 10, 6);
-        _kpiSalesMonth.Size = new Size(292, 76);
+        _kpiSalesMonth.Size = new Size(277, 76);
         _kpiSalesMonth.TabIndex = 1;
         // 
         // _lblValSalesMonth
@@ -1568,7 +1260,7 @@ partial class ManagerDashboardView
         _lblValSalesMonth.ForeColor = Color.FromArgb(73, 59, 70);
         _lblValSalesMonth.Location = new Point(10, 24);
         _lblValSalesMonth.Name = "_lblValSalesMonth";
-        _lblValSalesMonth.Size = new Size(270, 44);
+        _lblValSalesMonth.Size = new Size(255, 44);
         _lblValSalesMonth.TabIndex = 0;
         _lblValSalesMonth.Text = "0 đ";
         _lblValSalesMonth.TextAlign = ContentAlignment.MiddleLeft;
@@ -1581,7 +1273,7 @@ partial class ManagerDashboardView
         _kpiSalesMonth_title.ForeColor = Color.FromArgb(145, 128, 140);
         _kpiSalesMonth_title.Location = new Point(10, 6);
         _kpiSalesMonth_title.Name = "_kpiSalesMonth_title";
-        _kpiSalesMonth_title.Size = new Size(270, 18);
+        _kpiSalesMonth_title.Size = new Size(255, 18);
         _kpiSalesMonth_title.TabIndex = 2;
         _kpiSalesMonth_title.Text = "Doanh thu kỳ lọc";
         _kpiSalesMonth_title.UseMnemonic = false;
@@ -1594,11 +1286,11 @@ partial class ManagerDashboardView
         _kpiTotalOrders.Controls.Add(_lblSubTotalOrders);
         _kpiTotalOrders.Controls.Add(_kpiTotalOrders_title);
         _kpiTotalOrders.Dock = DockStyle.Fill;
-        _kpiTotalOrders.Location = new Point(600, 0);
+        _kpiTotalOrders.Location = new Point(570, 0);
         _kpiTotalOrders.Margin = new Padding(0, 0, 8, 8);
         _kpiTotalOrders.Name = "_kpiTotalOrders";
         _kpiTotalOrders.Padding = new Padding(10, 6, 10, 6);
-        _kpiTotalOrders.Size = new Size(292, 76);
+        _kpiTotalOrders.Size = new Size(277, 76);
         _kpiTotalOrders.TabIndex = 2;
         // 
         // _lblValTotalOrders
@@ -1608,7 +1300,7 @@ partial class ManagerDashboardView
         _lblValTotalOrders.ForeColor = Color.FromArgb(73, 59, 70);
         _lblValTotalOrders.Location = new Point(10, 24);
         _lblValTotalOrders.Name = "_lblValTotalOrders";
-        _lblValTotalOrders.Size = new Size(270, 29);
+        _lblValTotalOrders.Size = new Size(255, 29);
         _lblValTotalOrders.TabIndex = 0;
         _lblValTotalOrders.Text = "0";
         _lblValTotalOrders.TextAlign = ContentAlignment.MiddleLeft;
@@ -1621,7 +1313,7 @@ partial class ManagerDashboardView
         _lblSubTotalOrders.ForeColor = Color.FromArgb(145, 128, 140);
         _lblSubTotalOrders.Location = new Point(10, 53);
         _lblSubTotalOrders.Name = "_lblSubTotalOrders";
-        _lblSubTotalOrders.Size = new Size(270, 15);
+        _lblSubTotalOrders.Size = new Size(255, 15);
         _lblSubTotalOrders.TabIndex = 1;
         _lblSubTotalOrders.UseMnemonic = false;
         _lblSubTotalOrders.Visible = false;
@@ -1633,7 +1325,7 @@ partial class ManagerDashboardView
         _kpiTotalOrders_title.ForeColor = Color.FromArgb(145, 128, 140);
         _kpiTotalOrders_title.Location = new Point(10, 6);
         _kpiTotalOrders_title.Name = "_kpiTotalOrders_title";
-        _kpiTotalOrders_title.Size = new Size(270, 18);
+        _kpiTotalOrders_title.Size = new Size(255, 18);
         _kpiTotalOrders_title.TabIndex = 2;
         _kpiTotalOrders_title.Text = "Tổng số hóa đơn";
         _kpiTotalOrders_title.UseMnemonic = false;
@@ -1646,11 +1338,11 @@ partial class ManagerDashboardView
         _kpiBooksSold.Controls.Add(_lblSubBooksSold);
         _kpiBooksSold.Controls.Add(_kpiBooksSold_title);
         _kpiBooksSold.Dock = DockStyle.Fill;
-        _kpiBooksSold.Location = new Point(900, 0);
+        _kpiBooksSold.Location = new Point(855, 0);
         _kpiBooksSold.Margin = new Padding(0, 0, 8, 8);
         _kpiBooksSold.Name = "_kpiBooksSold";
         _kpiBooksSold.Padding = new Padding(10, 6, 10, 6);
-        _kpiBooksSold.Size = new Size(292, 76);
+        _kpiBooksSold.Size = new Size(277, 76);
         _kpiBooksSold.TabIndex = 3;
         // 
         // _lblValBooksSold
@@ -1660,7 +1352,7 @@ partial class ManagerDashboardView
         _lblValBooksSold.ForeColor = Color.FromArgb(73, 59, 70);
         _lblValBooksSold.Location = new Point(10, 24);
         _lblValBooksSold.Name = "_lblValBooksSold";
-        _lblValBooksSold.Size = new Size(270, 29);
+        _lblValBooksSold.Size = new Size(255, 29);
         _lblValBooksSold.TabIndex = 0;
         _lblValBooksSold.Text = "0";
         _lblValBooksSold.TextAlign = ContentAlignment.MiddleLeft;
@@ -1673,7 +1365,7 @@ partial class ManagerDashboardView
         _lblSubBooksSold.ForeColor = Color.FromArgb(145, 128, 140);
         _lblSubBooksSold.Location = new Point(10, 53);
         _lblSubBooksSold.Name = "_lblSubBooksSold";
-        _lblSubBooksSold.Size = new Size(270, 15);
+        _lblSubBooksSold.Size = new Size(255, 15);
         _lblSubBooksSold.TabIndex = 1;
         _lblSubBooksSold.UseMnemonic = false;
         _lblSubBooksSold.Visible = false;
@@ -1685,7 +1377,7 @@ partial class ManagerDashboardView
         _kpiBooksSold_title.ForeColor = Color.FromArgb(145, 128, 140);
         _kpiBooksSold_title.Location = new Point(10, 6);
         _kpiBooksSold_title.Name = "_kpiBooksSold_title";
-        _kpiBooksSold_title.Size = new Size(270, 18);
+        _kpiBooksSold_title.Size = new Size(255, 18);
         _kpiBooksSold_title.TabIndex = 2;
         _kpiBooksSold_title.Text = "Số lượng sách bán ra";
         _kpiBooksSold_title.UseMnemonic = false;
@@ -1701,7 +1393,7 @@ partial class ManagerDashboardView
         _kpiCash.Margin = new Padding(0, 0, 8, 8);
         _kpiCash.Name = "_kpiCash";
         _kpiCash.Padding = new Padding(10, 6, 10, 6);
-        _kpiCash.Size = new Size(292, 70);
+        _kpiCash.Size = new Size(277, 70);
         _kpiCash.TabIndex = 4;
         // 
         // _lblValCash
@@ -1711,7 +1403,7 @@ partial class ManagerDashboardView
         _lblValCash.ForeColor = Color.FromArgb(73, 59, 70);
         _lblValCash.Location = new Point(10, 24);
         _lblValCash.Name = "_lblValCash";
-        _lblValCash.Size = new Size(270, 38);
+        _lblValCash.Size = new Size(255, 38);
         _lblValCash.TabIndex = 0;
         _lblValCash.Text = "0 đ";
         _lblValCash.TextAlign = ContentAlignment.MiddleLeft;
@@ -1724,7 +1416,7 @@ partial class ManagerDashboardView
         _kpiCash_title.ForeColor = Color.FromArgb(145, 128, 140);
         _kpiCash_title.Location = new Point(10, 6);
         _kpiCash_title.Name = "_kpiCash_title";
-        _kpiCash_title.Size = new Size(270, 18);
+        _kpiCash_title.Size = new Size(255, 18);
         _kpiCash_title.TabIndex = 2;
         _kpiCash_title.Text = "Tiền mặt thu được";
         _kpiCash_title.UseMnemonic = false;
@@ -1736,11 +1428,11 @@ partial class ManagerDashboardView
         _kpiTransfer.Controls.Add(_lblValTransfer);
         _kpiTransfer.Controls.Add(_kpiTransfer_title);
         _kpiTransfer.Dock = DockStyle.Fill;
-        _kpiTransfer.Location = new Point(300, 84);
+        _kpiTransfer.Location = new Point(285, 84);
         _kpiTransfer.Margin = new Padding(0, 0, 8, 8);
         _kpiTransfer.Name = "_kpiTransfer";
         _kpiTransfer.Padding = new Padding(10, 6, 10, 6);
-        _kpiTransfer.Size = new Size(292, 70);
+        _kpiTransfer.Size = new Size(277, 70);
         _kpiTransfer.TabIndex = 5;
         // 
         // _lblValTransfer
@@ -1750,7 +1442,7 @@ partial class ManagerDashboardView
         _lblValTransfer.ForeColor = Color.FromArgb(73, 59, 70);
         _lblValTransfer.Location = new Point(10, 24);
         _lblValTransfer.Name = "_lblValTransfer";
-        _lblValTransfer.Size = new Size(270, 38);
+        _lblValTransfer.Size = new Size(255, 38);
         _lblValTransfer.TabIndex = 0;
         _lblValTransfer.Text = "0 đ";
         _lblValTransfer.TextAlign = ContentAlignment.MiddleLeft;
@@ -1763,7 +1455,7 @@ partial class ManagerDashboardView
         _kpiTransfer_title.ForeColor = Color.FromArgb(145, 128, 140);
         _kpiTransfer_title.Location = new Point(10, 6);
         _kpiTransfer_title.Name = "_kpiTransfer_title";
-        _kpiTransfer_title.Size = new Size(270, 18);
+        _kpiTransfer_title.Size = new Size(255, 18);
         _kpiTransfer_title.TabIndex = 2;
         _kpiTransfer_title.Text = "Tiền chuyển khoản";
         _kpiTransfer_title.UseMnemonic = false;
@@ -1775,11 +1467,11 @@ partial class ManagerDashboardView
         _kpiPaidOrders.Controls.Add(_lblValPaidOrders);
         _kpiPaidOrders.Controls.Add(_kpiPaidOrders_title);
         _kpiPaidOrders.Dock = DockStyle.Fill;
-        _kpiPaidOrders.Location = new Point(600, 84);
+        _kpiPaidOrders.Location = new Point(570, 84);
         _kpiPaidOrders.Margin = new Padding(0, 0, 8, 8);
         _kpiPaidOrders.Name = "_kpiPaidOrders";
         _kpiPaidOrders.Padding = new Padding(10, 6, 10, 6);
-        _kpiPaidOrders.Size = new Size(292, 70);
+        _kpiPaidOrders.Size = new Size(277, 70);
         _kpiPaidOrders.TabIndex = 6;
         // 
         // _lblValPaidOrders
@@ -1789,7 +1481,7 @@ partial class ManagerDashboardView
         _lblValPaidOrders.ForeColor = Color.FromArgb(73, 59, 70);
         _lblValPaidOrders.Location = new Point(10, 24);
         _lblValPaidOrders.Name = "_lblValPaidOrders";
-        _lblValPaidOrders.Size = new Size(270, 38);
+        _lblValPaidOrders.Size = new Size(255, 38);
         _lblValPaidOrders.TabIndex = 0;
         _lblValPaidOrders.Text = "0";
         _lblValPaidOrders.TextAlign = ContentAlignment.MiddleLeft;
@@ -1802,7 +1494,7 @@ partial class ManagerDashboardView
         _kpiPaidOrders_title.ForeColor = Color.FromArgb(145, 128, 140);
         _kpiPaidOrders_title.Location = new Point(10, 6);
         _kpiPaidOrders_title.Name = "_kpiPaidOrders_title";
-        _kpiPaidOrders_title.Size = new Size(270, 18);
+        _kpiPaidOrders_title.Size = new Size(255, 18);
         _kpiPaidOrders_title.TabIndex = 2;
         _kpiPaidOrders_title.Text = "Đơn đã thanh toán";
         _kpiPaidOrders_title.UseMnemonic = false;
@@ -1814,7 +1506,7 @@ partial class ManagerDashboardView
         _lblSecSales.ForeColor = Color.FromArgb(73, 59, 70);
         _lblSecSales.Location = new Point(12, 8);
         _lblSecSales.Name = "_lblSecSales";
-        _lblSecSales.Size = new Size(1200, 22);
+        _lblSecSales.Size = new Size(1140, 22);
         _lblSecSales.TabIndex = 1;
         _lblSecSales.Text = "Hoạt động bán hàng";
         _lblSecSales.UseMnemonic = false;
@@ -1822,9 +1514,9 @@ partial class ManagerDashboardView
         // _spacer1
         // 
         _spacer1.Dock = DockStyle.Top;
-        _spacer1.Location = new Point(0, 46);
+        _spacer1.Location = new Point(0, 48);
         _spacer1.Name = "_spacer1";
-        _spacer1.Size = new Size(1226, 8);
+        _spacer1.Size = new Size(1166, 8);
         _spacer1.TabIndex = 9;
         // 
         // _filterBar
@@ -1838,7 +1530,7 @@ partial class ManagerDashboardView
         _filterBar.MinimumSize = new Size(0, 44);
         _filterBar.Name = "_filterBar";
         _filterBar.Padding = new Padding(12, 6, 12, 6);
-        _filterBar.Size = new Size(1226, 46);
+        _filterBar.Size = new Size(1166, 48);
         _filterBar.TabIndex = 0;
         // 
         // _filterFlow
@@ -1854,7 +1546,7 @@ partial class ManagerDashboardView
         _filterFlow.Dock = DockStyle.Fill;
         _filterFlow.Location = new Point(12, 6);
         _filterFlow.Name = "_filterFlow";
-        _filterFlow.Size = new Size(1200, 32);
+        _filterFlow.Size = new Size(1140, 34);
         _filterFlow.TabIndex = 0;
         // 
         // _lblPreset
@@ -1928,18 +1620,21 @@ partial class ManagerDashboardView
         // 
         // _btnApply
         // 
+        _btnApply.AutoSize = true;
         _btnApply.BackColor = Color.FromArgb(239, 190, 208);
         _btnApply.Cursor = Cursors.Hand;
         _btnApply.FlatAppearance.BorderSize = 0;
+        _btnApply.FlatAppearance.MouseOverBackColor = Color.FromArgb(229, 171, 192);
         _btnApply.FlatStyle = FlatStyle.Flat;
-        _btnApply.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        _btnApply.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         _btnApply.ForeColor = Color.White;
-        _btnApply.Location = new Point(698, 1);
-        _btnApply.Margin = new Padding(0, 1, 0, 1);
+        _btnApply.Location = new Point(698, 2);
+        _btnApply.Margin = new Padding(0, 2, 0, 2);
         _btnApply.Name = "_btnApply";
-        _btnApply.Size = new Size(116, 29);
+        _btnApply.Size = new Size(129, 30);
         _btnApply.TabIndex = 6;
-        _btnApply.Text = "Xem tổng hợp";
+        _btnApply.Text = "Tổng hợp bảng ";
+        _btnApply.UseMnemonic = false;
         _btnApply.UseVisualStyleBackColor = false;
         _btnApply.Click += _btnApply_Click;
         // 
@@ -1949,7 +1644,7 @@ partial class ManagerDashboardView
         BackColor = Color.FromArgb(255, 247, 250);
         Controls.Add(_stackPanel);
         Name = "ManagerDashboardView";
-        Size = new Size(1240, 1080);
+        Size = new Size(1180, 1080);
         _stackPanel.ResumeLayout(false);
         _stackPanel.PerformLayout();
         _chartsPanel.ResumeLayout(false);
@@ -1993,47 +1688,118 @@ partial class ManagerDashboardView
         _filterFlow.PerformLayout();
         ResumeLayout(false);
         PerformLayout();
+
     }
 
-    private Label _kpiStaffTotal_title;
-    private Panel _kpiStaffTotal_accent;
-    private Label _kpiAccActive_title;
-    private Panel _kpiAccActive_accent;
-    private Label _kpiSalesAcc_title;
-    private Panel _kpiSalesAcc_accent;
-    private Label _kpiKhoAcc_title;
-    private Panel _kpiKhoAcc_accent;
-    private Label _kpiKtAcc_title;
-    private Panel _kpiKtAcc_accent;
-    private Label _kpiReceipts_title;
-    private Panel _kpiReceipts_accent;
-    private Label _kpiPayments_title;
-    private Panel _kpiPayments_accent;
-    private Label _kpiAp_title;
-    private Panel _kpiAp_accent;
-    private Label _kpiAr_title;
-    private Panel _kpiAr_accent;
-    private Label _kpiOpExp_title;
-    private Panel _kpiOpExp_accent;
-    private Label _kpiProfit_title;
-    private Panel _kpiProfit_accent;
-    private Label _kpiTitles_title;
-    private Label _kpiStockQty_title;
-    private Label _kpiLowStock_title;
-    private Label _kpiOutStock_title;
-    private Label _kpiStockValue_title;
-    private Panel _kpiStockValue_accent;
-    private Label _kpiImports_title;
-    private Panel _kpiImports_accent;
-    private Label _kpiExports_title;
-    private Panel _kpiExports_accent;
-    private Label _kpiAudits_title;
-    private Panel _kpiAudits_accent;
-    private Label _kpiSalesToday_title;
-    private Label _kpiSalesMonth_title;
-    private Label _kpiTotalOrders_title;
-    private Label _kpiBooksSold_title;
-    private Label _kpiCash_title;
-    private Label _kpiTransfer_title;
-    private Label _kpiPaidOrders_title;
+    private System.Windows.Forms.Panel _stackPanel = null!;
+    private System.Windows.Forms.Panel _filterBar = null!;
+    private System.Windows.Forms.FlowLayoutPanel _filterFlow = null!;
+    private System.Windows.Forms.Label _lblPreset = null!;
+    private System.Windows.Forms.ComboBox _cboPreset = null!;
+    private System.Windows.Forms.Label _lblFrom = null!;
+    private System.Windows.Forms.DateTimePicker _dtpFrom = null!;
+    private System.Windows.Forms.Label _lblTo = null!;
+    private System.Windows.Forms.DateTimePicker _dtpTo = null!;
+    private System.Windows.Forms.Panel _spacer1 = null!;
+    private System.Windows.Forms.Panel _spacer2 = null!;
+    private System.Windows.Forms.Panel _spacer3 = null!;
+    private System.Windows.Forms.Panel _spacer4 = null!;
+    private System.Windows.Forms.Panel _spacer5 = null!;
+    private System.Windows.Forms.Panel _secSales = null!;
+    private System.Windows.Forms.Label _lblSecSales = null!;
+    private System.Windows.Forms.TableLayoutPanel _gridSales = null!;
+    private System.Windows.Forms.Panel _secKho = null!;
+    private System.Windows.Forms.Label _lblSecKho = null!;
+    private System.Windows.Forms.TableLayoutPanel _gridKho = null!;
+    private System.Windows.Forms.Panel _secAcc = null!;
+    private System.Windows.Forms.Label _lblSecAcc = null!;
+    private System.Windows.Forms.TableLayoutPanel _gridAcc = null!;
+    private System.Windows.Forms.Panel _secHr = null!;
+    private System.Windows.Forms.Label _lblSecHr = null!;
+    private System.Windows.Forms.TableLayoutPanel _gridHr = null!;
+    private System.Windows.Forms.TableLayoutPanel _chartsPanel = null!;
+    private System.Windows.Forms.Panel _chartRevenue = null!;
+    private System.Windows.Forms.Panel _chartTopBooks = null!;
+    private System.Windows.Forms.Panel _kpiSalesToday = null!;
+    private System.Windows.Forms.Label _lblValSalesToday = null!;
+    private System.Windows.Forms.Label _lblSubSalesToday = null!;
+    private System.Windows.Forms.Panel _kpiSalesMonth = null!;
+    private System.Windows.Forms.Label _lblValSalesMonth = null!;
+    private System.Windows.Forms.Panel _kpiTotalOrders = null!;
+    private System.Windows.Forms.Label _lblValTotalOrders = null!;
+    private System.Windows.Forms.Label _lblSubTotalOrders = null!;
+    private System.Windows.Forms.Panel _kpiBooksSold = null!;
+    private System.Windows.Forms.Label _lblValBooksSold = null!;
+    private System.Windows.Forms.Label _lblSubBooksSold = null!;
+    private System.Windows.Forms.Panel _kpiCash = null!;
+    private System.Windows.Forms.Label _lblValCash = null!;
+    private System.Windows.Forms.Panel _kpiTransfer = null!;
+    private System.Windows.Forms.Label _lblValTransfer = null!;
+    private System.Windows.Forms.Panel _kpiPaidOrders = null!;
+    private System.Windows.Forms.Label _lblValPaidOrders = null!;
+    private System.Windows.Forms.Panel _kpiTitles = null!;
+    private System.Windows.Forms.Label _lblValTitles = null!;
+    private System.Windows.Forms.Panel _kpiStockQty = null!;
+    private System.Windows.Forms.Label _lblValStockQty = null!;
+    private System.Windows.Forms.Panel _kpiLowStock = null!;
+    private System.Windows.Forms.Label _lblValLowStock = null!;
+    private System.Windows.Forms.Panel _kpiOutStock = null!;
+    private System.Windows.Forms.Label _lblValOutStock = null!;
+    private System.Windows.Forms.Panel _kpiStockValue = null!;
+    private System.Windows.Forms.Label _lblValStockValue = null!;
+    private System.Windows.Forms.Panel _kpiImports = null!;
+    private System.Windows.Forms.Panel _kpiExports = null!;
+    private System.Windows.Forms.Label _lblValExports = null!;
+    private System.Windows.Forms.Panel _kpiAudits = null!;
+    private System.Windows.Forms.Label _lblValAudits = null!;
+    private System.Windows.Forms.Panel _kpiReceipts = null!;
+    private System.Windows.Forms.Label _lblValReceipts = null!;
+    private System.Windows.Forms.Panel _kpiPayments = null!;
+    private System.Windows.Forms.Label _lblValPayments = null!;
+    private System.Windows.Forms.Panel _kpiAp = null!;
+    private System.Windows.Forms.Label _lblValAp = null!;
+    private System.Windows.Forms.Panel _kpiAr = null!;
+    private System.Windows.Forms.Panel _kpiOpExp = null!;
+    private System.Windows.Forms.Label _lblValOpExp = null!;
+    private System.Windows.Forms.Panel _kpiProfit = null!;
+    private System.Windows.Forms.Label _lblValProfit = null!;
+    private System.Windows.Forms.Panel _kpiStaffTotal = null!;
+    private System.Windows.Forms.Label _lblValStaffTotal = null!;
+    private System.Windows.Forms.Panel _kpiAccActive = null!;
+    private System.Windows.Forms.Label _lblValAccActive = null!;
+    private System.Windows.Forms.Panel _kpiSalesAcc = null!;
+    private System.Windows.Forms.Label _lblValSalesAcc = null!;
+    private System.Windows.Forms.Panel _kpiKhoAcc = null!;
+    private System.Windows.Forms.Label _lblValKhoAcc = null!;
+    private System.Windows.Forms.Panel _kpiKtAcc = null!;
+    private System.Windows.Forms.Label _lblValKtAcc = null!;
+    private System.Windows.Forms.Label _kpiStaffTotal_title = null!;
+    private System.Windows.Forms.Label _kpiAccActive_title = null!;
+    private System.Windows.Forms.Label _kpiSalesAcc_title = null!;
+    private System.Windows.Forms.Label _kpiKhoAcc_title = null!;
+    private System.Windows.Forms.Label _kpiKtAcc_title = null!;
+    private System.Windows.Forms.Label _kpiReceipts_title = null!;
+    private System.Windows.Forms.Label _kpiPayments_title = null!;
+    private System.Windows.Forms.Label _kpiAp_title = null!;
+    private System.Windows.Forms.Label _lblValAr = null!;
+    private System.Windows.Forms.Label _kpiAr_title = null!;
+    private System.Windows.Forms.Label _kpiOpExp_title = null!;
+    private System.Windows.Forms.Label _kpiProfit_title = null!;
+    private System.Windows.Forms.Label _kpiTitles_title = null!;
+    private System.Windows.Forms.Label _kpiStockQty_title = null!;
+    private System.Windows.Forms.Label _kpiLowStock_title = null!;
+    private System.Windows.Forms.Label _kpiOutStock_title = null!;
+    private System.Windows.Forms.Label _kpiStockValue_title = null!;
+    private System.Windows.Forms.Label _lblValImports = null!;
+    private System.Windows.Forms.Label _kpiImports_title = null!;
+    private System.Windows.Forms.Label _kpiExports_title = null!;
+    private System.Windows.Forms.Label _kpiAudits_title = null!;
+    private System.Windows.Forms.Label _kpiSalesToday_title = null!;
+    private System.Windows.Forms.Label _kpiSalesMonth_title = null!;
+    private System.Windows.Forms.Label _kpiTotalOrders_title = null!;
+    private System.Windows.Forms.Label _kpiBooksSold_title = null!;
+    private System.Windows.Forms.Label _kpiCash_title = null!;
+    private System.Windows.Forms.Label _kpiTransfer_title = null!;
+    private System.Windows.Forms.Label _kpiPaidOrders_title = null!;
+    private System.Windows.Forms.Button _btnApply = null!;
 }

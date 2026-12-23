@@ -81,24 +81,42 @@ public sealed class DashboardRepository
         return result;
     }
 
-    public List<ChartPoint> GetTopSellingBooks()
+    public List<ChartPoint> GetTopSellingBooks() =>
+        GetTopSellingBooks(DateTime.MinValue, DateTime.MaxValue);
+
+    // Top sellers for one period. The manager dashboard passes its filter
+    // range so the chart agrees with "Số lượng sách bán ra" for the same
+    // period; the parameterless overload keeps the all-time behaviour for
+    // the other dashboard. Only books that actually sold are returned, so
+    // the donut legend no longer lists titles with 0 copies.
+    public List<ChartPoint> GetTopSellingBooks(DateTime fromDate, DateTime toDate)
     {
         var result = new List<ChartPoint>();
         using var conn = DbConnectionFactory.CreateConnection();
         conn.Open();
 
+        DateTime start = fromDate.Date;
+        DateTime endExcl = toDate.Date >= DateTime.MaxValue.Date
+            ? DateTime.MaxValue
+            : toDate.Date.AddDays(1);
+
         const string sql = """
             SELECT TOP 5
                 CASE WHEN LEN(b.Title) > 22 THEN LEFT(b.Title, 20) + N'...' ELSE b.Title END AS ShortTitle,
-                ISNULL(SUM(CASE WHEN o.OrderId IS NOT NULL THEN od.Quantity ELSE 0 END), 0) AS SoldQty
-            FROM dbo.Books b
-            LEFT JOIN dbo.OrderDetails od ON b.BookId = od.BookId
-            LEFT JOIN dbo.Orders o ON od.OrderId = o.OrderId AND o.Status = N'Đã thanh toán'
+                SUM(od.Quantity) AS SoldQty
+            FROM dbo.OrderDetails od
+            INNER JOIN dbo.Orders o ON od.OrderId = o.OrderId
+            INNER JOIN dbo.Books b ON od.BookId = b.BookId
+            WHERE o.Status = N'Đã thanh toán'
+              AND o.OrderDate >= @From AND o.OrderDate < @To
             GROUP BY b.BookId, b.Title
+            HAVING SUM(od.Quantity) > 0
             ORDER BY SoldQty DESC, b.Title ASC;
             """;
 
         using var cmd = new SqlCommand(sql, conn);
+        cmd.Parameters.AddWithValue("@From", start);
+        cmd.Parameters.AddWithValue("@To", endExcl);
         using var r = cmd.ExecuteReader();
         while (r.Read())
         {

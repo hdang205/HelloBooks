@@ -54,7 +54,7 @@ public sealed partial class ReconciliationDialog : Form
         }
     }
 
-    private void _lblOrderInfo_Click(object sender, EventArgs e)
+    private void _lblOrderInfo_Click(object? sender, EventArgs e)
     {
 
     }

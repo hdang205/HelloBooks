@@ -1014,6 +1014,91 @@ public sealed class AccountingRepository
         return list;
     }
 
+    public List<Customer> GetCustomersForReceivable()
+    {
+        SessionContext.RequirePermission(ModuleCodes.AccDebts, PermissionActions.Create);
+        using var conn = DbConnectionFactory.CreateConnection();
+        conn.Open();
+        const string sql = """
+            SELECT CustomerId, CustomerCode, FullName, Phone
+            FROM dbo.Customers
+            WHERE Status = N'Đang hoạt động'
+            ORDER BY FullName, CustomerCode;
+            """;
+        var list = new List<Customer>();
+        using var cmd = new SqlCommand(sql, conn);
+        using var r = cmd.ExecuteReader();
+        while (r.Read())
+        {
+            list.Add(new Customer
+            {
+                CustomerId = r.GetInt32(0),
+                CustomerCode = r.GetString(1),
+                FullName = r.GetString(2),
+                Phone = r.IsDBNull(3) ? string.Empty : r.GetString(3)
+            });
+        }
+        return list;
+    }
+
+    public string CreateReceivableDebt(int customerId, decimal amount, DateTime dueDate, string? referenceCode, string? notes)
+    {
+        SessionContext.RequirePermission(ModuleCodes.AccDebts, PermissionActions.Create);
+        if (customerId <= 0) throw new InvalidOperationException("Vui lòng chọn khách hàng ghi nợ.");
+        if (amount <= 0) throw new InvalidOperationException("Số tiền công nợ phải lớn hơn 0.");
+        if (dueDate.Date < DateTime.Today) throw new InvalidOperationException("Hạn thanh toán không được ở quá khứ.");
+
+        string debtCode = $"CNPT-{DateTime.Now:yyMMddHHmmss}-{Guid.NewGuid().ToString("N")[..4].ToUpperInvariant()}";
+        string refCode = string.IsNullOrWhiteSpace(referenceCode) ? debtCode : referenceCode.Trim();
+
+        using var conn = DbConnectionFactory.CreateConnection();
+        conn.Open();
+        using var tx = conn.BeginTransaction();
+        try
+        {
+            string customerName;
+            using (var checkCmd = new SqlCommand(
+                "SELECT FullName FROM dbo.Customers WHERE CustomerId = @Id AND Status = N'Đang hoạt động';", conn, tx))
+            {
+                checkCmd.Parameters.AddWithValue("@Id", customerId);
+                object? result = checkCmd.ExecuteScalar();
+                if (result == null || result == DBNull.Value)
+                    throw new InvalidOperationException("Khách hàng không tồn tại hoặc đã ngừng hoạt động.");
+                customerName = Convert.ToString(result) ?? string.Empty;
+            }
+
+            const string sql = """
+                INSERT INTO dbo.DebtRecords
+                    (DebtCode, DebtType, CustomerId, ReferenceType, ReferenceCode, OriginalAmount, PaidAmount, DueDate, Status, Notes)
+                VALUES
+                    (@DebtCode, N'RECEIVABLE', @CustomerId, N'CUSTOMER_CREDIT', @RefCode, @Amount, 0, @DueDate, N'UNPAID', @Notes);
+                """;
+            using (var cmd = new SqlCommand(sql, conn, tx))
+            {
+                cmd.Parameters.AddWithValue("@DebtCode", debtCode);
+                cmd.Parameters.AddWithValue("@CustomerId", customerId);
+                cmd.Parameters.AddWithValue("@RefCode", refCode);
+                cmd.Parameters.AddWithValue("@Amount", amount);
+                cmd.Parameters.AddWithValue("@DueDate", dueDate.Date);
+                cmd.Parameters.AddWithValue("@Notes", string.IsNullOrWhiteSpace(notes)
+                    ? $"Công nợ phải thu khách hàng {customerName}"
+                    : notes.Trim());
+                cmd.ExecuteNonQuery();
+            }
+
+            PermissionRepository.WriteAuditLog(conn, tx, ModuleCodes.AccDebts, PermissionActions.Create,
+                "DebtRecords", debtCode,
+                $"Ghi công nợ phải thu {debtCode}: khách {customerName}, số tiền {amount:N0} đ, hạn {dueDate:dd/MM/yyyy}, chứng từ {refCode}");
+            tx.Commit();
+            return debtCode;
+        }
+        catch
+        {
+            tx.Rollback();
+            throw;
+        }
+    }
+
     public string RecordDebtPayment(int debtId, decimal amount, string paymentMethod, string? notes)
     {
         SessionContext.RequirePermission(ModuleCodes.AccDebts, PermissionActions.Create);

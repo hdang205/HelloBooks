@@ -5,18 +5,6 @@ public sealed partial class LoginForm
 {
     private System.ComponentModel.IContainer? components = null;
 
-    private System.Windows.Forms.Panel _topBanner = null!;
-    private System.Windows.Forms.Label _lblApp = null!;
-    private System.Windows.Forms.Label _lblSub = null!;
-    private System.Windows.Forms.Panel _body = null!;
-    private System.Windows.Forms.Label _lblUser = null!;
-    private System.Windows.Forms.TextBox _txtUsername = null!;
-    private System.Windows.Forms.Label _lblPass = null!;
-    private System.Windows.Forms.TextBox _txtPassword = null!;
-    private System.Windows.Forms.Label _lblError = null!;
-    private System.Windows.Forms.Button _btnLogin = null!;
-    private System.Windows.Forms.Label _lblHint = null!;
-
     protected override void Dispose(bool disposing)
     {
         if (disposing && (components != null))
@@ -52,7 +40,7 @@ public sealed partial class LoginForm
         _topBanner.Location = new Point(0, 0);
         _topBanner.Name = "_topBanner";
         _topBanner.Padding = new Padding(24, 20, 24, 16);
-        _topBanner.Size = new Size(530, 96);
+        _topBanner.Size = new Size(446, 96);
         _topBanner.TabIndex = 0;
         // 
         // label1
@@ -74,7 +62,7 @@ public sealed partial class LoginForm
         _lblApp.ForeColor = Color.FromArgb(73, 59, 70);
         _lblApp.Location = new Point(24, 20);
         _lblApp.Name = "_lblApp";
-        _lblApp.Size = new Size(482, 42);
+        _lblApp.Size = new Size(398, 42);
         _lblApp.TabIndex = 0;
         _lblApp.Text = "HELLO BOOKS";
         _lblApp.UseMnemonic = false;
@@ -93,7 +81,7 @@ public sealed partial class LoginForm
         _body.Location = new Point(0, 96);
         _body.Name = "_body";
         _body.Padding = new Padding(32, 24, 32, 24);
-        _body.Size = new Size(530, 290);
+        _body.Size = new Size(446, 290);
         _body.TabIndex = 1;
         // 
         // _lblUser
@@ -177,7 +165,7 @@ public sealed partial class LoginForm
         // 
         AcceptButton = _btnLogin;
         BackColor = Color.White;
-        ClientSize = new Size(530, 386);
+        ClientSize = new Size(446, 386);
         Controls.Add(_body);
         Controls.Add(_topBanner);
         FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -192,5 +180,16 @@ public sealed partial class LoginForm
         _body.PerformLayout();
         ResumeLayout(false);
     }
-    private Label label1;
+
+    private System.Windows.Forms.Panel _topBanner = null!;
+    private System.Windows.Forms.Label _lblApp = null!;
+    private System.Windows.Forms.Panel _body = null!;
+    private System.Windows.Forms.Label _lblUser = null!;
+    private System.Windows.Forms.TextBox _txtUsername = null!;
+    private System.Windows.Forms.Label _lblPass = null!;
+    private System.Windows.Forms.TextBox _txtPassword = null!;
+    private System.Windows.Forms.Label _lblError = null!;
+    private System.Windows.Forms.Button _btnLogin = null!;
+    private System.Windows.Forms.Label _lblHint = null!;
+    private System.Windows.Forms.Label label1 = null!;
 }

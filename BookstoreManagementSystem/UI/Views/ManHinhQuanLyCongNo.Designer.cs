@@ -9,6 +9,7 @@ partial class DebtManagementView
     private System.Windows.Forms.ComboBox _cboType = null!;
     private System.Windows.Forms.TextBox _txtSearch = null!;
     private System.Windows.Forms.CheckBox _chkOverdue = null!;
+    private System.Windows.Forms.Button _btnCreateReceivable = null!;
     private System.Windows.Forms.Button _btnPay = null!;
     private System.Windows.Forms.Button _btnExport = null!;
     private System.Windows.Forms.Panel _spacer = null!;
@@ -34,6 +35,7 @@ partial class DebtManagementView
         _cboType = new ComboBox();
         _txtSearch = new TextBox();
         _chkOverdue = new CheckBox();
+        _btnCreateReceivable = new Button();
         _btnPay = new Button();
         _btnExport = new Button();
         _spacer = new Panel();
@@ -72,6 +74,7 @@ partial class DebtManagementView
         _flow.Controls.Add(_cboType);
         _flow.Controls.Add(_txtSearch);
         _flow.Controls.Add(_chkOverdue);
+        _flow.Controls.Add(_btnCreateReceivable);
         _flow.Controls.Add(_btnPay);
         _flow.Controls.Add(_btnExport);
         _flow.Dock = DockStyle.Fill;
@@ -116,6 +119,22 @@ partial class DebtManagementView
         _chkOverdue.Text = "Chỉ xem quá hạn";
         _chkOverdue.CheckedChanged += _chkOverdue_CheckedChanged;
         // 
+        // _btnCreateReceivable
+        // 
+        _btnCreateReceivable.BackColor = Color.FromArgb(239, 190, 208);
+        _btnCreateReceivable.Cursor = Cursors.Hand;
+        _btnCreateReceivable.FlatAppearance.BorderSize = 0;
+        _btnCreateReceivable.FlatStyle = FlatStyle.Flat;
+        _btnCreateReceivable.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        _btnCreateReceivable.ForeColor = Color.White;
+        _btnCreateReceivable.Location = new Point(563, 3);
+        _btnCreateReceivable.Name = "_btnCreateReceivable";
+        _btnCreateReceivable.Size = new Size(190, 34);
+        _btnCreateReceivable.TabIndex = 3;
+        _btnCreateReceivable.Text = "+ Ghi công nợ phải thu";
+        _btnCreateReceivable.UseVisualStyleBackColor = false;
+        _btnCreateReceivable.Click += _btnCreateReceivable_Click;
+        // 
         // _btnPay
         // 
         _btnPay.BackColor = Color.FromArgb(239, 190, 208);
@@ -127,7 +146,7 @@ partial class DebtManagementView
         _btnPay.Location = new Point(563, 3);
         _btnPay.Name = "_btnPay";
         _btnPay.Size = new Size(155, 34);
-        _btnPay.TabIndex = 3;
+        _btnPay.TabIndex = 4;
         _btnPay.Text = "Ghi nhận thanh toán";
         _btnPay.UseVisualStyleBackColor = false;
         _btnPay.Click += _btnPay_Click;
@@ -143,7 +162,7 @@ partial class DebtManagementView
         _btnExport.Location = new Point(724, 3);
         _btnExport.Name = "_btnExport";
         _btnExport.Size = new Size(100, 34);
-        _btnExport.TabIndex = 4;
+        _btnExport.TabIndex = 5;
         _btnExport.Text = "Xuất Excel";
         _btnExport.UseVisualStyleBackColor = false;
         _btnExport.Click += _btnExport_Click;

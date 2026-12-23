@@ -4,28 +4,6 @@ namespace BookstoreManagementSystem.UI.Views;
 partial class CashbookView
 {
     private System.ComponentModel.IContainer? components = null;
-    private System.Windows.Forms.Panel _toolbar = null!;
-    private System.Windows.Forms.FlowLayoutPanel _flow = null!;
-    private System.Windows.Forms.Label _lblFrom = null!;
-    private System.Windows.Forms.DateTimePicker _dtpFrom = null!;
-    private System.Windows.Forms.Label _lblTo = null!;
-    private System.Windows.Forms.DateTimePicker _dtpTo = null!;
-    private System.Windows.Forms.ComboBox _cboMethod = null!;
-    private System.Windows.Forms.Button _btnRun = null!;
-    private System.Windows.Forms.Button _btnExport = null!;
-    private System.Windows.Forms.Panel _spacer1 = null!;
-    private System.Windows.Forms.TableLayoutPanel _kpiRow = null!;
-    private System.Windows.Forms.Panel _kpiOpening = null!;
-    private System.Windows.Forms.Label _lblValOpening = null!;
-    private System.Windows.Forms.Panel _kpiIn = null!;
-    private System.Windows.Forms.Label _lblValIn = null!;
-    private System.Windows.Forms.Panel _kpiOut = null!;
-    private System.Windows.Forms.Label _lblValOut = null!;
-    private System.Windows.Forms.Panel _kpiClosing = null!;
-    private System.Windows.Forms.Label _lblValClosing = null!;
-    private System.Windows.Forms.Panel _spacer2 = null!;
-    private System.Windows.Forms.Panel _card = null!;
-    private System.Windows.Forms.DataGridView _grid = null!;
 
     protected override void Dispose(bool disposing)
     {
@@ -51,22 +29,18 @@ partial class CashbookView
         _lblValOpening = new Label();
         _kpiOpening_sub = new Label();
         _kpiOpening_title = new Label();
-        _kpiOpening_accent = new Panel();
         _kpiIn = new Panel();
         _lblValIn = new Label();
         _kpiIn_sub = new Label();
         _kpiIn_title = new Label();
-        _kpiIn_accent = new Panel();
         _kpiOut = new Panel();
         _lblValOut = new Label();
         _kpiOut_sub = new Label();
         _kpiOut_title = new Label();
-        _kpiOut_accent = new Panel();
         _kpiClosing = new Panel();
         _lblValClosing = new Label();
         _kpiClosing_sub = new Label();
         _kpiClosing_title = new Label();
-        _kpiClosing_accent = new Panel();
         _spacer2 = new Panel();
         _card = new Panel();
         _grid = new DataGridView();
@@ -228,7 +202,6 @@ partial class CashbookView
         _kpiOpening.Controls.Add(_lblValOpening);
         _kpiOpening.Controls.Add(_kpiOpening_sub);
         _kpiOpening.Controls.Add(_kpiOpening_title);
-        _kpiOpening.Controls.Add(_kpiOpening_accent);
         _kpiOpening.Dock = DockStyle.Fill;
         _kpiOpening.Location = new Point(0, 0);
         _kpiOpening.Margin = new Padding(0, 0, 10, 0);
@@ -242,9 +215,9 @@ partial class CashbookView
         _lblValOpening.Dock = DockStyle.Fill;
         _lblValOpening.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValOpening.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValOpening.Location = new Point(10, 29);
+        _lblValOpening.Location = new Point(10, 26);
         _lblValOpening.Name = "_lblValOpening";
-        _lblValOpening.Size = new Size(230, 51);
+        _lblValOpening.Size = new Size(230, 54);
         _lblValOpening.TabIndex = 0;
         _lblValOpening.Text = "0 đ";
         _lblValOpening.TextAlign = ContentAlignment.MiddleLeft;
@@ -267,21 +240,12 @@ partial class CashbookView
         _kpiOpening_title.Dock = DockStyle.Top;
         _kpiOpening_title.Font = new Font("Segoe UI", 8.5F);
         _kpiOpening_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiOpening_title.Location = new Point(10, 9);
+        _kpiOpening_title.Location = new Point(10, 6);
         _kpiOpening_title.Name = "_kpiOpening_title";
         _kpiOpening_title.Size = new Size(230, 20);
         _kpiOpening_title.TabIndex = 2;
         _kpiOpening_title.Text = "Số dư đầu kỳ";
         _kpiOpening_title.UseMnemonic = false;
-        // 
-        // _kpiOpening_accent
-        // 
-        _kpiOpening_accent.BackColor = Color.FromArgb(248, 210, 169);
-        _kpiOpening_accent.Dock = DockStyle.Top;
-        _kpiOpening_accent.Location = new Point(10, 6);
-        _kpiOpening_accent.Name = "_kpiOpening_accent";
-        _kpiOpening_accent.Size = new Size(230, 3);
-        _kpiOpening_accent.TabIndex = 3;
         // 
         // _kpiIn
         // 
@@ -290,7 +254,6 @@ partial class CashbookView
         _kpiIn.Controls.Add(_lblValIn);
         _kpiIn.Controls.Add(_kpiIn_sub);
         _kpiIn.Controls.Add(_kpiIn_title);
-        _kpiIn.Controls.Add(_kpiIn_accent);
         _kpiIn.Dock = DockStyle.Fill;
         _kpiIn.Location = new Point(262, 0);
         _kpiIn.Margin = new Padding(0, 0, 10, 0);
@@ -304,9 +267,9 @@ partial class CashbookView
         _lblValIn.Dock = DockStyle.Fill;
         _lblValIn.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValIn.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValIn.Location = new Point(10, 29);
+        _lblValIn.Location = new Point(10, 26);
         _lblValIn.Name = "_lblValIn";
-        _lblValIn.Size = new Size(230, 51);
+        _lblValIn.Size = new Size(230, 54);
         _lblValIn.TabIndex = 0;
         _lblValIn.Text = "0 đ";
         _lblValIn.TextAlign = ContentAlignment.MiddleLeft;
@@ -329,21 +292,12 @@ partial class CashbookView
         _kpiIn_title.Dock = DockStyle.Top;
         _kpiIn_title.Font = new Font("Segoe UI", 8.5F);
         _kpiIn_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiIn_title.Location = new Point(10, 9);
+        _kpiIn_title.Location = new Point(10, 6);
         _kpiIn_title.Name = "_kpiIn_title";
         _kpiIn_title.Size = new Size(230, 20);
         _kpiIn_title.TabIndex = 2;
         _kpiIn_title.Text = "Tổng thu trong kỳ";
         _kpiIn_title.UseMnemonic = false;
-        // 
-        // _kpiIn_accent
-        // 
-        _kpiIn_accent.BackColor = Color.FromArgb(177, 211, 190);
-        _kpiIn_accent.Dock = DockStyle.Top;
-        _kpiIn_accent.Location = new Point(10, 6);
-        _kpiIn_accent.Name = "_kpiIn_accent";
-        _kpiIn_accent.Size = new Size(230, 3);
-        _kpiIn_accent.TabIndex = 3;
         // 
         // _kpiOut
         // 
@@ -352,7 +306,6 @@ partial class CashbookView
         _kpiOut.Controls.Add(_lblValOut);
         _kpiOut.Controls.Add(_kpiOut_sub);
         _kpiOut.Controls.Add(_kpiOut_title);
-        _kpiOut.Controls.Add(_kpiOut_accent);
         _kpiOut.Dock = DockStyle.Fill;
         _kpiOut.Location = new Point(524, 0);
         _kpiOut.Margin = new Padding(0, 0, 10, 0);
@@ -366,9 +319,9 @@ partial class CashbookView
         _lblValOut.Dock = DockStyle.Fill;
         _lblValOut.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValOut.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValOut.Location = new Point(10, 29);
+        _lblValOut.Location = new Point(10, 26);
         _lblValOut.Name = "_lblValOut";
-        _lblValOut.Size = new Size(230, 51);
+        _lblValOut.Size = new Size(230, 54);
         _lblValOut.TabIndex = 0;
         _lblValOut.Text = "0 đ";
         _lblValOut.TextAlign = ContentAlignment.MiddleLeft;
@@ -391,21 +344,12 @@ partial class CashbookView
         _kpiOut_title.Dock = DockStyle.Top;
         _kpiOut_title.Font = new Font("Segoe UI", 8.5F);
         _kpiOut_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiOut_title.Location = new Point(10, 9);
+        _kpiOut_title.Location = new Point(10, 6);
         _kpiOut_title.Name = "_kpiOut_title";
         _kpiOut_title.Size = new Size(230, 20);
         _kpiOut_title.TabIndex = 2;
         _kpiOut_title.Text = "Tổng chi trong kỳ";
         _kpiOut_title.UseMnemonic = false;
-        // 
-        // _kpiOut_accent
-        // 
-        _kpiOut_accent.BackColor = Color.FromArgb(224, 135, 150);
-        _kpiOut_accent.Dock = DockStyle.Top;
-        _kpiOut_accent.Location = new Point(10, 6);
-        _kpiOut_accent.Name = "_kpiOut_accent";
-        _kpiOut_accent.Size = new Size(230, 3);
-        _kpiOut_accent.TabIndex = 3;
         // 
         // _kpiClosing
         // 
@@ -414,7 +358,6 @@ partial class CashbookView
         _kpiClosing.Controls.Add(_lblValClosing);
         _kpiClosing.Controls.Add(_kpiClosing_sub);
         _kpiClosing.Controls.Add(_kpiClosing_title);
-        _kpiClosing.Controls.Add(_kpiClosing_accent);
         _kpiClosing.Dock = DockStyle.Fill;
         _kpiClosing.Location = new Point(786, 0);
         _kpiClosing.Margin = new Padding(0);
@@ -428,9 +371,9 @@ partial class CashbookView
         _lblValClosing.Dock = DockStyle.Fill;
         _lblValClosing.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
         _lblValClosing.ForeColor = Color.FromArgb(73, 59, 70);
-        _lblValClosing.Location = new Point(10, 29);
+        _lblValClosing.Location = new Point(10, 26);
         _lblValClosing.Name = "_lblValClosing";
-        _lblValClosing.Size = new Size(242, 51);
+        _lblValClosing.Size = new Size(242, 54);
         _lblValClosing.TabIndex = 0;
         _lblValClosing.Text = "0 đ";
         _lblValClosing.TextAlign = ContentAlignment.MiddleLeft;
@@ -453,21 +396,12 @@ partial class CashbookView
         _kpiClosing_title.Dock = DockStyle.Top;
         _kpiClosing_title.Font = new Font("Segoe UI", 8.5F);
         _kpiClosing_title.ForeColor = Color.FromArgb(145, 128, 140);
-        _kpiClosing_title.Location = new Point(10, 9);
+        _kpiClosing_title.Location = new Point(10, 6);
         _kpiClosing_title.Name = "_kpiClosing_title";
         _kpiClosing_title.Size = new Size(242, 20);
         _kpiClosing_title.TabIndex = 2;
         _kpiClosing_title.Text = "Số dư cuối kỳ";
         _kpiClosing_title.UseMnemonic = false;
-        // 
-        // _kpiClosing_accent
-        // 
-        _kpiClosing_accent.BackColor = Color.FromArgb(239, 190, 208);
-        _kpiClosing_accent.Dock = DockStyle.Top;
-        _kpiClosing_accent.Location = new Point(10, 6);
-        _kpiClosing_accent.Name = "_kpiClosing_accent";
-        _kpiClosing_accent.Size = new Size(242, 3);
-        _kpiClosing_accent.TabIndex = 3;
         // 
         // _spacer2
         // 
@@ -537,16 +471,35 @@ partial class CashbookView
         ((System.ComponentModel.ISupportInitialize)_grid).EndInit();
         ResumeLayout(false);
     }
-    private Label _kpiOpening_sub;
-    private Label _kpiOpening_title;
-    private Panel _kpiOpening_accent;
-    private Label _kpiIn_sub;
-    private Label _kpiIn_title;
-    private Panel _kpiIn_accent;
-    private Label _kpiOut_sub;
-    private Label _kpiOut_title;
-    private Panel _kpiOut_accent;
-    private Label _kpiClosing_sub;
-    private Label _kpiClosing_title;
-    private Panel _kpiClosing_accent;
+
+    private System.Windows.Forms.Panel _toolbar = null!;
+    private System.Windows.Forms.FlowLayoutPanel _flow = null!;
+    private System.Windows.Forms.Label _lblFrom = null!;
+    private System.Windows.Forms.DateTimePicker _dtpFrom = null!;
+    private System.Windows.Forms.Label _lblTo = null!;
+    private System.Windows.Forms.DateTimePicker _dtpTo = null!;
+    private System.Windows.Forms.ComboBox _cboMethod = null!;
+    private System.Windows.Forms.Button _btnRun = null!;
+    private System.Windows.Forms.Button _btnExport = null!;
+    private System.Windows.Forms.Panel _spacer1 = null!;
+    private System.Windows.Forms.TableLayoutPanel _kpiRow = null!;
+    private System.Windows.Forms.Panel _kpiOpening = null!;
+    private System.Windows.Forms.Label _lblValOpening = null!;
+    private System.Windows.Forms.Panel _kpiIn = null!;
+    private System.Windows.Forms.Label _lblValIn = null!;
+    private System.Windows.Forms.Panel _kpiOut = null!;
+    private System.Windows.Forms.Label _lblValOut = null!;
+    private System.Windows.Forms.Panel _kpiClosing = null!;
+    private System.Windows.Forms.Label _lblValClosing = null!;
+    private System.Windows.Forms.Panel _spacer2 = null!;
+    private System.Windows.Forms.Panel _card = null!;
+    private System.Windows.Forms.DataGridView _grid = null!;
+    private System.Windows.Forms.Label _kpiOpening_sub = null!;
+    private System.Windows.Forms.Label _kpiOpening_title = null!;
+    private System.Windows.Forms.Label _kpiIn_sub = null!;
+    private System.Windows.Forms.Label _kpiIn_title = null!;
+    private System.Windows.Forms.Label _kpiOut_sub = null!;
+    private System.Windows.Forms.Label _kpiOut_title = null!;
+    private System.Windows.Forms.Label _kpiClosing_sub = null!;
+    private System.Windows.Forms.Label _kpiClosing_title = null!;
 }
