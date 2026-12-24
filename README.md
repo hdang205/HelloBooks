@@ -56,7 +56,7 @@ Các tài khoản sau được tạo cho dữ liệu mẫu khi khởi tạo data
 | `ketoan` | `Book1234@` | Long | Kế toán |
 | `kho` | `Book1234@` | Hải | Nhân viên kho |
 | `cskh` | `Book1234@` | Phong | Chăm sóc khách hàng |
-> Đây là thông tin đăng nhập công khai dành riêng cho dữ liệu demo. Không dùng các tài khoản hoặc mật khẩu này cho môi trường thật; hãy thay thế hoặc vô hiệu hóa chúng trước khi sử dụng dữ liệu thực tế.
+> Đây là thông tin đăng nhập công khai dành riêng cho dữ liệu demo. Không dùng các tài khoản hoặc mật khẩu này cho môi trường thật.
 
 ## Chức năng chính
 
